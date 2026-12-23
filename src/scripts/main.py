@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import mysql.connector
@@ -9,7 +11,7 @@ app = FastAPI()
 db_config = {
     "host": "localhost",
     "user": "root",
-    "password": "yourpassword",
+    "password": os.getenv("DB_PASSWORD", ""),
     "database": "mydb"
 }
 
