@@ -13,21 +13,20 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="favicon.svg">
-        <link rel="shortcut icon" href="favicon.png">
-        <link rel="stylesheet" href="css/variables.css">
-        <link rel="stylesheet" href="css/general.css">
-        <link rel="stylesheet" href="css/chrome.css">
-        <link rel="stylesheet" href="css/print.css" media="print">
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
-        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
-        <link rel="stylesheet" href="fonts/fonts.css">
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" id="highlight-css" href="highlight.css">
-        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
-        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
 
@@ -37,12 +36,24 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-9b39b5db.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc.js"></script>
+        <script src="toc-76e75063.js"></script>
     </head>
     <body>
-    <div id="body-container">
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
         <!-- Work around some values being stored in localStorage wrapped in quotes -->
         <script>
             try {
@@ -71,56 +82,59 @@
             html.classList.add("js");
         </script>
 
-        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
 
         <!-- Hide / unhide sidebar before it is displayed -->
         <script>
             let sidebar = null;
-            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
             if (document.body.clientWidth >= 1080) {
                 try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
                 sidebar = sidebar || 'visible';
             } else {
                 sidebar = 'hidden';
+                sidebar_toggle.checked = false;
             }
-            sidebar_toggle.checked = sidebar === 'visible';
-            html.classList.remove('sidebar-visible');
-            html.classList.add("sidebar-" + sidebar);
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
         </script>
 
-        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
             <!-- populated by js -->
             <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
             <noscript>
                 <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
             </noscript>
-            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
             </div>
         </nav>
 
-        <div id="page-wrapper" class="page-wrapper">
+        <div id="mdbook-page-wrapper" class="page-wrapper">
 
             <div class="page">
-                <div id="menu-bar-hover-placeholder"></div>
-                <div id="menu-bar" class="menu-bar sticky">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
                     <div class="left-buttons">
-                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
-                            <i class="fa fa-bars"></i>
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
                         </label>
-                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
-                            <i class="fa fa-paint-brush"></i>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
                         </button>
-                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
-                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
                         </ul>
-                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
-                            <i class="fa fa-search"></i>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
                         </button>
                     </div>
 
@@ -128,38 +142,43 @@
 
                     <div class="right-buttons">
                         <a href="print.html" title="Print this book" aria-label="Print this book">
-                            <i id="print-button" class="fa fa-print"></i>
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
                         </a>
 
                     </div>
                 </div>
 
-                <div id="search-wrapper" class="hidden">
-                    <form id="searchbar-outer" class="searchbar-outer">
-                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
                     </form>
-                    <div id="searchresults-outer" class="searchresults-outer hidden">
-                        <div id="searchresults-header" class="searchresults-header"></div>
-                        <ul id="searchresults">
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
                         </ul>
                     </div>
                 </div>
 
                 <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
                 <script>
-                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
-                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
-                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
                         link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
                     });
                 </script>
 
-                <div id="content" class="content">
+                <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="Репозиторій-для-виконання-лабораторних-робіт-з-дисципліни-Організація-без-баз-даних"><a class="header" href="#Репозиторій-для-виконання-лабораторних-робіт-з-дисципліни-Організація-без-баз-даних">Репозиторій для виконання лабораторних робіт з дисципліни "Організація без баз даних"</a></h1>
-<h2 id="Тема"><a class="header" href="#Тема">Тема</a></h2>
-<p>Система організації та управління опитуваннями експертів "DS bratsvo data"</p>
-<h2 id="Автори"><a class="header" href="#Автори">Автори</a></h2>
+                        <h1 id="репозиторій-для-виконання-лабораторних-робіт-з-дисципліни-організація-без-баз-даних"><a class="header" href="#репозиторій-для-виконання-лабораторних-робіт-з-дисципліни-організація-без-баз-даних">Репозиторій для виконання лабораторних робіт з дисципліни “Організація без баз даних”</a></h1>
+<h2 id="тема"><a class="header" href="#тема">Тема</a></h2>
+<p>Система організації та управління опитуваннями експертів “DS bratsvo data”</p>
+<h2 id="автори"><a class="header" href="#автори">Автори</a></h2>
 <ul>
 <li>Колодницький Володимир Сергійович (студент 2-го курсу, групи ІО-34) <a href="https://t.me/biocidee">Telegram</a></li>
 <li>Панюшкін Владислав Вадимович (студент 2-го курсу, групи ІО-34) <a href="https://t.me/Nightcore_Bomb">Telegram</a></li>
@@ -168,14 +187,12 @@
 <li>Сюкало Діана Сергіївна (студентка 2-го курсу, групи ІО-34) <a href="https://t.me/diana_siukalo">Telegram</a></li>
 <li>Токарюк Станіслав Борисович (студент 2-го курсу, групи ІО-34) <a href="https://t.me/StasTokariuk">Telegram</a></li>
 </ul>
-<h2 id="Керівник"><a class="header" href="#Керівник">Керівник</a></h2>
-<p><em>доцент кафедри ОТ ФІОТ, к.т.н.</em><br />
-Андрій БОЛДАК</p>
-<p><a href="https://kpi.ua/">НТУУ "КИЇВСЬКИЙ ПОЛІТЕХНІЧНИЙ ІНСТИТУТ імені ІГОРЯ СІКОРСЬКОГО"</a><br />
-<a href="https://fiot.kpi.ua/">Факультет інформатики та обчислювальної техніки</a><br />
-<a href="https://ot.fiot.kpi.ua/">Кафедра обчислювальної техніки</a></p>
+<h2 id="керівник"><a class="header" href="#керівник">Керівник</a></h2>
+<p><em>доцент кафедри ОТ ФІОТ, к.т.н.</em><br>Андрій БОЛДАК</p>
+<p><a href="https://kpi.ua/">НТУУ “КИЇВСЬКИЙ ПОЛІТЕХНІЧНИЙ ІНСТИТУТ імені ІГОРЯ СІКОРСЬКОГО”</a><br><a href="https://fiot.kpi.ua/">Факультет інформатики та обчислювальної техніки</a><br><a href="https://ot.fiot.kpi.ua/">Кафедра обчислювальної техніки</a></p>
 <p>Київ</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="Вступ"><a class="header" href="#Вступ">Вступ</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="вступ"><a class="header" href="#вступ">Вступ</a></h1>
 <p>У вступі описується мета роботи і розглядається поставлене завдання з позиції її
 актуальності, значення її розв’язання для тієї предметної області, до якої відноситься
 тема бакалаврського проєкту.</p>
@@ -184,122 +201,114 @@
 <p>Наводяться
 основні технічні характеристики розробки й очікуваний технічно-економічний ефект
 від її реалізації.</p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="Розроблення-загальних-вимог-до-системи"><a class="header" href="#Розроблення-загальних-вимог-до-системи">Розроблення загальних вимог до системи</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="розроблення-загальних-вимог-до-системи"><a class="header" href="#розроблення-загальних-вимог-до-системи">Розроблення загальних вимог до системи</a></h1>
 <ul>
-<li><a href="./state-of-the-art.html">Аналіз предметної області</a></li>
-<li><a href="./stakeholders-needs.html">Запити зацікавлених осіб</a></li>
+<li><a href="#аналіз-предметної-області">Аналіз предметної області</a></li>
+<li><a href="#запити-зацікавлених-осіб">Запити зацікавлених осіб</a></li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="Аналіз-предметної-області"><a class="header" href="#Аналіз-предметної-області">Аналіз предметної області</a></h1>
-<h2 id="Вступ-1"><a class="header" href="#Вступ-1">Вступ</a></h2>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="аналіз-предметної-області"><a class="header" href="#аналіз-предметної-області">Аналіз предметної області</a></h1>
+<h2 id="вступ-1"><a class="header" href="#вступ-1">Вступ</a></h2>
 <p>У даному розділі буде детально проаналізовано предметну область системи організації та управління опитуваннями експертів. У глосарії буде визначено основну термінологію цієї області. Буде проведено аналіз наявних методів опитування. Проаналізуємо які існують підходи до вирішення подібних завдань. Під кінець звернемося до вже наявних аналогів даної системи та зробимо їхню порівняльну характеристику. У висновку буде зазначено, на які моменти слід зважати під час реалізації системи організації та управління опитуваннями експертів</p>
-<hr />
-<h1 id="Основні-визначення"><a class="header" href="#Основні-визначення"><strong>Основні визначення</strong></a></h1>
-<h2 id="Технічні-визначення"><a class="header" href="#Технічні-визначення">Технічні визначення</a></h2>
-<h2 id="Система-опитувань-survey-system"><a class="header" href="#Система-опитувань-survey-system"><strong>📝Система опитувань (Survey System)</strong></a></h2>
+<hr>
+<h1 id="основні-визначення"><a class="header" href="#основні-визначення"><strong>Основні визначення</strong></a></h1>
+<h2 id="технічні-визначення"><a class="header" href="#технічні-визначення">Технічні визначення</a></h2>
+<h2 id="система-опитувань-survey-system"><a class="header" href="#система-опитувань-survey-system"><strong>📝Система опитувань (Survey System)</strong></a></h2>
 <p>Система опитувань — це програмно-апаратний комплекс, призначений для створення, проведення та аналізу опитувань. Вона включає інструменти для формування запитань, збору відповідей, обробки результатів і візуалізації даних.</p>
 <p><a href="https://en.wikipedia.org/wiki/Opinion_poll">Детальніше про системи опитування</a></p>
-<h2 id="База-знань-knowledge-base"><a class="header" href="#База-знань-knowledge-base"><strong>📚База знань (Knowledge Base)</strong></a></h2>
+<h2 id="база-знань-knowledge-base"><a class="header" href="#база-знань-knowledge-base"><strong>📚База знань (Knowledge Base)</strong></a></h2>
 <p>База знань — це структурована інформаційна система, яка містить сукупність фактів, правил і евристик, що використовуються для прийняття рішень або аналізу отриманих даних. В системі опитувань база знань допомагає інтерпретувати відповіді експертів та формувати рекомендації.</p>
 <p><a href="https://en.wikipedia.org/wiki/Knowledge_base">Детальніше про бази знань</a></p>
-<h2 id="Експертна-система-expert-system"><a class="header" href="#Експертна-система-expert-system"><strong>💡Експертна система (Expert System)</strong></a></h2>
-<p>Експертна система — це комп'ютерна програма, яка використовує базу знань для імітації процесу прийняття рішень людиною-експертом у конкретній предметній області.</p>
+<h2 id="експертна-система-expert-system"><a class="header" href="#експертна-система-expert-system"><strong>💡Експертна система (Expert System)</strong></a></h2>
+<p>Експертна система — це комп’ютерна програма, яка використовує базу знань для імітації процесу прийняття рішень людиною-експертом у конкретній предметній області.</p>
 <p><a href="https://en.wikipedia.org/wiki/Expert_system">Детальніше про експертні системи</a></p>
-<h2 id="-Реляційна-база-даних-relational-database"><a class="header" href="#-Реляційна-база-даних-relational-database"><strong>🔄 Реляційна база даних (Relational Database)</strong></a></h2>
-<p>Реляційна база даних — це тип бази даних, в якому дані зберігаються в таблицях (відносних моделях), які взаємопов'язані через спільні атрибути (ключі). Вони використовуються для зберігання великих обсягів структурованої інформації та забезпечують ефективний доступ до неї за допомогою SQL.</p>
+<h2 id="-реляційна-база-даних-relational-database"><a class="header" href="#-реляційна-база-даних-relational-database"><strong>🔄 Реляційна база даних (Relational Database)</strong></a></h2>
+<p>Реляційна база даних — це тип бази даних, в якому дані зберігаються в таблицях (відносних моделях), які взаємопов’язані через спільні атрибути (ключі). Вони використовуються для зберігання великих обсягів структурованої інформації та забезпечують ефективний доступ до неї за допомогою SQL.</p>
 <p><a href="https://en.wikipedia.org/wiki/Relational_database">Детальніше про реляційні бази даних</a></p>
 <h2 id="sql"><a class="header" href="#sql"><strong>💻SQL</strong></a></h2>
 <p>SQL (англ. Structured query language — мова структурованих запитів) — декларативна мова програмування для взаємодії користувача з базами даних, що застосовується для формування запитів, оновлення і керування реляційними БД, створення схеми бази даних та її модифікації, системи контролю за доступом до бази даних.</p>
-<h2 id="Вона-використовується-для"><a class="header" href="#Вона-використовується-для">Вона використовується для:</a></h2>
+<h2 id="вона-використовується-для"><a class="header" href="#вона-використовується-для">Вона використовується для:</a></h2>
 <p>🗂 Формування запитів до реляційних баз даних (РБД)</p>
 <p>✏️ Оновлення і керування даними</p>
 <p>🏗 Створення та модифікації схеми бази даних</p>
 <p>🔐 Контролю доступу до даних</p>
 <p>💡 Важливо: SQL — це не система керування базами даних (СКБД) і не окремий програмний продукт. Вона виступає як інструмент для роботи з даними — формує інтерактивні запити або вбудовується в прикладні програми як інструкції для керування даними.</p>
-<h2 id="-Стандарт-sql-також-включає-функції-для"><a class="header" href="#-Стандарт-sql-також-включає-функції-для">🛠 Стандарт SQL також включає функції для:</a></h2>
+<h2 id="-стандарт-sql-також-включає-функції-для"><a class="header" href="#-стандарт-sql-також-включає-функції-для">🛠 Стандарт SQL також включає функції для:</a></h2>
 <p>📐 Визначення структури даних</p>
 <p>🔄 Зміни даних</p>
 <p>✅ Перевірки даних</p>
 <p>🛡 Захисту інформації</p>
 <p><a href="https://en.wikipedia.org/wiki/SQL">Детальніше про SQL</a></p>
-<h2 id="-Інтерфейс-програмування-додатків-api"><a class="header" href="#-Інтерфейс-програмування-додатків-api"><strong>💻 Інтерфейс програмування додатків (API)</strong></a></h2>
+<h2 id="-інтерфейс-програмування-додатків-api"><a class="header" href="#-інтерфейс-програмування-додатків-api"><strong>💻 Інтерфейс програмування додатків (API)</strong></a></h2>
 <p>API (Application Programming Interface) — це набір інтерфейсів і методів для взаємодії між програмами. В системах опитувань API можуть використовуватися для інтеграції з іншими системами, наприклад, для збору результатів з різних платформ або передачі результатів в інші системи для подальшого аналізу.</p>
 <p><a href="https://en.wikipedia.org/wiki/API">Детальніше про API</a></p>
-<h5 id="Загальні-визначення"><a class="header" href="#Загальні-визначення"><strong>Загальні визначення</strong></a></h5>
-<h2 id="Опитування-survey"><a class="header" href="#Опитування-survey"><strong>📝Опитування (Survey)</strong></a></h2>
+<h5 id="загальні-визначення"><a class="header" href="#загальні-визначення"><strong>Загальні визначення</strong></a></h5>
+<h2 id="опитування-survey"><a class="header" href="#опитування-survey"><strong>📝Опитування (Survey)</strong></a></h2>
 <p>Опитування — це метод збору інформації шляхом отримання відповідей на запитання від групи респондентів. Вони можуть бути анонімними або відкритими, проводитися в усній або письмовій формі, як в електронному вигляді, так і особисто.</p>
 <p><a href="https://en.wikipedia.org/wiki/Survey">Детальніше про опитування</a></p>
-<h2 id="-Експерт-expert"><a class="header" href="#-Експерт-expert"><strong>👨‍🏫 Експерт (Expert)</strong></a></h2>
+<h2 id="-експерт-expert"><a class="header" href="#-експерт-expert"><strong>👨‍🏫 Експерт (Expert)</strong></a></h2>
 <p>Експерт — це фахівець, який має глибокі знання та практичний досвід 🛠 у певній предметній області. Він здатний проводити аналіз ситуацій, надавати обґрунтовані оцінки та формулювати рекомендації для прийняття рішень.</p>
 <p><a href="https://en.wikipedia.org/wiki/Expert">Детальніше про експертів</a></p>
-<h2 id="-Експертне-опитування-expert-survey"><a class="header" href="#-Експертне-опитування-expert-survey"><strong>📝 Експертне опитування (Expert Survey)</strong></a></h2>
+<h2 id="-експертне-опитування-expert-survey"><a class="header" href="#-експертне-опитування-expert-survey"><strong>📝 Експертне опитування (Expert Survey)</strong></a></h2>
 <p>Експертне опитування — це метод збору даних 📊, що базується на думках фахівців, компетентних у певній сфері.</p>
-<h2 id="Використовується-для-отримання"><a class="header" href="#Використовується-для-отримання">Використовується для отримання:</a></h2>
+<h2 id="використовується-для-отримання"><a class="header" href="#використовується-для-отримання">Використовується для отримання:</a></h2>
 <p>📈 Професійних оцінок ситуацій та явищ</p>
 <p>🔮 Прогнозів щодо можливого розвитку подій</p>
 <p>💡 Рекомендацій для прийняття рішень і формування стратегій</p>
 <p><a href="https://academic.oup.com/edited-volume/34751/chapter-abstract/296609514?redirectedFrom=fulltext">Детальніше про експертів</a></p>
 <h2 id="-drag--drop"><a class="header" href="#-drag--drop"><strong>🎯 Drag &amp; Drop</strong></a></h2>
-<p>Drag &amp; Drop (перетягування) — форма виконання певних дій у графічних інтерфейсах користувача (GUI), що передбачає використання комп'ютерної миші або сенсорного екрана. У дослівному перекладі з англійської мови означає «тягни та кинь». Дія виконується шляхом оперування видимими на екрані комп'ютера об'єктами за допомогою миші. Суть дії полягає у перетягуванні віртуальних об'єктів з одного місця у інше і таким чином виконанні певних дій або у програмі, або у взаємодії кількох програм. Базовими прикладами Drag&amp;Drop дій є переміщення об'єкта (наприклад, перетягування файлу із файлового менеджера у вікно програми чи у те, чи інше місце ієрархії), перетягування виділеного тексту у редакторі із одного місця у інше, якщо це відбувається за допомогою миші.</p>
+<p>Drag &amp; Drop (перетягування) — форма виконання певних дій у графічних інтерфейсах користувача (GUI), що передбачає використання комп’ютерної миші або сенсорного екрана. У дослівному перекладі з англійської мови означає «тягни та кинь». Дія виконується шляхом оперування видимими на екрані комп’ютера об’єктами за допомогою миші. Суть дії полягає у перетягуванні віртуальних об’єктів з одного місця у інше і таким чином виконанні певних дій або у програмі, або у взаємодії кількох програм. Базовими прикладами Drag&amp;Drop дій є переміщення об’єкта (наприклад, перетягування файлу із файлового менеджера у вікно програми чи у те, чи інше місце ієрархії), перетягування виділеного тексту у редакторі із одного місця у інше, якщо це відбувається за допомогою миші.</p>
 <p><a href="https://uk.wikipedia.org/wiki/Drag-and-drop">Детальніше про Drag &amp; Drop</a></p>
-<h3 id="Методи-експертного-опитування"><a class="header" href="#Методи-експертного-опитування">Методи експертного опитування</a></h3>
-<h2 id="-Активні-методи"><a class="header" href="#-Активні-методи">🔥 Активні методи</a></h2>
+<h3 id="методи-експертного-опитування"><a class="header" href="#методи-експертного-опитування">Методи експертного опитування</a></h3>
+<h2 id="-активні-методи"><a class="header" href="#-активні-методи">🔥 Активні методи</a></h2>
 <ol>
-<li>🗣️ <strong>Інтерв'ю (Interview)</strong><br />
-Інтерв'ю — це метод збору інформації через безпосередню комунікацію з експертом, під час якої ставляться попередньо підготовлені або спонтанні запитання. Це дозволяє отримати <strong>детальні, персоналізовані</strong> відповіді та виявити нюанси, що можуть бути не очевидними у письмових запитах.</li>
+<li>🗣️ <strong>Інтерв’ю (Interview)</strong><br>Інтерв’ю — це метод збору інформації через безпосередню комунікацію з експертом, під час якої ставляться попередньо підготовлені або спонтанні запитання. Це дозволяє отримати <strong>детальні, персоналізовані</strong> відповіді та виявити нюанси, що можуть бути не очевидними у письмових запитах.</li>
 </ol>
-<p><a href="https://en.wikipedia.org/wiki/Interview">Детальніше про інтерв'ю</a></p>
+<p><a href="https://en.wikipedia.org/wiki/Interview">Детальніше про інтерв’ю</a></p>
 <ol start="2">
-<li>💬 <strong>Діалог (Dialogue)</strong><br />
-Діалог — це невимушена бесіда між дослідником і експертом, яка дозволяє <strong>гнучко змінювати напрямок розмови</strong> залежно від отриманих відповідей. Цей метод дає можливість виявити нові ідеї та <strong>розширити рамки обговорення</strong>.</li>
+<li>💬 <strong>Діалог (Dialogue)</strong><br>Діалог — це невимушена бесіда між дослідником і експертом, яка дозволяє <strong>гнучко змінювати напрямок розмови</strong> залежно від отриманих відповідей. Цей метод дає можливість виявити нові ідеї та <strong>розширити рамки обговорення</strong>.</li>
 </ol>
 <p><a href="https://en.wikipedia.org/wiki/Dialogue">Детальніше про діалог</a></p>
 <ol start="3">
-<li>🎮 <strong>Експертні ігри (Expert Games)</strong><br />
-Експертні ігри — це метод моделювання ситуацій, у яких експерти пропонують рішення на основі своїх знань і досвіду. Ці ігри дозволяють <strong>імітувати реальні умови</strong> та оцінити можливі варіанти розвитку подій, що дає змогу виявити <strong>нестандартні підходи</strong> до вирішення проблем.</li>
+<li>🎮 <strong>Експертні ігри (Expert Games)</strong><br>Експертні ігри — це метод моделювання ситуацій, у яких експерти пропонують рішення на основі своїх знань і досвіду. Ці ігри дозволяють <strong>імітувати реальні умови</strong> та оцінити можливі варіанти розвитку подій, що дає змогу виявити <strong>нестандартні підходи</strong> до вирішення проблем.</li>
 </ol>
-<hr />
-<h3 id="Цікаві-факти"><a class="header" href="#Цікаві-факти">Цікаві факти:</a></h3>
+<hr>
+<h3 id="цікаві-факти"><a class="header" href="#цікаві-факти">Цікаві факти:</a></h3>
 <ul>
-<li><strong>Інтерв'ю</strong> дозволяють не тільки отримати факти, але й <strong>зрозуміти мотивацію</strong> експерта.</li>
+<li><strong>Інтерв’ю</strong> дозволяють не тільки отримати факти, але й <strong>зрозуміти мотивацію</strong> експерта.</li>
 <li><strong>Діалоги</strong> можуть бути використані для генерації нових ідей у реальному часі.</li>
 <li><strong>Експертні ігри</strong> зазвичай застосовуються для <strong>пошуку інноваційних рішень</strong> в умовах невизначеності.</li>
 </ul>
-<hr />
-<h2 id="-Методи-роботи-з-групою"><a class="header" href="#-Методи-роботи-з-групою">🧑‍🤝‍🧑 Методи роботи з групою</a></h2>
+<hr>
+<h2 id="-методи-роботи-з-групою"><a class="header" href="#-методи-роботи-з-групою">🧑‍🤝‍🧑 Методи роботи з групою</a></h2>
 <ol>
-<li>🏛️ <strong>Круглий стіл (Round Table)</strong><br />
-Круглий стіл — це <strong>дискусія</strong> між експертами з метою всебічного аналізу проблеми. Учасники мають <strong>рівні права</strong> на висловлення думок, що дозволяє створити атмосферу <strong>відкритого обміну ідеями</strong>. Це сприяє кращому розумінню різних точок зору та прийняттю <strong>обґрунтованих рішень</strong>.</li>
+<li>🏛️ <strong>Круглий стіл (Round Table)</strong><br>Круглий стіл — це <strong>дискусія</strong> між експертами з метою всебічного аналізу проблеми. Учасники мають <strong>рівні права</strong> на висловлення думок, що дозволяє створити атмосферу <strong>відкритого обміну ідеями</strong>. Це сприяє кращому розумінню різних точок зору та прийняттю <strong>обґрунтованих рішень</strong>.</li>
 </ol>
 <p><a href="https://en.wikipedia.org/wiki/Round_Table">Детальніше про круглий стіл</a></p>
 <ol start="2">
-<li>💡 <strong>Мозковий штурм (Brainstorming)</strong><br />
-Мозковий штурм — це метод <strong>генерування ідей</strong> в групі експертів, спрямований на <strong>швидке знаходження рішень</strong> через колективну творчість. Всі учасники вільно висловлюють свої ідеї без критикування, що дозволяє максимально <strong>розкрити потенціал кожного</strong> та знайти нові підходи до вирішення проблем.</li>
+<li>💡 <strong>Мозковий штурм (Brainstorming)</strong><br>Мозковий штурм — це метод <strong>генерування ідей</strong> в групі експертів, спрямований на <strong>швидке знаходження рішень</strong> через колективну творчість. Всі учасники вільно висловлюють свої ідеї без критикування, що дозволяє максимально <strong>розкрити потенціал кожного</strong> та знайти нові підходи до вирішення проблем.</li>
 </ol>
 <p><a href="https://en.wikipedia.org/wiki/Brainstorming">Детальніше про мозковий штурм</a></p>
 <ol start="3">
-<li>🎭 <strong>Рольові ігри (Role-Playing Games)</strong><br />
-Рольові ігри — це метод, під час якого експерти <strong>розігрують ситуації</strong> з предметної області, щоб <strong>виробити оптимальні рішення</strong>. Імітація реальних ситуацій дає можливість глибше зануритись у проблему та випробувати різні стратегії вирішення в безпечному середовищі.</li>
+<li>🎭 <strong>Рольові ігри (Role-Playing Games)</strong><br>Рольові ігри — це метод, під час якого експерти <strong>розігрують ситуації</strong> з предметної області, щоб <strong>виробити оптимальні рішення</strong>. Імітація реальних ситуацій дає можливість глибше зануритись у проблему та випробувати різні стратегії вирішення в безпечному середовищі.</li>
 </ol>
 <p><a href="https://en.wikipedia.org/wiki/Role-playing_game">Детальніше про рольові ігри</a></p>
-<h2 id="-Пасивні-методи"><a class="header" href="#-Пасивні-методи">🧑‍💻 Пасивні методи</a></h2>
+<h2 id="-пасивні-методи"><a class="header" href="#-пасивні-методи">🧑‍💻 Пасивні методи</a></h2>
 <ol>
-<li>👀 <strong>Спостереження (Observation)</strong><br />
-Спостереження — це метод збору даних шляхом <strong>фіксації поведінки</strong> та дій експертів у процесі виконання завдань. Цей метод дозволяє отримати <strong>непрямі</strong> дані про експертів, їх підходи до роботи та взаємодію в реальних умовах.<br />
-Спостереження допомагає розкрити <strong>невидимі аспекти</strong> діяльності, які не завжди можуть бути виражені словами.</li>
+<li>👀 <strong>Спостереження (Observation)</strong><br>Спостереження — це метод збору даних шляхом <strong>фіксації поведінки</strong> та дій експертів у процесі виконання завдань. Цей метод дозволяє отримати <strong>непрямі</strong> дані про експертів, їх підходи до роботи та взаємодію в реальних умовах.<br>Спостереження допомагає розкрити <strong>невидимі аспекти</strong> діяльності, які не завжди можуть бути виражені словами.</li>
 </ol>
 <p><a href="https://en.wikipedia.org/wiki/Observation">Детальніше про спостереження</a></p>
 <ol start="2">
-<li>📄 <strong>Аналіз документів (Document Analysis)</strong><br />
-Аналіз документів — це вивчення звітів, статей, протоколів і інших матеріалів для отримання інформації, що стосується досліджуваної теми. Цей метод дає можливість <strong>відстежити тенденції</strong> та <strong>зібрати факти</strong> з наявних джерел без безпосередньої взаємодії з експертами.<br />
-Аналіз документів часто використовується для <strong>поглибленого дослідження</strong> теми на основі наявних записів.</li>
+<li>📄 <strong>Аналіз документів (Document Analysis)</strong><br>Аналіз документів — це вивчення звітів, статей, протоколів і інших матеріалів для отримання інформації, що стосується досліджуваної теми. Цей метод дає можливість <strong>відстежити тенденції</strong> та <strong>зібрати факти</strong> з наявних джерел без безпосередньої взаємодії з експертами.<br>Аналіз документів часто використовується для <strong>поглибленого дослідження</strong> теми на основі наявних записів.</li>
 </ol>
 <p><a href="https://en.wikipedia.org/wiki/Documentary_analysis">Детальніше про аналіз документів</a></p>
-<h2 id="-Анкета-та-анкетування"><a class="header" href="#-Анкета-та-анкетування">📄 <strong>Анкета та анкетування</strong></a></h2>
+<h2 id="-анкета-та-анкетування"><a class="header" href="#-анкета-та-анкетування">📄 <strong>Анкета та анкетування</strong></a></h2>
 <p>Анкета – поширений з ХІХ ст. вид діагностичних та дослідницьких методик, відомих як серії тематично пов’язаних питань, певним чином упорядкованих, відкритого або закритого типу, що містять питання демографічного характеру, наприклад: вік, професія, рівень освіти респондента тощо, та звертання до респондента.</p>
 <p>Анкетування – метод масового збору матеріалу за допомогою спеціально розроблених опитувальників, що називаються анкетами.Це різновид опитування, який передбачає заповнення респондентом власноруч спеціального бланку із запитаннями анкети, яка також містить інформацію соціально-демографічного характеру про респондента.</p>
 <p><a href="https://stud.com.ua/115567/marketing/vidi_ekspertnih_opituvan">Детальніше про анкети та анкетування</a></p>
-<hr />
-<h1 id="Підходи-та-способи-вирішення-завдання"><a class="header" href="#Підходи-та-способи-вирішення-завдання">Підходи та способи вирішення завдання</a></h1>
+<hr>
+<h1 id="підходи-та-способи-вирішення-завдання"><a class="header" href="#підходи-та-способи-вирішення-завдання">Підходи та способи вирішення завдання</a></h1>
 <pre><code>З добрим словом та пістолетом можна досягти набагато більше, ніж просто з добрим словом.
 Сунь-Дзи "Мистецтво війни" Глава 7                                                  
 </code></pre>
@@ -311,23 +320,22 @@
 Та практика показала інше. Образившись по нісенітниці, він викликав на дуель одного з вельмож (не найкращго шпагіста) і програв. 
 Мораль: якщо питаєте в когось думку, беріть людей не з одного середовища.
 </code></pre>
-<p>Власне у цьому і весь метод: дозволяє отримати узагальнену оцінку певного явища, інформація про який надходить із кількох <ins>незалежних</ins> джерел (від різних експертів). + кожен експерт оцінює об'єкти за кількома незалежними характеристиками.</p>
+<p>Власне у цьому і весь метод: дозволяє отримати узагальнену оцінку певного явища, інформація про який надходить із кількох <ins>незалежних</ins> джерел (від різних експертів). + кожен експерт оцінює об’єкти за кількома незалежними характеристиками.</p>
 <p>Метод можна поділити на три основні етапи:</p>
 <ol>
 <li>Збір та порівняння думок – отримані оцінки зіставляються між собою.</li>
-<li>Обробка даних – використання математичних і статистичних методів для аналізу оцінок, усунення суб'єктивних відхилень.</li>
-<li>Формування висновків – на основі опрацьованих даних формулюються об'єктивні та достовірні результати.\n</li>
+<li>Обробка даних – використання математичних і статистичних методів для аналізу оцінок, усунення суб’єктивних відхилень.</li>
+<li>Формування висновків – на основі опрацьованих даних формулюються об’єктивні та достовірні результати.\n</li>
 </ol>
 <p><a href="https://sci.house/yuridicheskaya-psihologiya-kniga-scibook/metod-nezalejnih-harakteristik.html">Детальніше про метод</a></p>
 <ul>
-<li><strong>Метод "Дельфі" ("Дельфі, як дельфін, тільки Дельфі")</strong></li>
+<li><strong>Метод “Дельфі” (“Дельфі, як дельфін, тільки Дельфі”)</strong></li>
 </ul>
 <pre><code>Ніколи не було бажання, читаючи якийсь цікавий роман, крикнути головному герою: "Розумник, що ти робиш? Подумай ще!"
 Ні? Шкода, бо це якраз про метод "Дельфі".
 </code></pre>
 <p>Анонімне опитування, проте є одна особливість: експерти мають можливість <ins>переглядати</ins> свої оцінки
-після ознайомлення з узагальненими думками інших учасників, що дозволяє поступово уточнювати та покращувати оцінку.<br />
-Експертам культурно кажуть: "Подумайте ще)"</p>
+після ознайомлення з узагальненими думками інших учасників, що дозволяє поступово уточнювати та покращувати оцінку.<br>Експертам культурно кажуть: “Подумайте ще)”</p>
 <p>Етапи методу:</p>
 <ol>
 <li>Перший тур: експерти дають свої оцінки без аргументації.</li>
@@ -337,7 +345,7 @@
 </ol>
 <p><a href="https://uk.wikipedia.org/wiki/%D0%94%D0%B5%D0%BB%D1%8C%D1%84%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BC%D0%B5%D1%82%D0%BE%D0%B4">Детальніше про метод</a></p>
 <ul>
-<li><strong>Метод "мозкового штурму"</strong></li>
+<li><strong>Метод “мозкового штурму”</strong></li>
 </ul>
 <pre><code>Яку ж розповісти тут цікаву історію?! Може знов про якогось монарха? Ні, вже було...
 А може про шоу "Що? Де? Коли?"? Його, вже багато хто не пам'ятає...
@@ -345,7 +353,7 @@
 </code></pre>
 <p>Мозковий штурм (brainstorming) — це один із найвідоміших методів колективного прийняття
 рішень, орієнтований на генерацію творчих ідей у невимушеній обстановці. Ключове слово:
-"невимушеній". Основна мета — подолати психологічні бар’єри та стереотипи мислення,
+“невимушеній”. Основна мета — подолати психологічні бар’єри та стереотипи мислення,
 що зазвичай стримують новаторські ідеї.</p>
 <p>Але на відмінну від інших методів, цей ще й має принципи:
 Вільне генерування ідей – учасники пропонують ідеї спонтанно, без попереднього обдумування.
@@ -361,7 +369,7 @@
 <p>Метод письмового опитування - заочний спосіб збору експертних думок шляхом розсилання
 спеціально підготовлених опитувальних листів або анкет. Він подібний до вільного
 інтерв’ю, але відрізняється письмовою формою, що дає змогу залучити ширше коло експертів.</p>
-<p>Основні методи':
+<p>Основні методи’:
 В опитувальниках зазвичай використовується 50-90% відкритих питань, що дозволяє отримати розгорнуті відповіді.
 Експерти самостійно заповнюють анкети без безпосереднього контакту з дослідником.
 Можливе проведення як у традиційному письмовому вигляді, так і через онлайн-формати.</p>
@@ -395,8 +403,8 @@
 </code></pre>
 <p>Метод неспеціаліста – це підхід до вирішення проблеми за участю експертів,
 які не мають безпосереднього досвіду в конкретній галузі, але є фахівцями у суміжних сферах.</p>
-<p>Ви запитаєте, "а для чого?"
-"Оригінальні ідеї та свіжість погляду" - відповімо ми.</p>
+<p>Ви запитаєте, “а для чого?”
+“Оригінальні ідеї та свіжість погляду” - відповімо ми.</p>
 <p><a href="http://elbib.in.ua/vidi-ekspertnogo-opituvannya-metodologiya-ta-metodi-sotsiologichnih-doslidjen.html#google_vignette">Детальніше про метод</a></p>
 <ul>
 <li><strong>Метод прогнозованих сценаріїв:</strong></li>
@@ -413,9 +421,9 @@
 <li>Песимістичний – найгірший можливий варіант.</li>
 <li>Проміжний (реалістичний) – найбільш ймовірний або очікуваний сценарій.</li>
 </ol>
-<h1 id="Порівняльна-характеристика-існуючих-засобів-вирішення-завдання"><a class="header" href="#Порівняльна-характеристика-існуючих-засобів-вирішення-завдання">Порівняльна характеристика існуючих засобів вирішення завдання</a></h1>
+<h1 id="порівняльна-характеристика-існуючих-засобів-вирішення-завдання"><a class="header" href="#порівняльна-характеристика-існуючих-засобів-вирішення-завдання">Порівняльна характеристика існуючих засобів вирішення завдання</a></h1>
 <p>Описані нижче засоби використовуються для вирішення поставленого завдання. Вони порівнюються за характеристиками FURPS: функціональність, зручність роботи, надійність, продуктивність і підтримка.</p>
-<h2 id="Опис-засобів"><a class="header" href="#Опис-засобів">Опис засобів</a></h2>
+<h2 id="опис-засобів"><a class="header" href="#опис-засобів">Опис засобів</a></h2>
 <h3 id="google-forms"><a class="header" href="#google-forms">Google Forms</a></h3>
 <p>Google Forms (англ. Google Forms) — програмне забезпечення для адміністрування опитування, що входить до складу безкоштовного вебпакету Google Docs Editors, пропонованого Google. Додаток дозволяє користувачам створювати та редагувати опитування в Інтернеті, співпрацюючи з іншими користувачами в режимі реального часу. Зібрану інформацію можна автоматично внести в електронну таблицю.</p>
 <p><a href="https://en.wikipedia.org/wiki/Google_Forms">Детальніше про Google Forms</a></p>
@@ -424,36 +432,42 @@
 <p><a href="https://en.wikipedia.org/wiki/Survio">Детальніше про Survio</a></p>
 <h3 id="surveymonkey"><a class="header" href="#surveymonkey">SurveyMonkey</a></h3>
 <p>SurveyMonkey - це сервіс для створення опитувань, а також масової розсилки анкет і виявлення тенденцій. Сервіс дозволяє швидко створювати опитування, налаштовувати їх вигляд, проводити A/B тестування, інтегрувати опитування на сайтах та соціальних мережах, створювати дуже детальні та візуальні звіти, захищати дані.</p>
-<h1 id="Детальніше-про-surveymonkey"><a class="header" href="#Детальніше-про-surveymonkey"><a href="https://en.wikipedia.org/wiki/SurveyMonkey">Детальніше про SurveyMonkey</a></a></h1>
+<h1 id="детальніше-про-surveymonkey"><a class="header" href="#детальніше-про-surveymonkey"><a href="https://en.wikipedia.org/wiki/SurveyMonkey">Детальніше про SurveyMonkey</a></a></h1>
 <p><a href="https://buklib.net/books/24508/">Детальніше про метод</a></p>
 <h3 id="typeform"><a class="header" href="#typeform">Typeform</a></h3>
 <p>Typeform — це онлайн-сервіс для створення красивих та інтерактивних форм, опитувань. Він славиться своїм естетичним та інтуїтивно зрозумілим інтерфейсом. Typeform дозволяє створювати анімаційні форми, опитування та анкети, які легко інтегруються у веб-сайти та додатки. Результати відображаються у зручному форматі для аналізу та використання.</p>
 <p><a href="https://en.wikipedia.org/wiki/Typeform_(service)">Детальніше про Typeform</a></p>
-<h3 id="oca"><a class="header" href="#oca">"OCA"</a></h3>
-<p>"OCA" - програмне забезпечення у відкритому доступі, була створена у 1989 році Інститутом соціології НАН України і успішно використовувалась для обробки та аналізу даних соціологічних та маркетологічних досліджень. На сьогоднішній день в рамках платформи "ОСА" доступні програмні технології, такі як OCA MakeForm, OCA CATI, OCA CAPI Android, OCA MakeFormPsy, OCA for Windows, OCA New Line, OCA New Line Technology та OCA Online, які дозволяють проводити різноманітні дослідження та аналізувати дані за допомогою комп'ютера.</p>
-<p><a href="https://oca.com.ua/index.php?t=101">Детальніше про "OCA"</a></p>
+<h3 id="oca"><a class="header" href="#oca">“OCA”</a></h3>
+<p>“OCA” - програмне забезпечення у відкритому доступі, була створена у 1989 році Інститутом соціології НАН України і успішно використовувалась для обробки та аналізу даних соціологічних та маркетологічних досліджень. На сьогоднішній день в рамках платформи “ОСА” доступні програмні технології, такі як OCA MakeForm, OCA CATI, OCA CAPI Android, OCA MakeFormPsy, OCA for Windows, OCA New Line, OCA New Line Technology та OCA Online, які дозволяють проводити різноманітні дослідження та аналізувати дані за допомогою комп’ютера.</p>
+<p><a href="https://oca.com.ua/index.php?t=101">Детальніше про “OCA”</a></p>
 <h3 id="surveyjs"><a class="header" href="#surveyjs">SurveyJS</a></h3>
 <p>SurveyJS — це набір компонентів JavaScript, які дозволяють вам і вашим користувачам створювати опитування, вікторини, опитування та інші веб-форми, зберігати їх у вашій базі даних і візуалізувати результати опитування на користувацьких інформаційних панелях.</p>
 <p><a href="https://surveyjs.io/documentation">Детальніше про SurveyJS</a></p>
-<h4 id="Порівняльна-таблиця"><a class="header" href="#Порівняльна-таблиця">Порівняльна таблиця</a></h4>
-<div class="table-wrapper"><table><thead><tr><th>Засіб</th><th>Functionality (Функціональність)</th><th>Usability (Зручність)</th><th>Reliability (Надійність)</th><th>Performance (Продуктивність)</th><th>Supportability (Підтримка)</th></tr></thead><tbody>
+<h4 id="порівняльна-таблиця"><a class="header" href="#порівняльна-таблиця">Порівняльна таблиця</a></h4>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Засіб</th><th>Functionality (Функціональність)</th><th>Usability (Зручність)</th><th>Reliability (Надійність)</th><th>Performance (Продуктивність)</th><th>Supportability (Підтримка)</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>Google Forms</strong></td><td>Дозволяє створювати опитування, анкети, тести та форми для збору даних. Підтримує різні типи запитань, інтегрується з Google Sheets.</td><td>Простий інтерфейс, зручне створення форм через drag-and-drop. Доступний на будь-якому пристрої.</td><td>Стабільна робота, автоматичне збереження даних, мінімальний ризик втрати інформації.</td><td>Швидко обробляє велику кількість відповідей, легко інтегрується з іншими сервісами Google.</td><td>Офіційна документація, підтримка від Google, доступні навчальні матеріали та форуми.</td></tr>
 <tr><td><strong>Survio</strong></td><td>Онлайн-платформа для створення опитувань і анкет. Підтримує різні типи запитань, автоматичний аналіз відповідей, генерацію звітів та експорт у різні формати.</td><td>Інтуїтивно зрозумілий інтерфейс, велика кількість шаблонів для швидкого створення анкет.</td><td>Стабільна робота, збереження даних у хмарі, можливість резервного копіювання.</td><td>Висока швидкодія, швидке завантаження анкет, ефективна обробка великої кількості відповідей.</td><td>Офіційна підтримка, база знань, навчальні матеріали, платні тарифні плани з розширеною підтримкою.</td></tr>
 <tr><td><strong>SurveyMonkey</strong></td><td>Потужний інструмент для створення опитувань, тестів і анкет. Підтримує логіку питань, аналітику відповідей, інтеграцію з CRM та іншими сервісами.</td><td>Зручний інтерфейс, наявність шаблонів, можливість налаштовувати дизайн і структуру опитувань.</td><td>Висока стабільність, автоматичне збереження відповідей, шифрування даних.</td><td>Оптимізована швидкодія навіть при великій кількості респондентів, швидка обробка відповідей.</td><td>Офіційна підтримка, навчальні матеріали, форум користувачів, доступні тарифні плани з розширеною підтримкою.</td></tr>
 <tr><td><strong>Typeform</strong></td><td>Інтерактивний сервіс для створення форм, опитувань і вікторин. Підтримує логіку питань, мультимедіа (зображення, відео), інтеграції з іншими платформами (Zapier, Slack, HubSpot).</td><td>Сучасний та мінімалістичний дизайн, плавний досвід проходження опитувань, мобільна адаптація.</td><td>Висока надійність, автоматичне збереження відповідей, шифрування даних для безпеки.</td><td>Оптимізована швидкодія, висока продуктивність навіть при складних анкетах та інтеграціях.</td><td>Офіційна підтримка, база знань, навчальні матеріали, API для розробників.</td></tr>
-<tr><td><strong>"OCA"</strong></td><td>Гнучкість налаштувань під конкретні потреби проєкту.</td><td>Складний інтерфейс, можливість глибокої персоналізації.</td><td>Включає всі базові функції: оновлення, підтримку та захист даних.</td><td>Централізоване управління з автоматизацією, можливі затримки через складність системи.</td><td>Спеціалізована підтримка для окремих проєктів, але вимагає більше ресурсів.</td></tr>
+<tr><td><strong>“OCA”</strong></td><td>Гнучкість налаштувань під конкретні потреби проєкту.</td><td>Складний інтерфейс, можливість глибокої персоналізації.</td><td>Включає всі базові функції: оновлення, підтримку та захист даних.</td><td>Централізоване управління з автоматизацією, можливі затримки через складність системи.</td><td>Спеціалізована підтримка для окремих проєктів, але вимагає більше ресурсів.</td></tr>
 <tr><td><strong>SurveyJS</strong></td><td>Розширені можливості налаштування, інтеграція у веб-додатки.</td><td>Вимагає технічних навичок для освоєння.</td><td>Надійність залежить від рівня конфігурації користувача.</td><td>Швидкість обробки даних варіюється залежно від налаштувань.</td><td>Підтримка доступна через форуми та спільноти розробників.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
 <p>Усі представлені засоби мають свої переваги та недоліки, що впливають на їх вибір залежно від конкретних потреб.</p>
-<h2 id="Висновки"><a class="header" href="#Висновки">Висновки</a></h2>
-<p>Система організації та управління опитуваннями експертів є важливою для аналізу бізнес процесів, аналізу вимог ринку. Серед зазнчених вище систем найкращим варіантом для вирішення поставленої задачі є система "SurveyMonkey", хоча у ній є кілька недоліків. До них входить доволі складний і не завжди зрозумілий інтерфейс та лише платний варінат використання для проведення опитування серед багатьох людей. Є сенс розробити систему, де клієнти могли б отримувати відповіді на опитування безкоштовно</p>
-<h2 id="Посилання"><a class="header" href="#Посилання">Посилання</a></h2>
+<h2 id="висновки"><a class="header" href="#висновки">Висновки</a></h2>
+<p>Система організації та управління опитуваннями експертів є важливою для аналізу бізнес процесів, аналізу вимог ринку. Серед зазнчених вище систем найкращим варіантом для вирішення поставленої задачі є система “SurveyMonkey”, хоча у ній є кілька недоліків. До них входить доволі складний і не завжди зрозумілий інтерфейс та лише платний варінат використання для проведення опитування серед багатьох людей. Є сенс розробити систему, де клієнти могли б отримувати відповіді на опитування безкоштовно</p>
+<h2 id="посилання"><a class="header" href="#посилання">Посилання</a></h2>
 <p><a href="https://en.wikipedia.org/wiki/Google_Forms">Детальніше про Google Forms</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Survio">Детальніше про Survio</a></p>
 <p><a href="https://en.wikipedia.org/wiki/SurveyMonkey">Детальніше про SurveyMonkey</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Typeform_(service)">Детальніше про Typeform</a></p>
-<p><a href="https://oca.com.ua/index.php?t=101">Детальніше про "OCA"</a></p>
+<p><a href="https://oca.com.ua/index.php?t=101">Детальніше про “OCA”</a></p>
 <p><a href="https://surveyjs.io/documentation">Детальніше про SurveyJS</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Opinion_poll">Детальніше про системи опитування</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Knowledge_base">Детальніше про бази знан</a></p>
@@ -464,7 +478,7 @@
 <p><a href="https://en.wikipedia.org/wiki/Survey">Детальніше про опитування</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Expert">Детальніше про експертів</a></p>
 <p><a href="https://uk.wikipedia.org/wiki/Drag-and-drop">Детальніше про Drag &amp; Drop</a></p>
-<p><a href="https://en.wikipedia.org/wiki/Interview">Детальніше про інтерв'ю</a></p>
+<p><a href="https://en.wikipedia.org/wiki/Interview">Детальніше про інтерв’ю</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Dialogue">Детальніше про діалог</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Round_Table">Детальніше про круглий стіл</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Brainstorming">Детальніше про мозковий штурм</a></p>
@@ -472,156 +486,187 @@
 <p><a href="https://en.wikipedia.org/wiki/Observation">Детальніше про спостереження</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Documentary_analysis">Детальніше про аналіз документів</a></p>
 <p><a href="https://stud.com.ua/115567/marketing/vidi_ekspertnih_opituvan">Детальніше про анкети та анкетування</a></p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="Запити-зацікавлених-осіб"><a class="header" href="#Запити-зацікавлених-осіб">Запити зацікавлених осіб</a></h1>
-<h2 id="Вступ-2"><a class="header" href="#Вступ-2">Вступ</a></h2>
-<p>У цьому розділі описані потреби та вимоги людей, які користуватимуться системою "Expert-O-Matic" або зацікавлені в її роботі. Він допомагає визначити, як система повинна працювати, щоб відповідати потребам користувачів та покращувати процес організації та управління експертними опитуваннями.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="запити-зацікавлених-осіб"><a class="header" href="#запити-зацікавлених-осіб">Запити зацікавлених осіб</a></h1>
+<h2 id="вступ-2"><a class="header" href="#вступ-2">Вступ</a></h2>
+<p>У цьому розділі описані потреби та вимоги людей, які користуватимуться системою “Expert-O-Matic” або зацікавлені в її роботі. Він допомагає визначити, як система повинна працювати, щоб відповідати потребам користувачів та покращувати процес організації та управління експертними опитуваннями.</p>
 <p>Тут розглядаються ключові аспекти: мета створення системи, її зв’язок з іншими проєктами, основні терміни, бізнес-процеси та функціональні вимоги. Також пояснюється, які проблеми вирішує система та як вона забезпечує зручність, безпеку й ефективність.</p>
-<hr />
-<h3 id="Мета"><a class="header" href="#Мета">Мета</a></h3>
+<hr>
+<h3 id="мета"><a class="header" href="#мета">Мета</a></h3>
 <p>Сформувати розуміння ключових вимог зацікавлених осіб, щоб спрямувати розвиток системи у відповідності до їхніх потреб. Це дозволить підвищити ефективність роботи з опитуваннями та забезпечити якісний аналіз отриманих даних.</p>
-<hr />
-<h3 id="Контекст"><a class="header" href="#Контекст">Контекст</a></h3>
+<hr>
+<h3 id="контекст"><a class="header" href="#контекст">Контекст</a></h3>
 <p>Цей документ містить теоретичні відомості, визначення та загальний огляд функціональності, які допоможуть розробникам розуміти напрямок роботи над програмним продуктом, а клієнтам — сформувати чітке уявлення про його можливості та очікувані результати.</p>
-<p>Він безпосередньо пов'язаний з:</p>
+<p>Він безпосередньо пов’язаний з:</p>
 <ul>
 <li><a href="https://forms.google.com">Google Forms</a>, <a href="https://www.surveymonkey.com">SurveyMonkey</a>, <a href="https://www.qualtrics.com">Qualtrics</a> – системами збору та аналізу даних, що використовуються для обробки опитувань.</li>
 <li>Внутрішні <strong>CRM-системи</strong>, <strong>ERP-рішення</strong> – адміністративними панелями управління, які забезпечують налаштування опитувань, управління користувачами та доступами.</li>
 <li><a href="https://powerbi.microsoft.com">Power BI</a>, <a href="https://www.tableau.com">Tableau</a>, <a href="https://datastudio.google.com">Google Data Studio</a> – бізнес-аналітичними інструментами, що використовують результати опитувань для стратегічного планування.</li>
 <li><a href="https://www.atlassian.com/software/jira">Jira</a>, <a href="https://trello.com">Trello</a>, <a href="https://asana.com">Asana</a> – системами управління проєктами, які можуть інтегруватися із системою для автоматизації процесів опитування та аналізу результатів.</li>
 </ul>
-<hr />
-<h3 id="Основні-визначення-та-скорочення"><a class="header" href="#Основні-визначення-та-скорочення">Основні визначення та скорочення</a></h3>
-<p><a href="https://uk.wikipedia.org/wiki/%D0%97%D0%B0%D1%86%D1%96%D0%BA%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B0_%D0%BE%D1%81%D0%BE%D0%B1%D0%B0">Зацікавлена особа</a> – фізична особа або група, яка має законний інтерес до компанії, організації чи бізнесу.</p>
-<p><a href="https://uk.wikipedia.org/wiki/%D0%86%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81_%D0%BA%D0%BE%D1%80%D0%B8%D1%81%D1%82%D1%83%D0%B2%D0%B0%D1%87%D0%B0">Інтерфейс користувача</a> – візуалізація компонентів сайту чи додатка, з якими будуть безпосередньо взаємодіяти користувачі.</p>
-<p><a href="https://uk.wikipedia.org/wiki/%D0%9E%D0%BF%D0%B8%D1%82%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F">Опитування</a> – процес збору інформації від респондентів за допомогою спеціально розроблених анкет.</p>
-<p><a href="https://uk.wikipedia.org/wiki/%D0%90%D0%BD%D0%B0%D0%BB%D1%96%D1%82%D0%B8%D0%BA">Аналітик</a> – користувач, який займається обробкою та аналізом отриманих відповідей.</p>
-<p><a href="https://uk.wikipedia.org/wiki/%D0%A0%D0%B5%D1%81%D0%BF%D0%BE%D0%BD%D0%B4%D0%B5%D0%BD%D1%82">Респондент</a> – людина, яка відповідає на запитання опитування.</p>
-<p><a href="https://uk.wikipedia.org/wiki/%D0%90%D0%B4%D0%BC%D1%96%D0%BD%D1%96%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%BE%D1%80">Адміністратор</a> – користувач із правами управління системою, який налаштовує параметри доступу та контролює процеси.</p>
-<p><a href="https://uk.wikipedia.org/wiki/%D0%9A%D0%BB%D1%96%D1%94%D0%BD%D1%82">Клієнт</a> – користувач, який створює опитування, аналізує результати та керує процесом збору даних.</p>
-<p><a href="https://uk.wikipedia.org/wiki/%D0%95%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82">Експерт</a> – спеціаліст, що відповідає на запитання опитувань із врахуванням своєї професійної компетенції.</p>
+<hr>
+<h3 id="основні-визначення-та-скорочення"><a class="header" href="#основні-визначення-та-скорочення">Основні визначення та скорочення</a></h3>
+<p><a href="https://uk.wikipedia.org/wiki/Зацікавлена_особа">Зацікавлена особа</a> – фізична особа або група, яка має законний інтерес до компанії, організації чи бізнесу.</p>
+<p><a href="https://uk.wikipedia.org/wiki/Інтерфейс_користувача">Інтерфейс користувача</a> – візуалізація компонентів сайту чи додатка, з якими будуть безпосередньо взаємодіяти користувачі.</p>
+<p><a href="https://uk.wikipedia.org/wiki/Опитування">Опитування</a> – процес збору інформації від респондентів за допомогою спеціально розроблених анкет.</p>
+<p><a href="https://uk.wikipedia.org/wiki/Аналітик">Аналітик</a> – користувач, який займається обробкою та аналізом отриманих відповідей.</p>
+<p><a href="https://uk.wikipedia.org/wiki/Респондент">Респондент</a> – людина, яка відповідає на запитання опитування.</p>
+<p><a href="https://uk.wikipedia.org/wiki/Адміністратор">Адміністратор</a> – користувач із правами управління системою, який налаштовує параметри доступу та контролює процеси.</p>
+<p><a href="https://uk.wikipedia.org/wiki/Клієнт">Клієнт</a> – користувач, який створює опитування, аналізує результати та керує процесом збору даних.</p>
+<p><a href="https://uk.wikipedia.org/wiki/Експерт">Експерт</a> – спеціаліст, що відповідає на запитання опитувань із врахуванням своєї професійної компетенції.</p>
 <p><a href="https://uk.wikipedia.org/wiki/CRM">CRM-система</a> – програмне забезпечення для управління відносинами з клієнтами та оптимізації бізнес-процесів.</p>
-<p><a href="https://uk.wikipedia.org/wiki/ERP-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0">ERP-система</a> – комплексне програмне рішення для управління ресурсами підприємства.</p>
-<h2 id="-Посилання"><a class="header" href="#-Посилання">🔗 Посилання</a></h2>
+<p><a href="https://uk.wikipedia.org/wiki/ERP-система">ERP-система</a> – комплексне програмне рішення для управління ресурсами підприємства.</p>
+<h2 id="-посилання"><a class="header" href="#-посилання">🔗 Посилання</a></h2>
 <ol>
-<li><a href="https://uk.wikipedia.org/wiki/%D0%97%D0%B0%D1%86%D1%96%D0%BA%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B0_%D0%BE%D1%81%D0%BE%D0%B1%D0%B0">Зацікавлена особа</a></li>
-<li><a href="https://uk.wikipedia.org/wiki/%D0%86%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81_%D0%BA%D0%BE%D1%80%D0%B8%D1%81%D1%82%D1%83%D0%B2%D0%B0%D1%87%D0%B0">Інтерфейс користувача</a></li>
-<li><a href="https://uk.wikipedia.org/wiki/%D0%9E%D0%BF%D0%B8%D1%82%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F">Опитування</a></li>
-<li><a href="https://uk.wikipedia.org/wiki/%D0%90%D0%BD%D0%B0%D0%BB%D1%96%D1%82%D0%B8%D0%BA">Аналітик</a></li>
-<li><a href="https://uk.wikipedia.org/wiki/%D0%A0%D0%B5%D1%81%D0%BF%D0%BE%D0%BD%D0%B4%D0%B5%D0%BD%D1%82">Респондент</a></li>
+<li><a href="https://uk.wikipedia.org/wiki/Зацікавлена_особа">Зацікавлена особа</a></li>
+<li><a href="https://uk.wikipedia.org/wiki/Інтерфейс_користувача">Інтерфейс користувача</a></li>
+<li><a href="https://uk.wikipedia.org/wiki/Опитування">Опитування</a></li>
+<li><a href="https://uk.wikipedia.org/wiki/Аналітик">Аналітик</a></li>
+<li><a href="https://uk.wikipedia.org/wiki/Респондент">Респондент</a></li>
 <li><a href="https://uk.wikipedia.org/wiki/CRM">CRM-система</a></li>
-<li><a href="https://uk.wikipedia.org/wiki/ERP-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0">ERP-система</a></li>
+<li><a href="https://uk.wikipedia.org/wiki/ERP-система">ERP-система</a></li>
 <li><a href="https://www.google.com/forms/about/">Google Forms</a></li>
 <li><a href="https://www.surveymonkey.com/">SurveyMonkey</a></li>
 <li><a href="https://powerbi.microsoft.com/">Power BI</a></li>
 <li><a href="https://www.tableau.com/">Tableau</a></li>
 <li><a href="https://datastudio.google.com/">Google Data Studio</a></li>
 </ol>
-<h2 id="-Короткий-зміст"><a class="header" href="#-Короткий-зміст">📜 Короткий зміст</a></h2>
+<h2 id="-короткий-зміст"><a class="header" href="#-короткий-зміст">📜 Короткий зміст</a></h2>
 <ul>
-<li><a href="stakeholders-needs.html#-%D1%85%D0%B0%D1%80%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0-%D0%B4%D1%96%D0%BB%D0%BE%D0%B2%D0%B8%D1%85-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%96%D0%B2">🚀 Характеристика ділових процесів</a>
+<li><a href="#-характеристика-ділових-процесів">🚀 Характеристика ділових процесів</a>
 <ul>
-<li><a href="stakeholders-needs.html#-%D0%B2%D0%BF%D0%BB%D0%B8%D0%B2%D0%BE%D0%B2%D1%96-%D1%84%D0%B0%D0%BA%D1%82%D0%BE%D1%80%D0%B8-%D0%B1%D1%96%D0%B7%D0%BD%D0%B5%D1%81%D1%83">🌍 Впливові фактори бізнесу</a></li>
-<li><a href="stakeholders-needs.html#-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%96-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D0%B8-%D0%B1%D1%96%D0%B7%D0%BD%D0%B5%D1%81%D1%83">📌 Основні процеси бізнесу</a>
+<li><a href="#-впливові-фактори-бізнесу">🌍 Впливові фактори бізнесу</a></li>
+<li><a href="#-основні-процеси-бізнесу">📌 Основні процеси бізнесу</a>
 <ul>
-<li><a href="stakeholders-needs.html#1%EF%B8%8F%E2%83%A3-%D0%BF%D1%96%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0-%D1%82%D0%B0-%D1%80%D0%B5%D0%B0%D0%BB%D1%96%D0%B7%D0%B0%D1%86%D1%96%D1%8F-%D0%BE%D0%BF%D0%B8%D1%82%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F">1️⃣ Підготовка та реалізація опитування</a></li>
-<li><a href="stakeholders-needs.html#2%EF%B8%8F%E2%83%A3-%D0%B0%D0%BD%D0%B0%D0%BB%D1%96%D0%B7-%D0%B7%D1%96%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D1%85-%D0%B4%D0%B0%D0%BD%D0%B8%D1%85">2️⃣ Аналіз зібраних даних</a></li>
-<li><a href="stakeholders-needs.html#3%EF%B8%8F%E2%83%A3-%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%96%D0%BD%D0%BD%D1%8F-%D0%BA%D0%BE%D1%80%D0%B8%D1%81%D1%82%D1%83%D0%B2%D0%B0%D1%87%D0%B0%D0%BC%D0%B8-%D0%B2-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%96">3️⃣ Управління користувачами в системі</a></li>
-<li><a href="stakeholders-needs.html#4%EF%B8%8F%E2%83%A3-%D1%84%D0%BE%D1%80%D0%BC%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F-%D1%82%D0%B0-%D0%B0%D0%B4%D0%BC%D1%96%D0%BD%D1%96%D1%81%D1%82%D1%80%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F-%D0%BE%D0%BF%D0%B8%D1%82%D1%83%D0%B2%D0%B0%D0%BD%D1%8C">4️⃣ Формування та адміністрування опитувань</a></li>
-<li><a href="stakeholders-needs.html#5%EF%B8%8F%E2%83%A3-%D0%B5%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82-%D1%82%D0%B0-%D0%B0%D0%BD%D0%B0%D0%BB%D1%96%D0%B7-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D1%96%D0%B2">5️⃣ Експорт та аналіз результатів</a></li>
+<li><a href="#1️⃣-підготовка-та-реалізація-опитування">1️⃣ Підготовка та реалізація опитування</a></li>
+<li><a href="#2️⃣-аналіз-зібраних-даних">2️⃣ Аналіз зібраних даних</a></li>
+<li><a href="#3️⃣-управління-користувачами-в-системі">3️⃣ Управління користувачами в системі</a></li>
+<li><a href="#4️⃣-формування-та-адміністрування-опитувань">4️⃣ Формування та адміністрування опитувань</a></li>
+<li><a href="#5️⃣-експорт-та-аналіз-результатів">5️⃣ Експорт та аналіз результатів</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="stakeholders-needs.html#-%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%B8%D0%B9-%D0%BE%D0%B3%D0%BB%D1%8F%D0%B4-%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D1%83">🔍 Короткий огляд продукту</a></li>
-<li><a href="stakeholders-needs.html#-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D1%96%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%96%D1%81%D1%82%D1%8C">⚙️ Функціональність</a>
+<li><a href="#-короткий-огляд-продукту">🔍 Короткий огляд продукту</a></li>
+<li><a href="#-функціональність">⚙️ Функціональність</a>
 <ul>
-<li><a href="stakeholders-needs.html#-%D0%BA%D0%BB%D1%96%D1%94%D0%BD%D1%82">🏢 Клієнт</a></li>
-<li><a href="stakeholders-needs.html#-%D0%B5%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D1%82">🎯 Експерт</a></li>
+<li><a href="#-клієнт">🏢 Клієнт</a></li>
+<li><a href="#-експерт">🎯 Експерт</a></li>
 </ul>
 </li>
-<li><a href="stakeholders-needs.html#-%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%BD%D1%96%D1%81%D1%82%D1%8C">🎨 Практичність</a></li>
-<li><a href="stakeholders-needs.html#-%D0%BD%D0%B0%D0%B4%D1%96%D0%B9%D0%BD%D1%96%D1%81%D1%82%D1%8C">🔐 Надійність</a></li>
-<li><a href="stakeholders-needs.html#-%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%96%D1%81%D1%82%D1%8C">🚀 Продуктивність</a></li>
-<li><a href="stakeholders-needs.html#-%D0%B5%D0%BA%D1%81%D0%BF%D0%BB%D1%83%D0%B0%D1%82%D0%B0%D1%86%D1%96%D0%B9%D0%BD%D0%B0-%D0%BF%D1%80%D0%B8%D0%B4%D0%B0%D1%82%D0%BD%D1%96%D1%81%D1%82%D1%8C">🛠️ Експлуатаційна придатність</a></li>
+<li><a href="#-практичність">🎨 Практичність</a></li>
+<li><a href="#-надійність">🔐 Надійність</a></li>
+<li><a href="#-продуктивність">🚀 Продуктивність</a></li>
+<li><a href="#-експлуатаційна-придатність">🛠️ Експлуатаційна придатність</a></li>
 </ul>
-<h1 id="-Характеристика-ділових-процесів"><a class="header" href="#-Характеристика-ділових-процесів">🚀 Характеристика ділових процесів</a></h1>
-<h2 id="-Впливові-фактори-бізнесу"><a class="header" href="#-Впливові-фактори-бізнесу">🌍 Впливові фактори бізнесу</a></h2>
-<h3 id="-Зовнішні-фактори-бізнес-актори"><a class="header" href="#-Зовнішні-фактори-бізнес-актори">🔹 Зовнішні фактори (бізнес-актори)</a></h3>
+<h1 id="-характеристика-ділових-процесів"><a class="header" href="#-характеристика-ділових-процесів">🚀 Характеристика ділових процесів</a></h1>
+<h2 id="-впливові-фактори-бізнесу"><a class="header" href="#-впливові-фактори-бізнесу">🌍 Впливові фактори бізнесу</a></h2>
+<h3 id="-зовнішні-фактори-бізнес-актори"><a class="header" href="#-зовнішні-фактори-бізнес-актори">🔹 Зовнішні фактори (бізнес-актори)</a></h3>
 <ul>
 <li>👥 Клієнти</li>
 <li>🤝 Партнери</li>
 <li>🏛️ Регулюючі органи</li>
 <li>⚔️ Конкуренти</li>
 </ul>
-<h3 id="-Внутрішні-фактори-робітники"><a class="header" href="#-Внутрішні-фактори-робітники">🔹 Внутрішні фактори (робітники)</a></h3>
+<h3 id="-внутрішні-фактори-робітники"><a class="header" href="#-внутрішні-фактори-робітники">🔹 Внутрішні фактори (робітники)</a></h3>
 <ul>
 <li>👨‍💼 Адміністратори</li>
 <li>📊 Аналітики</li>
 <li>📋 Менеджери</li>
 <li>🧑‍💻 Користувачі системи</li>
 </ul>
-<h2 id="-Основні-процеси-бізнесу"><a class="header" href="#-Основні-процеси-бізнесу">📌 Основні процеси бізнесу</a></h2>
-<h3 id="1-Підготовка-та-реалізація-опитування"><a class="header" href="#1-Підготовка-та-реалізація-опитування">1️⃣ Підготовка та реалізація опитування</a></h3>
+<h2 id="-основні-процеси-бізнесу"><a class="header" href="#-основні-процеси-бізнесу">📌 Основні процеси бізнесу</a></h2>
+<h3 id="1-підготовка-та-реалізація-опитування"><a class="header" href="#1-підготовка-та-реалізація-опитування">1️⃣ Підготовка та реалізація опитування</a></h3>
 <h4 id="surveyprepare"><a class="header" href="#surveyprepare">SURVEY.PREPARE</a></h4>
-<div class="table-wrapper"><table><thead><tr><th><strong>Поле</strong></th><th><strong>Значення</strong></th></tr></thead><tbody>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>Поле</strong></th><th><strong>Значення</strong></th></tr>
+</thead>
+<tbody>
 <tr><td><strong>Назва</strong></td><td>Підготовка та запуск опитування</td></tr>
 <tr><td><strong>Учасники</strong></td><td>Аналітик, менеджер, респондент, система</td></tr>
 <tr><td><strong>Передумови</strong></td><td>Заплановане проведення опитування, готовий список цільової аудиторії</td></tr>
 <tr><td><strong>Результат</strong></td><td>Опитування успішно проведено, отримані відповіді</td></tr>
 <tr><td><strong>Виключні ситуації</strong></td><td>- Відсутність достатньої кількості респондентів <br> - Технічні проблеми системи <br> - Невідповідність формату опитувальника вимогам</td></tr>
 <tr><td><strong>Основний сценарій</strong></td><td>1. Аналітик розробляє структуру опитування. <br> 2. Менеджер перевіряє та узгоджує опитувальник. <br> 3. Опитування розсилається цільовій аудиторії. <br> 4. Респонденти заповнюють опитувальник. <br> 5. Дані передаються в систему для аналізу.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<hr />
-<h3 id="2-Аналіз-зібраних-даних"><a class="header" href="#2-Аналіз-зібраних-даних">2️⃣ Аналіз зібраних даних</a></h3>
+<hr>
+<h3 id="2-аналіз-зібраних-даних"><a class="header" href="#2-аналіз-зібраних-даних">2️⃣ Аналіз зібраних даних</a></h3>
 <h4 id="surveyanalyze"><a class="header" href="#surveyanalyze">SURVEY.ANALYZE</a></h4>
-<div class="table-wrapper"><table><thead><tr><th><strong>Поле</strong></th><th><strong>Значення</strong></th></tr></thead><tbody>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>Поле</strong></th><th><strong>Значення</strong></th></tr>
+</thead>
+<tbody>
 <tr><td><strong>Назва</strong></td><td>Аналіз отриманих відповідей</td></tr>
 <tr><td><strong>Учасники</strong></td><td>Аналітик, система, замовник</td></tr>
 <tr><td><strong>Передумови</strong></td><td>Отримані результати опитування</td></tr>
 <tr><td><strong>Результат</strong></td><td>Аналітичний звіт на основі опитування</td></tr>
 <tr><td><strong>Виключні ситуації</strong></td><td>- Неповні або некоректні дані <br> - Недостатня кількість відповідей</td></tr>
 <tr><td><strong>Основний сценарій</strong></td><td>1. Система обробляє отримані дані. <br> 2. Аналітик виконує верифікацію та чистку даних. <br> 3. Проводиться статистичний аналіз. <br> 4. Генерується звіт та візуалізація даних. <br> 5. Замовник отримує результати у вигляді графіків та звіту.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<hr />
-<h3 id="3-Управління-користувачами-в-системі"><a class="header" href="#3-Управління-користувачами-в-системі">3️⃣ Управління користувачами в системі</a></h3>
+<hr>
+<h3 id="3-управління-користувачами-в-системі"><a class="header" href="#3-управління-користувачами-в-системі">3️⃣ Управління користувачами в системі</a></h3>
 <h4 id="usermanagement"><a class="header" href="#usermanagement">USER.MANAGEMENT</a></h4>
-<div class="table-wrapper"><table><thead><tr><th><strong>Поле</strong></th><th><strong>Значення</strong></th></tr></thead><tbody>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>Поле</strong></th><th><strong>Значення</strong></th></tr>
+</thead>
+<tbody>
 <tr><td><strong>Назва</strong></td><td>Управління користувачами та їх доступом</td></tr>
 <tr><td><strong>Учасники</strong></td><td>Користувач, адміністратор, система</td></tr>
 <tr><td><strong>Передумови</strong></td><td>Користувач має потребу в доступі до системи</td></tr>
 <tr><td><strong>Результат</strong></td><td>Користувач отримує доступ до системи або його налаштовує</td></tr>
 <tr><td><strong>Виключні ситуації</strong></td><td>- Неправильні або неповні дані при реєстрації <br> - Втрата пароля <br> - Відсутність прав доступу</td></tr>
 <tr><td><strong>Основний сценарій</strong></td><td>1. Користувач реєструється в системі. <br> 2. Система перевіряє правильність введених даних. <br> 3. Успішно зареєстрований користувач отримує доступ. <br> 4. Адміністратор може змінювати ролі та права доступу. <br> 5. У разі проблем користувач відновлює пароль через email.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<hr />
-<h3 id="4-Формування-та-адміністрування-опитувань"><a class="header" href="#4-Формування-та-адміністрування-опитувань">4️⃣ Формування та адміністрування опитувань</a></h3>
+<hr>
+<h3 id="4-формування-та-адміністрування-опитувань"><a class="header" href="#4-формування-та-адміністрування-опитувань">4️⃣ Формування та адміністрування опитувань</a></h3>
 <h4 id="surveymanage"><a class="header" href="#surveymanage">SURVEY.MANAGE</a></h4>
-<div class="table-wrapper"><table><thead><tr><th><strong>Поле</strong></th><th><strong>Значення</strong></th></tr></thead><tbody>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>Поле</strong></th><th><strong>Значення</strong></th></tr>
+</thead>
+<tbody>
 <tr><td><strong>Назва</strong></td><td>Створення, редагування та публікація опитувань</td></tr>
 <tr><td><strong>Учасники</strong></td><td>Адміністратор, користувач, система</td></tr>
 <tr><td><strong>Передумови</strong></td><td>Користувач має необхідні права для створення опитування</td></tr>
 <tr><td><strong>Результат</strong></td><td>Опитування опубліковане та доступне респондентам</td></tr>
 <tr><td><strong>Виключні ситуації</strong></td><td>- Технічні помилки при збереженні опитування <br> - Відсутність прав для редагування <br> - Некоректно заповнена форма опитування</td></tr>
 <tr><td><strong>Основний сценарій</strong></td><td>1. Користувач створює нове опитування. <br> 2. Визначає формат та додає запитання. <br> 3. Зберігає опитування в системі. <br> 4. Адміністратор перевіряє та затверджує опитування. <br> 5. Опитування публікується та розповсюджується серед респондентів.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<hr />
-<h3 id="5-Експорт-та-аналіз-результатів"><a class="header" href="#5-Експорт-та-аналіз-результатів">5️⃣ Експорт та аналіз результатів</a></h3>
+<hr>
+<h3 id="5-експорт-та-аналіз-результатів"><a class="header" href="#5-експорт-та-аналіз-результатів">5️⃣ Експорт та аналіз результатів</a></h3>
 <h4 id="surveyexport"><a class="header" href="#surveyexport">SURVEY.EXPORT</a></h4>
-<div class="table-wrapper"><table><thead><tr><th><strong>Поле</strong></th><th><strong>Значення</strong></th></tr></thead><tbody>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>Поле</strong></th><th><strong>Значення</strong></th></tr>
+</thead>
+<tbody>
 <tr><td><strong>Назва</strong></td><td>Отримання результатів та звітності</td></tr>
 <tr><td><strong>Учасники</strong></td><td>Аналітик, клієнт, система</td></tr>
 <tr><td><strong>Передумови</strong></td><td>Закінчений збір відповідей</td></tr>
 <tr><td><strong>Результат</strong></td><td>Експортовані результати у форматі звіту</td></tr>
 <tr><td><strong>Виключні ситуації</strong></td><td>- Відсутність відповідей у базі даних <br> - Вибір некоректного формату експорту</td></tr>
 <tr><td><strong>Основний сценарій</strong></td><td>1. Аналітик формує запит на отримання результатів. <br> 2. Система обробляє дані та генерує статистику. <br> 3. Користувач отримує доступ до результатів у форматі Excel/PDF. <br> 4. У разі потреби, додаються графіки та аналітичні висновки.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<hr />
-<h2 id="-Короткий-огляд-продукту"><a class="header" href="#-Короткий-огляд-продукту">🔍 Короткий огляд продукту</a></h2>
+<hr>
+<h2 id="-короткий-огляд-продукту"><a class="header" href="#-короткий-огляд-продукту">🔍 Короткий огляд продукту</a></h2>
 <p><strong>Expert-O-Matic</strong> — має дві категорії користувачів: клієнти та експерти. Клієнти — це люди, які створюють опитування та на основі відповідей отримують статистику й аналіз даних. Вони можуть створювати нові опитування, закривати існуючі, збирати статистику, ділитися опитуваннями, експортувати візуалізовані та невізуалізовані дані, а також додавати та видаляти питання з наявних опитувань. Експерти — це користувачі, які отримують опитування та проходять їх. Вони можуть відповідати на запитання та змінювати свої відповіді за необхідності.</p>
 <p>👥 <strong>Клієнти:</strong></p>
 <ul>
@@ -637,9 +682,9 @@
 <li>✅ Відповідати на запитання</li>
 <li>🔄 Змінювати свої відповіді за необхідності</li>
 </ul>
-<hr />
-<h2 id="-Функціональність"><a class="header" href="#-Функціональність">⚙️ Функціональність</a></h2>
-<h3 id="-Клієнт"><a class="header" href="#-Клієнт">🏢 Клієнт</a></h3>
+<hr>
+<h2 id="-функціональність"><a class="header" href="#-функціональність">⚙️ Функціональність</a></h2>
+<h3 id="-клієнт"><a class="header" href="#-клієнт">🏢 Клієнт</a></h3>
 <ul>
 <li>🆕 Створювати та ❌ закривати опитування</li>
 <li>🔧 Додавати або видаляти питання</li>
@@ -647,13 +692,13 @@
 <li>🔗 Ділитися опитуваннями</li>
 <li>🔐 Реєструватися та авторизуватися</li>
 </ul>
-<h3 id="-Експерт"><a class="header" href="#-Експерт">🎯 Експерт</a></h3>
+<h3 id="-експерт"><a class="header" href="#-експерт">🎯 Експерт</a></h3>
 <ul>
 <li>✅ Проходити опитування</li>
 <li>✏️ Редагувати свої відповіді</li>
 </ul>
-<hr />
-<h2 id="-Практичність"><a class="header" href="#-Практичність">🎨 Практичність</a></h2>
+<hr>
+<h2 id="-практичність"><a class="header" href="#-практичність">🎨 Практичність</a></h2>
 <ul>
 <li>🖥️ Простий та інтуїтивний інтерфейс</li>
 <li>🚀 Використання без обов’язкової реєстрації</li>
@@ -661,8 +706,8 @@
 <li>🖼️ Додавання мультимедійного контенту</li>
 <li>📑 Готові шаблони для опитувань</li>
 </ul>
-<hr />
-<h2 id="-Надійність"><a class="header" href="#-Надійність">🔐 Надійність</a></h2>
+<hr>
+<h2 id="-надійність"><a class="header" href="#-надійність">🔐 Надійність</a></h2>
 <ul>
 <li>🔒 Захищене збереження даних</li>
 <li>⚡ Витримує високі навантаження</li>
@@ -670,8 +715,8 @@
 <li>🛡️ Шифрування конфіденційної інформації</li>
 <li>💾 Збереження даних на сервері</li>
 </ul>
-<hr />
-<h2 id="-Продуктивність"><a class="header" href="#-Продуктивність">🚀 Продуктивність</a></h2>
+<hr>
+<h2 id="-продуктивність"><a class="header" href="#-продуктивність">🚀 Продуктивність</a></h2>
 <ul>
 <li>⚡ Оптимізовані серверні запити</li>
 <li>📡 Моніторинг продуктивності</li>
@@ -679,8 +724,8 @@
 <li>🧵 Використання багатопоточності</li>
 <li>🔄 Асинхронні процеси</li>
 </ul>
-<hr />
-<h2 id="-Експлуатаційна-придатність"><a class="header" href="#-Експлуатаційна-придатність">🛠️ Експлуатаційна придатність</a></h2>
+<hr>
+<h2 id="-експлуатаційна-придатність"><a class="header" href="#-експлуатаційна-придатність">🛠️ Експлуатаційна придатність</a></h2>
 <ul>
 <li>🔍 Регулярні перевірки безпеки</li>
 <li>📝 Чистий та зрозумілий код</li>
@@ -688,201 +733,274 @@
 <li>🎛️ Система контролю версій</li>
 <li>🎓 Простота використання навіть для новачків</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="Розроблення-функціональних-вимог-до-системи"><a class="header" href="#Розроблення-функціональних-вимог-до-системи">Розроблення функціональних вимог до системи</a></h1>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="розроблення-функціональних-вимог-до-системи"><a class="header" href="#розроблення-функціональних-вимог-до-системи">Розроблення функціональних вимог до системи</a></h1>
 <p>У цьому розділі містяться діаграми прецедентів, зокрема загальна та конкретизовані, і діаграми активностей.</p>
-<h2 id="Короткий-зміст"><a class="header" href="#Короткий-зміст">Короткий зміст</a></h2>
+<h2 id="короткий-зміст"><a class="header" href="#короткий-зміст">Короткий зміст</a></h2>
 <ol>
-<li><a href="use_cases.html#DPrec">Діаграми прецедентів бізнес акторів</a></li>
-<li><a href="use_cases.html#UserUseCase">Діаграма use case для користувача</a></li>
-<li><a href="use_cases.html#ResearcherUseCase">Діаграма use case дослідника</a></li>
-<li><a href="use_cases.html#ExpertUseCase">Діаграма use case для експерта</a></li>
-<li><a href="use_cases.html#AdminUseCase">Діаграма use case для адміністратора</a></li>
-<li><a href="use_cases.html#DAct">Діаграма діяльностей</a></li>
-<li><a href="use_cases.html#CreateAcc">Таблиця для "Створити акаунт користувача"</a></li>
-<li><a href="use_cases.html#EditAC">Таблиця для "Редагувати дані акаунта"</a></li>
-<li><a href="use_cases.html#DeleteAC">Таблиця для "Видалити акаунт користувача"</a></li>
-<li><a href="use_cases.html#CreateSurvey">Таблиця для "Створити опитування"</a></li>
-<li><a href="use_cases.html#DeleteSurvey">Таблиця для "Видалити опитування"</a></li>
-<li><a href="use_cases.html#TakeASurvey">Таблиця для "Пройти опитування"</a></li>
-<li><a href="use_cases.html#ViewSurvey">Таблиця для "Перегляд опитувань"</a></li>
-<li><a href="use_cases.html#ChoseExp">Таблиця для "Обрати категорію експертизи"</a></li>
-<li><a href="use_cases.html#EditAnswer">Таблиця для "Змінити відповідь"</a></li>
-<li><a href="use_cases.html#Save">Таблиця для "Зберегти"</a></li>
-<li><a href="use_cases.html#EndSurvey">Таблиця для "Завершити опитування"</a></li>
-<li><a href="use_cases.html#ConfirmAction">Таблиця для "Підтвердити дію"</a></li>
-<li><a href="use_cases.html#LinkInfo">Посилання</a></li>
+<li><a href="#DPrec">Діаграми прецедентів бізнес акторів</a></li>
+<li><a href="#UserUseCase">Діаграма use case для користувача</a></li>
+<li><a href="#ResearcherUseCase">Діаграма use case дослідника</a></li>
+<li><a href="#ExpertUseCase">Діаграма use case для експерта</a></li>
+<li><a href="#AdminUseCase">Діаграма use case для адміністратора</a></li>
+<li><a href="#DAct">Діаграма діяльностей</a></li>
+<li><a href="#CreateAcc">Таблиця для “Створити акаунт користувача”</a></li>
+<li><a href="#EditAC">Таблиця для “Редагувати дані акаунта”</a></li>
+<li><a href="#DeleteAC">Таблиця для “Видалити акаунт користувача”</a></li>
+<li><a href="#CreateSurvey">Таблиця для “Створити опитування”</a></li>
+<li><a href="#DeleteSurvey">Таблиця для “Видалити опитування”</a></li>
+<li><a href="#TakeASurvey">Таблиця для “Пройти опитування”</a></li>
+<li><a href="#ViewSurvey">Таблиця для “Перегляд опитувань”</a></li>
+<li><a href="#ChoseExp">Таблиця для “Обрати категорію експертизи”</a></li>
+<li><a href="#EditAnswer">Таблиця для “Змінити відповідь”</a></li>
+<li><a href="#Save">Таблиця для “Зберегти”</a></li>
+<li><a href="#EndSurvey">Таблиця для “Завершити опитування”</a></li>
+<li><a href="#ConfirmAction">Таблиця для “Підтвердити дію”</a></li>
+<li><a href="#LinkInfo">Посилання</a></li>
 </ol>
 <p><span id="DPrec"></span></p>
-<h2 id="Діаграми-прецедентів-бізнес-акторів"><a class="header" href="#Діаграми-прецедентів-бізнес-акторів">Діаграми прецедентів бізнес акторів</a></h2>
+<h2 id="діаграми-прецедентів-бізнес-акторів"><a class="header" href="#діаграми-прецедентів-бізнес-акторів">Діаграми прецедентів бізнес акторів</a></h2>
 <p>Діаграма прецедентів (або діаграма варіантів використання) (англ. Use case diagram) — в UML, діаграма, на якій зображено відношення між акторами та прецедентами в системі.</p>
 <p>Діаграма прецедентів показує різні варіанти використання та різні типи користувачів системи і часто супроводжується іншими типами діаграм. Варіанти використання представлені колами або еліпсами. Актори (дійові особи) часто зображуються у вигляді паличок.</p>
 <p><span id="UserUseCase"></span></p>
-<h3 id="Діаграма-use-case-для-користувача"><a class="header" href="#Діаграма-use-case-для-користувача">Діаграма use case для користувача</a></h3>
-<p><a href="https://editor.plantuml.com/uml/XPGzJiD048NxIBd3qa4H3e0GuhUZG4XqD8ip14kEBUrk14WK8HHG80g4WaG3Y0iOauZVX2lCteZnEWwxJWoHNCH-xystCsClIyM5QZM3QcL67K0Js5xGWeRWnzLAjS8z5Gc6TpZKRNpJfxgZpp31M9-dJndzPdSaYFbjQFXIWLWztcXoFzWDyPP4RUph6sDgZsmT4tB9y1LZXZqSuZTTNtIzK8ahblxL5wbiZd792h5snJK1NC6AvqMjK56zHp8b8qooCupnWmgUuK1tJ9PZi9CseuOVKi8J9hgBxvaxcGmmEjkunQKyZ4Hz6oIa2DTax-603fFa4D-c2qFyr9UZ0v7KpjYe--ht40_OfuGONtxRnSoDWUuwG1YRECljzEQ0Xmt8ySmmleXjK4RbwejuMo1a5F9WdIi-cJNKfvJqF5gExXXtp6VR7SWetFT5SyLJVfIs_pxjdXbYd-1wUNvFT_LLHcaRxAHr2C1UXMjyCnIVPQlW6F95dhRah5PRchOufLfhHqer4qChLKxbT73OuacjLdnDs0A38mLXNMOE0vKhQV_ivvd2GifqxaOK0oVanJd_PJ0jjKT9OZ_qWbOTnZpEmVzrB5CXym7x0G00"><img src="https://img.plantuml.biz/plantuml/svg/XPGzJiD048NxIBd3qa4H3e0GuhUZG4XqD8ip14kEBUrk14WK8HHG80g4WaG3Y0iOauZVX2lCteZnEWwxJWoHNCH-xystCsClIyM5QZM3QcL67K0Js5xGWeRWnzLAjS8z5Gc6TpZKRNpJfxgZpp31M9-dJndzPdSaYFbjQFXIWLWztcXoFzWDyPP4RUph6sDgZsmT4tB9y1LZXZqSuZTTNtIzK8ahblxL5wbiZd792h5snJK1NC6AvqMjK56zHp8b8qooCupnWmgUuK1tJ9PZi9CseuOVKi8J9hgBxvaxcGmmEjkunQKyZ4Hz6oIa2DTax-603fFa4D-c2qFyr9UZ0v7KpjYe--ht40_OfuGONtxRnSoDWUuwG1YRECljzEQ0Xmt8ySmmleXjK4RbwejuMo1a5F9WdIi-cJNKfvJqF5gExXXtp6VR7SWetFT5SyLJVfIs_pxjdXbYd-1wUNvFT_LLHcaRxAHr2C1UXMjyCnIVPQlW6F95dhRah5PRchOufLfhHqer4qChLKxbT73OuacjLdnDs0A38mLXNMOE0vKhQV_ivvd2GifqxaOK0oVanJd_PJ0jjKT9OZ_qWbOTnZpEmVzrB5CXym7x0G00" alt="UseCase діаграма для користувача" /></a></p>
+<h3 id="діаграма-use-case-для-користувача"><a class="header" href="#діаграма-use-case-для-користувача">Діаграма use case для користувача</a></h3>
+<p><a href="https://editor.plantuml.com/uml/XPGzJiD048NxIBd3qa4H3e0GuhUZG4XqD8ip14kEBUrk14WK8HHG80g4WaG3Y0iOauZVX2lCteZnEWwxJWoHNCH-xystCsClIyM5QZM3QcL67K0Js5xGWeRWnzLAjS8z5Gc6TpZKRNpJfxgZpp31M9-dJndzPdSaYFbjQFXIWLWztcXoFzWDyPP4RUph6sDgZsmT4tB9y1LZXZqSuZTTNtIzK8ahblxL5wbiZd792h5snJK1NC6AvqMjK56zHp8b8qooCupnWmgUuK1tJ9PZi9CseuOVKi8J9hgBxvaxcGmmEjkunQKyZ4Hz6oIa2DTax-603fFa4D-c2qFyr9UZ0v7KpjYe--ht40_OfuGONtxRnSoDWUuwG1YRECljzEQ0Xmt8ySmmleXjK4RbwejuMo1a5F9WdIi-cJNKfvJqF5gExXXtp6VR7SWetFT5SyLJVfIs_pxjdXbYd-1wUNvFT_LLHcaRxAHr2C1UXMjyCnIVPQlW6F95dhRah5PRchOufLfhHqer4qChLKxbT73OuacjLdnDs0A38mLXNMOE0vKhQV_ivvd2GifqxaOK0oVanJd_PJ0jjKT9OZ_qWbOTnZpEmVzrB5CXym7x0G00"><img src="https://img.plantuml.biz/plantuml/svg/XPGzJiD048NxIBd3qa4H3e0GuhUZG4XqD8ip14kEBUrk14WK8HHG80g4WaG3Y0iOauZVX2lCteZnEWwxJWoHNCH-xystCsClIyM5QZM3QcL67K0Js5xGWeRWnzLAjS8z5Gc6TpZKRNpJfxgZpp31M9-dJndzPdSaYFbjQFXIWLWztcXoFzWDyPP4RUph6sDgZsmT4tB9y1LZXZqSuZTTNtIzK8ahblxL5wbiZd792h5snJK1NC6AvqMjK56zHp8b8qooCupnWmgUuK1tJ9PZi9CseuOVKi8J9hgBxvaxcGmmEjkunQKyZ4Hz6oIa2DTax-603fFa4D-c2qFyr9UZ0v7KpjYe--ht40_OfuGONtxRnSoDWUuwG1YRECljzEQ0Xmt8ySmmleXjK4RbwejuMo1a5F9WdIi-cJNKfvJqF5gExXXtp6VR7SWetFT5SyLJVfIs_pxjdXbYd-1wUNvFT_LLHcaRxAHr2C1UXMjyCnIVPQlW6F95dhRah5PRchOufLfhHqer4qChLKxbT73OuacjLdnDs0A38mLXNMOE0vKhQV_ivvd2GifqxaOK0oVanJd_PJ0jjKT9OZ_qWbOTnZpEmVzrB5CXym7x0G00" alt="UseCase діаграма для користувача"></a></p>
 <p><span id="ResearcherUseCase"></span></p>
-<h3 id="Діаграма-use-case-дослідника"><a class="header" href="#Діаграма-use-case-дослідника">Діаграма use case дослідника</a></h3>
-<p><a href="https://editor.plantuml.com/uml/dPRDRXCn4CVlaV8EvWGSmWCWX5eLr1C71EB4PScQiD9cLzhr0f4u9CqLKGbGSkD3l43K9b98c_GLng_G9s76ZbjxroQ5N99uPtx_yNmbUwM82b7rqtRhbdZ3-vozIYlUAw91kzLkHLsH5mo-maQEu4nEO0vhMCAAdZ5ytNbM5M_vuDwJA8jw_6K6l-123c469sXzB8zWoM035x2KHtACXpDqNyjZE8VbNHQLJFjfIEaY3meU2KB-HCm91Z0aIW2eODf3kzTOQLuIQehsgnk0oDp7USHJhcBwZ4cOey_PBfJsC2o7Te31zlBYRpTTmGm_BE2K3kL4VjfrUSFq2psE4u4oFv18mPzgY5zgsf2I7vKGGRR4X9T-eHS9VuT2ts61To4cDWC2nlyeHHXRoYs6Ugfk7GUrvEWgfGiyd8JpPz7yxPXdhvEYlzyLIPwH7Ws3WfFkt5HiJbNI1R4TNDP-5gK3aNHBv7p3MB3UE17RGb1GCver-ehTEWx7VCZ55QgU7NsNfnKljm4tcainFJraV6ennx4fBy9m8L0B1Rjq3fjms1RgUUuRCwl51cfgpp7Pw_yO2WAvhMdIT9jXvaTeka4NrHXKkQb-sDnthDDvw5jM0KlVZ0HCVNrdGaooRbh51j2qL02dpzZzcfFT8W4znyT8y_U2Pt79BeTV6ARrUgbFT7g3Qrq3d5In1nyw7MSxe-HM86n-lODlO6slMTlSUvsXk__CXMfz1R-rirjBBTVigtgCFYztdUqCqrbTmPnhLoUvLhhDBDV3QzfxXdAta_kZOzlluHl-gVW3"><img src="https://img.plantuml.biz/plantuml/svg/dPRDRXCn4CVlaV8EvWGSmWCWX5eLr1C71EB4PScQiD9cLzhr0f4u9CqLKGbGSkD3l43K9b98c_GLng_G9s76ZbjxroQ5N99uPtx_yNmbUwM82b7rqtRhbdZ3-vozIYlUAw91kzLkHLsH5mo-maQEu4nEO0vhMCAAdZ5ytNbM5M_vuDwJA8jw_6K6l-123c469sXzB8zWoM035x2KHtACXpDqNyjZE8VbNHQLJFjfIEaY3meU2KB-HCm91Z0aIW2eODf3kzTOQLuIQehsgnk0oDp7USHJhcBwZ4cOey_PBfJsC2o7Te31zlBYRpTTmGm_BE2K3kL4VjfrUSFq2psE4u4oFv18mPzgY5zgsf2I7vKGGRR4X9T-eHS9VuT2ts61To4cDWC2nlyeHHXRoYs6Ugfk7GUrvEWgfGiyd8JpPz7yxPXdhvEYlzyLIPwH7Ws3WfFkt5HiJbNI1R4TNDP-5gK3aNHBv7p3MB3UE17RGb1GCver-ehTEWx7VCZ55QgU7NsNfnKljm4tcainFJraV6ennx4fBy9m8L0B1Rjq3fjms1RgUUuRCwl51cfgpp7Pw_yO2WAvhMdIT9jXvaTeka4NrHXKkQb-sDnthDDvw5jM0KlVZ0HCVNrdGaooRbh51j2qL02dpzZzcfFT8W4znyT8y_U2Pt79BeTV6ARrUgbFT7g3Qrq3d5In1nyw7MSxe-HM86n-lODlO6slMTlSUvsXk__CXMfz1R-rirjBBTVigtgCFYztdUqCqrbTmPnhLoUvLhhDBDV3QzfxXdAta_kZOzlluHl-gVW3" alt="Діаграма use case дослідника" /></a></p>
+<h3 id="діаграма-use-case-дослідника"><a class="header" href="#діаграма-use-case-дослідника">Діаграма use case дослідника</a></h3>
+<p><a href="https://editor.plantuml.com/uml/dPRDRXCn4CVlaV8EvWGSmWCWX5eLr1C71EB4PScQiD9cLzhr0f4u9CqLKGbGSkD3l43K9b98c_GLng_G9s76ZbjxroQ5N99uPtx_yNmbUwM82b7rqtRhbdZ3-vozIYlUAw91kzLkHLsH5mo-maQEu4nEO0vhMCAAdZ5ytNbM5M_vuDwJA8jw_6K6l-123c469sXzB8zWoM035x2KHtACXpDqNyjZE8VbNHQLJFjfIEaY3meU2KB-HCm91Z0aIW2eODf3kzTOQLuIQehsgnk0oDp7USHJhcBwZ4cOey_PBfJsC2o7Te31zlBYRpTTmGm_BE2K3kL4VjfrUSFq2psE4u4oFv18mPzgY5zgsf2I7vKGGRR4X9T-eHS9VuT2ts61To4cDWC2nlyeHHXRoYs6Ugfk7GUrvEWgfGiyd8JpPz7yxPXdhvEYlzyLIPwH7Ws3WfFkt5HiJbNI1R4TNDP-5gK3aNHBv7p3MB3UE17RGb1GCver-ehTEWx7VCZ55QgU7NsNfnKljm4tcainFJraV6ennx4fBy9m8L0B1Rjq3fjms1RgUUuRCwl51cfgpp7Pw_yO2WAvhMdIT9jXvaTeka4NrHXKkQb-sDnthDDvw5jM0KlVZ0HCVNrdGaooRbh51j2qL02dpzZzcfFT8W4znyT8y_U2Pt79BeTV6ARrUgbFT7g3Qrq3d5In1nyw7MSxe-HM86n-lODlO6slMTlSUvsXk__CXMfz1R-rirjBBTVigtgCFYztdUqCqrbTmPnhLoUvLhhDBDV3QzfxXdAta_kZOzlluHl-gVW3"><img src="https://img.plantuml.biz/plantuml/svg/dPRDRXCn4CVlaV8EvWGSmWCWX5eLr1C71EB4PScQiD9cLzhr0f4u9CqLKGbGSkD3l43K9b98c_GLng_G9s76ZbjxroQ5N99uPtx_yNmbUwM82b7rqtRhbdZ3-vozIYlUAw91kzLkHLsH5mo-maQEu4nEO0vhMCAAdZ5ytNbM5M_vuDwJA8jw_6K6l-123c469sXzB8zWoM035x2KHtACXpDqNyjZE8VbNHQLJFjfIEaY3meU2KB-HCm91Z0aIW2eODf3kzTOQLuIQehsgnk0oDp7USHJhcBwZ4cOey_PBfJsC2o7Te31zlBYRpTTmGm_BE2K3kL4VjfrUSFq2psE4u4oFv18mPzgY5zgsf2I7vKGGRR4X9T-eHS9VuT2ts61To4cDWC2nlyeHHXRoYs6Ugfk7GUrvEWgfGiyd8JpPz7yxPXdhvEYlzyLIPwH7Ws3WfFkt5HiJbNI1R4TNDP-5gK3aNHBv7p3MB3UE17RGb1GCver-ehTEWx7VCZ55QgU7NsNfnKljm4tcainFJraV6ennx4fBy9m8L0B1Rjq3fjms1RgUUuRCwl51cfgpp7Pw_yO2WAvhMdIT9jXvaTeka4NrHXKkQb-sDnthDDvw5jM0KlVZ0HCVNrdGaooRbh51j2qL02dpzZzcfFT8W4znyT8y_U2Pt79BeTV6ARrUgbFT7g3Qrq3d5In1nyw7MSxe-HM86n-lODlO6slMTlSUvsXk__CXMfz1R-rirjBBTVigtgCFYztdUqCqrbTmPnhLoUvLhhDBDV3QzfxXdAta_kZOzlluHl-gVW3" alt="Діаграма use case дослідника"></a></p>
 <p><span id="ExpertUseCase"></span></p>
-<h3 id="Діаграма-use-case-експерта"><a class="header" href="#Діаграма-use-case-експерта">Діаграма use case експерта</a></h3>
-<p><a href="https://editor.plantuml.com/uml/TPFFJi904CRl97s7zOGUy06CCH3Y4s0yUQamGcDRIBlyIpmWNZmOEKbl-0g042eAlCBi6pdRfMaNAgVTxdo__RxPeUXpq-DjnpPo9xm13h1xkmrrp-mREIDdLddJO_Y1Q_6CEroAWHZAxun-fzUz5dZy_CPyX4hRwq3_piLFCS0jVeiXXemMEmp5KBpW7AUumOqOdJ7JPub29vKRfbk7akjtmIDMWBzYJB9GqUQqMH1ngrRYBMAbDJgjOdRIh9bqZqlyahH8cXGSs6WwBHju4YeWz_Ce_6jivhzeklQGwpvOdbEgSglfHhsICOOAJT7sw8KOY_SzB2Ku20SsLBdQM3wKJGxrfYVDJd16jAbYhQC5XSOjkISkeqtgBJ74LToDY1Y3zDjkBUYgHBxq7NSIVyG85qVDsBzCIXIFJ9xXX2xVo3Uakh4A6wX3VSfOeN1rD2WP9LcsCygopGGuprE45VKfPD3ZuDPyTPZSp2wV2WLjpDY5NgkTHTN9P1tM7d6rUKbNPvkqtAhTha5yiwwMGRMP8LuYC7958jC__Gy0"><img src="https://img.plantuml.biz/plantuml/svg/TPFFJi904CRl97s7zOGUy06CCH3Y4s0yUQamGcDRIBlyIpmWNZmOEKbl-0g042eAlCBi6pdRfMaNAgVTxdo__RxPeUXpq-DjnpPo9xm13h1xkmrrp-mREIDdLddJO_Y1Q_6CEroAWHZAxun-fzUz5dZy_CPyX4hRwq3_piLFCS0jVeiXXemMEmp5KBpW7AUumOqOdJ7JPub29vKRfbk7akjtmIDMWBzYJB9GqUQqMH1ngrRYBMAbDJgjOdRIh9bqZqlyahH8cXGSs6WwBHju4YeWz_Ce_6jivhzeklQGwpvOdbEgSglfHhsICOOAJT7sw8KOY_SzB2Ku20SsLBdQM3wKJGxrfYVDJd16jAbYhQC5XSOjkISkeqtgBJ74LToDY1Y3zDjkBUYgHBxq7NSIVyG85qVDsBzCIXIFJ9xXX2xVo3Uakh4A6wX3VSfOeN1rD2WP9LcsCygopGGuprE45VKfPD3ZuDPyTPZSp2wV2WLjpDY5NgkTHTN9P1tM7d6rUKbNPvkqtAhTha5yiwwMGRMP8LuYC7958jC__Gy0" alt="Діаграма use case експерта" /></a></p>
+<h3 id="діаграма-use-case-експерта"><a class="header" href="#діаграма-use-case-експерта">Діаграма use case експерта</a></h3>
+<p><a href="https://editor.plantuml.com/uml/TPFFJi904CRl97s7zOGUy06CCH3Y4s0yUQamGcDRIBlyIpmWNZmOEKbl-0g042eAlCBi6pdRfMaNAgVTxdo__RxPeUXpq-DjnpPo9xm13h1xkmrrp-mREIDdLddJO_Y1Q_6CEroAWHZAxun-fzUz5dZy_CPyX4hRwq3_piLFCS0jVeiXXemMEmp5KBpW7AUumOqOdJ7JPub29vKRfbk7akjtmIDMWBzYJB9GqUQqMH1ngrRYBMAbDJgjOdRIh9bqZqlyahH8cXGSs6WwBHju4YeWz_Ce_6jivhzeklQGwpvOdbEgSglfHhsICOOAJT7sw8KOY_SzB2Ku20SsLBdQM3wKJGxrfYVDJd16jAbYhQC5XSOjkISkeqtgBJ74LToDY1Y3zDjkBUYgHBxq7NSIVyG85qVDsBzCIXIFJ9xXX2xVo3Uakh4A6wX3VSfOeN1rD2WP9LcsCygopGGuprE45VKfPD3ZuDPyTPZSp2wV2WLjpDY5NgkTHTN9P1tM7d6rUKbNPvkqtAhTha5yiwwMGRMP8LuYC7958jC__Gy0"><img src="https://img.plantuml.biz/plantuml/svg/TPFFJi904CRl97s7zOGUy06CCH3Y4s0yUQamGcDRIBlyIpmWNZmOEKbl-0g042eAlCBi6pdRfMaNAgVTxdo__RxPeUXpq-DjnpPo9xm13h1xkmrrp-mREIDdLddJO_Y1Q_6CEroAWHZAxun-fzUz5dZy_CPyX4hRwq3_piLFCS0jVeiXXemMEmp5KBpW7AUumOqOdJ7JPub29vKRfbk7akjtmIDMWBzYJB9GqUQqMH1ngrRYBMAbDJgjOdRIh9bqZqlyahH8cXGSs6WwBHju4YeWz_Ce_6jivhzeklQGwpvOdbEgSglfHhsICOOAJT7sw8KOY_SzB2Ku20SsLBdQM3wKJGxrfYVDJd16jAbYhQC5XSOjkISkeqtgBJ74LToDY1Y3zDjkBUYgHBxq7NSIVyG85qVDsBzCIXIFJ9xXX2xVo3Uakh4A6wX3VSfOeN1rD2WP9LcsCygopGGuprE45VKfPD3ZuDPyTPZSp2wV2WLjpDY5NgkTHTN9P1tM7d6rUKbNPvkqtAhTha5yiwwMGRMP8LuYC7958jC__Gy0" alt="Діаграма use case експерта"></a></p>
 <p><span id="AdminUseCase"></span></p>
-<h3 id="Діаграма-use-case-адміністратора-системи"><a class="header" href="#Діаграма-use-case-адміністратора-системи">Діаграма use case адміністратора системи</a></h3>
-<p><a href="https://editor.plantuml.com/uml/hPJBJi9058RtJVeE8njqWGzWZ87ererktTGo8WajIIz64XTG5kxKg86TlW8XeAXSNk7CA_WadhbKEgMfQ0oRIPd_ct--7YZxWUK5eTCmZOtWd3gKd3P2MlEibccOXcK7JOyKu0v6C6KzcB4Uwx28jM708fYpDc4TcF17C8OfJ0h4yacbwjHTdjuy3hqBsje-e0qQq1CNxc62e05yO2Q22O4vBFYITM68ZsV8lztY29cGyINdYFfOHu2momZtpp7t0qg5qgpzfdjMzvoA7TIRBXAVEH59GnZZxKOnTOGNlX4S5P1n6LlI3YtNgl5YZxY_J-0rimyt95XokypwmbJ5jfkX6-Ie6i0xIkyY9oAuHFTIl3o0NSCWOKxX4k1STsko5MCL_bUPAlzjC-Pbw4nKnFMKupAAuhd3X6754ufDeqZW2STLtXmdMHRgcuOOM58gxQLVJFgB9Az8w6L0tQfFFjiF2fNtuar3WvFTgr99ctEo4nCpjsfpdDpBgzHTkn5MgUgoIEb_mH-dw25gmbj-JQqJltl6vEFvyP6ceJTR9v5ZR-Kznp9YzqbnwjcgENspFhV_u2wZf5ue8K6RyInllyhmJncxYp_iBm00"><img src="https://img.plantuml.biz/plantuml/svg/hPJBJi9058RtJVeE8njqWGzWZ87ererktTGo8WajIIz64XTG5kxKg86TlW8XeAXSNk7CA_WadhbKEgMfQ0oRIPd_ct--7YZxWUK5eTCmZOtWd3gKd3P2MlEibccOXcK7JOyKu0v6C6KzcB4Uwx28jM708fYpDc4TcF17C8OfJ0h4yacbwjHTdjuy3hqBsje-e0qQq1CNxc62e05yO2Q22O4vBFYITM68ZsV8lztY29cGyINdYFfOHu2momZtpp7t0qg5qgpzfdjMzvoA7TIRBXAVEH59GnZZxKOnTOGNlX4S5P1n6LlI3YtNgl5YZxY_J-0rimyt95XokypwmbJ5jfkX6-Ie6i0xIkyY9oAuHFTIl3o0NSCWOKxX4k1STsko5MCL_bUPAlzjC-Pbw4nKnFMKupAAuhd3X6754ufDeqZW2STLtXmdMHRgcuOOM58gxQLVJFgB9Az8w6L0tQfFFjiF2fNtuar3WvFTgr99ctEo4nCpjsfpdDpBgzHTkn5MgUgoIEb_mH-dw25gmbj-JQqJltl6vEFvyP6ceJTR9v5ZR-Kznp9YzqbnwjcgENspFhV_u2wZf5ue8K6RyInllyhmJncxYp_iBm00" alt="Діаграма use case адміністратора системи" /></a></p>
+<h3 id="діаграма-use-case-адміністратора-системи"><a class="header" href="#діаграма-use-case-адміністратора-системи">Діаграма use case адміністратора системи</a></h3>
+<p><a href="https://editor.plantuml.com/uml/hPJBJi9058RtJVeE8njqWGzWZ87ererktTGo8WajIIz64XTG5kxKg86TlW8XeAXSNk7CA_WadhbKEgMfQ0oRIPd_ct--7YZxWUK5eTCmZOtWd3gKd3P2MlEibccOXcK7JOyKu0v6C6KzcB4Uwx28jM708fYpDc4TcF17C8OfJ0h4yacbwjHTdjuy3hqBsje-e0qQq1CNxc62e05yO2Q22O4vBFYITM68ZsV8lztY29cGyINdYFfOHu2momZtpp7t0qg5qgpzfdjMzvoA7TIRBXAVEH59GnZZxKOnTOGNlX4S5P1n6LlI3YtNgl5YZxY_J-0rimyt95XokypwmbJ5jfkX6-Ie6i0xIkyY9oAuHFTIl3o0NSCWOKxX4k1STsko5MCL_bUPAlzjC-Pbw4nKnFMKupAAuhd3X6754ufDeqZW2STLtXmdMHRgcuOOM58gxQLVJFgB9Az8w6L0tQfFFjiF2fNtuar3WvFTgr99ctEo4nCpjsfpdDpBgzHTkn5MgUgoIEb_mH-dw25gmbj-JQqJltl6vEFvyP6ceJTR9v5ZR-Kznp9YzqbnwjcgENspFhV_u2wZf5ue8K6RyInllyhmJncxYp_iBm00"><img src="https://img.plantuml.biz/plantuml/svg/hPJBJi9058RtJVeE8njqWGzWZ87ererktTGo8WajIIz64XTG5kxKg86TlW8XeAXSNk7CA_WadhbKEgMfQ0oRIPd_ct--7YZxWUK5eTCmZOtWd3gKd3P2MlEibccOXcK7JOyKu0v6C6KzcB4Uwx28jM708fYpDc4TcF17C8OfJ0h4yacbwjHTdjuy3hqBsje-e0qQq1CNxc62e05yO2Q22O4vBFYITM68ZsV8lztY29cGyINdYFfOHu2momZtpp7t0qg5qgpzfdjMzvoA7TIRBXAVEH59GnZZxKOnTOGNlX4S5P1n6LlI3YtNgl5YZxY_J-0rimyt95XokypwmbJ5jfkX6-Ie6i0xIkyY9oAuHFTIl3o0NSCWOKxX4k1STsko5MCL_bUPAlzjC-Pbw4nKnFMKupAAuhd3X6754ufDeqZW2STLtXmdMHRgcuOOM58gxQLVJFgB9Az8w6L0tQfFFjiF2fNtuar3WvFTgr99ctEo4nCpjsfpdDpBgzHTkn5MgUgoIEb_mH-dw25gmbj-JQqJltl6vEFvyP6ceJTR9v5ZR-Kznp9YzqbnwjcgENspFhV_u2wZf5ue8K6RyInllyhmJncxYp_iBm00" alt="Діаграма use case адміністратора системи"></a></p>
 <p><span id="DAct"></span></p>
-<h2 id="Діаграма-діяльностей"><a class="header" href="#Діаграма-діяльностей">Діаграма діяльностей</a></h2>
+<h2 id="діаграма-діяльностей"><a class="header" href="#діаграма-діяльностей">Діаграма діяльностей</a></h2>
 <p>Діаграмою діяльностей (або діаграмою активностей) називають тип діаграми в UML, який використовується для моделювання послідовності дій, логіки виконання процесів, бізнес-процесів або алгоритмів.</p>
 <p>Основними характеристиками діаграми діяльностей є:</p>
 <ul>
 <li>Зображення послідовність дій, які виконуються в системі або процесі.</li>
 <li>Моделювання як внутрішніх операцій класу, так і загальних бізнес-процесів.</li>
-<li>Візуалізація початкових та кінцевих точок, дії (активності), розгалуження (умови), паралельне виконання та з'єднання потоків управління.</li>
+<li>Візуалізація початкових та кінцевих точок, дії (активності), розгалуження (умови), паралельне виконання та з’єднання потоків управління.</li>
 </ul>
 <p><span id="CreateAcc"></span></p>
-<h3 id="Таблиця-для-Створити-акаунт-користувача"><a class="header" href="#Таблиця-для-Створити-акаунт-користувача">Таблиця для "Створити акаунт користувача"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.01</th></tr></thead><tbody>
+<h3 id="таблиця-для-створити-акаунт-користувача"><a class="header" href="#таблиця-для-створити-акаунт-користувача">Таблиця для “Створити акаунт користувача”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.01</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Реєстрація нового користувача</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Користувач, Система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Користувач ще не має створеного облікового запису в системі MESS</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Створений та активований профіль користувача в системі</td></tr>
-<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.01.EX.01 Акаунт із вказаною електронною адресою вже зареєстрований. UC.01.EX.02 Обов’язкові поля форми залишилися незаповненими. UC.01.EX.03 Введений пароль не відповідає мінімальним критеріям безпеки. UC.01.EX.04 Введені значення в полі "Пароль" та "Підтвердження пароля" не ідентичні.</td></tr>
-</tbody></table>
+<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.01.EX.01 Акаунт із вказаною електронною адресою вже зареєстрований. UC.01.EX.02 Обов’язкові поля форми залишилися незаповненими. UC.01.EX.03 Введений пароль не відповідає мінімальним критеріям безпеки. UC.01.EX.04 Введені значення в полі “Пароль” та “Підтвердження пароля” не ідентичні.</td></tr>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Створити-акаунт-користувача"><a class="header" href="#Діаграма-до-Створити-акаунт-користувача">Діаграма до "Створити акаунт користувача"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/TLFBJjjG4DrRyZ_SqcrBIPi50eGW8LbsLwbRfx4W8exHZL4tMJX9MpOLaIeKHDM7-8FW4XgS1xymymlzafuP0qsesDY-CsVEd3bplTMCF1iT1dNNUHBj-O5l0iysNQUvNsiSUDOBJCLxjxzhmyD6jHZMGskUbd8xkN9v7h9jRVZ-DflVpkLNY_FPrs7a5nwIb5SBXPsL_s2XhVhs0PFhjEWhpJYc4RUvmrrAQC17BHIBTW6iqHVkqoMb0jBqYU4FMZFXhi5ho2TQ72FtYVjykgvLmCvGDqBci_43hrP_PkW6c1ZnCMBSnrcukGFi4F5Bkg8XJMdAlNbeJmc_uzmHdPIgY2KwLSHz-rlrYk7Uqdestdas6dWdD6W9qK_jDQG4McFkWGgCCmsb04uHRgjeq44NL8cc4Nyq-1nadwheN8MZae-5P0gn2JowDa29nYwuEdVQCMORoR5gnqjL2UDOXttKXqSCTfq6bcfiRNSFQzgeRD8tjByIOXdCg98KvCTyTCUrjl6YikawpysRul9ARhdq5azJaiq872qD_LwqL2VIaUbwiV2beHzq8Va_yHdtK9ZAGNUQBKqCoHWraiXHp5taUMMmZtzt8gj9zCRTP8HYkbWc0qqG-WN2oI99VfwaVz_u0iL0mm9iK-w4w_YDgX7ZnC1c51wupXP2-e_-1G00"><img src="https://img.plantuml.biz/plantuml/svg/TLFBJjjG4DrRyZ_SqcrBIPi50eGW8LbsLwbRfx4W8exHZL4tMJX9MpOLaIeKHDM7-8FW4XgS1xymymlzafuP0qsesDY-CsVEd3bplTMCF1iT1dNNUHBj-O5l0iysNQUvNsiSUDOBJCLxjxzhmyD6jHZMGskUbd8xkN9v7h9jRVZ-DflVpkLNY_FPrs7a5nwIb5SBXPsL_s2XhVhs0PFhjEWhpJYc4RUvmrrAQC17BHIBTW6iqHVkqoMb0jBqYU4FMZFXhi5ho2TQ72FtYVjykgvLmCvGDqBci_43hrP_PkW6c1ZnCMBSnrcukGFi4F5Bkg8XJMdAlNbeJmc_uzmHdPIgY2KwLSHz-rlrYk7Uqdestdas6dWdD6W9qK_jDQG4McFkWGgCCmsb04uHRgjeq44NL8cc4Nyq-1nadwheN8MZae-5P0gn2JowDa29nYwuEdVQCMORoR5gnqjL2UDOXttKXqSCTfq6bcfiRNSFQzgeRD8tjByIOXdCg98KvCTyTCUrjl6YikawpysRul9ARhdq5azJaiq872qD_LwqL2VIaUbwiV2beHzq8Va_yHdtK9ZAGNUQBKqCoHWraiXHp5taUMMmZtzt8gj9zCRTP8HYkbWc0qqG-WN2oI99VfwaVz_u0iL0mm9iK-w4w_YDgX7ZnC1c51wupXP2-e_-1G00" alt="Створити акаунт користувача" /></a></p>
+<h3 id="діаграма-до-створити-акаунт-користувача"><a class="header" href="#діаграма-до-створити-акаунт-користувача">Діаграма до “Створити акаунт користувача”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/TLFBJjjG4DrRyZ_SqcrBIPi50eGW8LbsLwbRfx4W8exHZL4tMJX9MpOLaIeKHDM7-8FW4XgS1xymymlzafuP0qsesDY-CsVEd3bplTMCF1iT1dNNUHBj-O5l0iysNQUvNsiSUDOBJCLxjxzhmyD6jHZMGskUbd8xkN9v7h9jRVZ-DflVpkLNY_FPrs7a5nwIb5SBXPsL_s2XhVhs0PFhjEWhpJYc4RUvmrrAQC17BHIBTW6iqHVkqoMb0jBqYU4FMZFXhi5ho2TQ72FtYVjykgvLmCvGDqBci_43hrP_PkW6c1ZnCMBSnrcukGFi4F5Bkg8XJMdAlNbeJmc_uzmHdPIgY2KwLSHz-rlrYk7Uqdestdas6dWdD6W9qK_jDQG4McFkWGgCCmsb04uHRgjeq44NL8cc4Nyq-1nadwheN8MZae-5P0gn2JowDa29nYwuEdVQCMORoR5gnqjL2UDOXttKXqSCTfq6bcfiRNSFQzgeRD8tjByIOXdCg98KvCTyTCUrjl6YikawpysRul9ARhdq5azJaiq872qD_LwqL2VIaUbwiV2beHzq8Va_yHdtK9ZAGNUQBKqCoHWraiXHp5taUMMmZtzt8gj9zCRTP8HYkbWc0qqG-WN2oI99VfwaVz_u0iL0mm9iK-w4w_YDgX7ZnC1c51wupXP2-e_-1G00"><img src="https://img.plantuml.biz/plantuml/svg/TLFBJjjG4DrRyZ_SqcrBIPi50eGW8LbsLwbRfx4W8exHZL4tMJX9MpOLaIeKHDM7-8FW4XgS1xymymlzafuP0qsesDY-CsVEd3bplTMCF1iT1dNNUHBj-O5l0iysNQUvNsiSUDOBJCLxjxzhmyD6jHZMGskUbd8xkN9v7h9jRVZ-DflVpkLNY_FPrs7a5nwIb5SBXPsL_s2XhVhs0PFhjEWhpJYc4RUvmrrAQC17BHIBTW6iqHVkqoMb0jBqYU4FMZFXhi5ho2TQ72FtYVjykgvLmCvGDqBci_43hrP_PkW6c1ZnCMBSnrcukGFi4F5Bkg8XJMdAlNbeJmc_uzmHdPIgY2KwLSHz-rlrYk7Uqdestdas6dWdD6W9qK_jDQG4McFkWGgCCmsb04uHRgjeq44NL8cc4Nyq-1nadwheN8MZae-5P0gn2JowDa29nYwuEdVQCMORoR5gnqjL2UDOXttKXqSCTfq6bcfiRNSFQzgeRD8tjByIOXdCg98KvCTyTCUrjl6YikawpysRul9ARhdq5azJaiq872qD_LwqL2VIaUbwiV2beHzq8Va_yHdtK9ZAGNUQBKqCoHWraiXHp5taUMMmZtzt8gj9zCRTP8HYkbWc0qqG-WN2oI99VfwaVz_u0iL0mm9iK-w4w_YDgX7ZnC1c51wupXP2-e_-1G00" alt="Створити акаунт користувача"></a></p>
 <p><span id="EditAC"></span></p>
-<h3 id="Таблиця-для-Редагувати-дані-акаунта"><a class="header" href="#Таблиця-для-Редагувати-дані-акаунта">Таблиця для "Редагувати дані акаунта"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.02</th></tr></thead><tbody>
+<h3 id="таблиця-для-редагувати-дані-акаунта"><a class="header" href="#таблиця-для-редагувати-дані-акаунта">Таблиця для “Редагувати дані акаунта”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.02</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Оновлення інформації профілю</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Зареєстрований користувач, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Користувач має чинний акаунт і перебуває в системі після авторизації</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Дані профілю успішно змінено згідно із запитом</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.02.EX.01 Введені нові дані не відповідають встановленим правилам. UC.02.EX.02 Неправильно введено поточний пароль, необхідний для підтвердження змін.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-Редагувати-дані-акаунта"><a class="header" href="#Діаграма-Редагувати-дані-акаунта">Діаграма "Редагувати дані акаунта"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/TPFDJi9G48NtJVeELrsBO5WODOOVPUdEn6sHHer0pQN63Gl47pP44qDmew9lK16m2eLNcFj6dhd5M54NJM_lp3dppKoQghYMT4zAHTEOSm_iaYrAbgoOHkNei7niIQiayjRUqRvqJig5h5Dqf5ZOIcmcShbeIbfAvtGQJQOJoPLiDBhjk7PcrYItaibind-bER9WonadqwZI7NcgHdtLKcUgZjEOkkHHG3wz2_gWCQvy7JhdW6fKuSoDiNgLEb2o-XAw7XBhgYbm60kQi9UwK6qQgkirpdsYFa8UlQfprH88da7qykKka1ce2rrmX49NgZtLtQ9mn7s2b3gUnXVaH7SmHfscpd_0TvrjWU-XqZnwV0avKHiHGMyqudBapw-5KtWECP21sjL8PzG5HqtTC34FPWXT3w1jJGsSG4_CLvT2DnVmKMDqE1EMNMtKeq7OzYpjuzG1KzBXoDYQVow0FCrSnbA5FDm_m2RMynjq3vS13J4I43Eh3p6RDj140EARrVMb_8PfB8gTR2o-7DlQZSKJWbeCpOg0-eArG9qmaJvvC0Yd3WnFkmxn7lsqMHOO-dHKtrlvVqscOPSBWZlWJYgkSsmQALpfd-KJ"><img src="https://img.plantuml.biz/plantuml/svg/TPFDJi9G48NtJVeELrsBO5WODOOVPUdEn6sHHer0pQN63Gl47pP44qDmew9lK16m2eLNcFj6dhd5M54NJM_lp3dppKoQghYMT4zAHTEOSm_iaYrAbgoOHkNei7niIQiayjRUqRvqJig5h5Dqf5ZOIcmcShbeIbfAvtGQJQOJoPLiDBhjk7PcrYItaibind-bER9WonadqwZI7NcgHdtLKcUgZjEOkkHHG3wz2_gWCQvy7JhdW6fKuSoDiNgLEb2o-XAw7XBhgYbm60kQi9UwK6qQgkirpdsYFa8UlQfprH88da7qykKka1ce2rrmX49NgZtLtQ9mn7s2b3gUnXVaH7SmHfscpd_0TvrjWU-XqZnwV0avKHiHGMyqudBapw-5KtWECP21sjL8PzG5HqtTC34FPWXT3w1jJGsSG4_CLvT2DnVmKMDqE1EMNMtKeq7OzYpjuzG1KzBXoDYQVow0FCrSnbA5FDm_m2RMynjq3vS13J4I43Eh3p6RDj140EARrVMb_8PfB8gTR2o-7DlQZSKJWbeCpOg0-eArG9qmaJvvC0Yd3WnFkmxn7lsqMHOO-dHKtrlvVqscOPSBWZlWJYgkSsmQALpfd-KJ" alt="Редагувати дані акаунта" /></a></p>
+<h3 id="діаграма-редагувати-дані-акаунта"><a class="header" href="#діаграма-редагувати-дані-акаунта">Діаграма “Редагувати дані акаунта”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/TPFDJi9G48NtJVeELrsBO5WODOOVPUdEn6sHHer0pQN63Gl47pP44qDmew9lK16m2eLNcFj6dhd5M54NJM_lp3dppKoQghYMT4zAHTEOSm_iaYrAbgoOHkNei7niIQiayjRUqRvqJig5h5Dqf5ZOIcmcShbeIbfAvtGQJQOJoPLiDBhjk7PcrYItaibind-bER9WonadqwZI7NcgHdtLKcUgZjEOkkHHG3wz2_gWCQvy7JhdW6fKuSoDiNgLEb2o-XAw7XBhgYbm60kQi9UwK6qQgkirpdsYFa8UlQfprH88da7qykKka1ce2rrmX49NgZtLtQ9mn7s2b3gUnXVaH7SmHfscpd_0TvrjWU-XqZnwV0avKHiHGMyqudBapw-5KtWECP21sjL8PzG5HqtTC34FPWXT3w1jJGsSG4_CLvT2DnVmKMDqE1EMNMtKeq7OzYpjuzG1KzBXoDYQVow0FCrSnbA5FDm_m2RMynjq3vS13J4I43Eh3p6RDj140EARrVMb_8PfB8gTR2o-7DlQZSKJWbeCpOg0-eArG9qmaJvvC0Yd3WnFkmxn7lsqMHOO-dHKtrlvVqscOPSBWZlWJYgkSsmQALpfd-KJ"><img src="https://img.plantuml.biz/plantuml/svg/TPFDJi9G48NtJVeELrsBO5WODOOVPUdEn6sHHer0pQN63Gl47pP44qDmew9lK16m2eLNcFj6dhd5M54NJM_lp3dppKoQghYMT4zAHTEOSm_iaYrAbgoOHkNei7niIQiayjRUqRvqJig5h5Dqf5ZOIcmcShbeIbfAvtGQJQOJoPLiDBhjk7PcrYItaibind-bER9WonadqwZI7NcgHdtLKcUgZjEOkkHHG3wz2_gWCQvy7JhdW6fKuSoDiNgLEb2o-XAw7XBhgYbm60kQi9UwK6qQgkirpdsYFa8UlQfprH88da7qykKka1ce2rrmX49NgZtLtQ9mn7s2b3gUnXVaH7SmHfscpd_0TvrjWU-XqZnwV0avKHiHGMyqudBapw-5KtWECP21sjL8PzG5HqtTC34FPWXT3w1jJGsSG4_CLvT2DnVmKMDqE1EMNMtKeq7OzYpjuzG1KzBXoDYQVow0FCrSnbA5FDm_m2RMynjq3vS13J4I43Eh3p6RDj140EARrVMb_8PfB8gTR2o-7DlQZSKJWbeCpOg0-eArG9qmaJvvC0Yd3WnFkmxn7lsqMHOO-dHKtrlvVqscOPSBWZlWJYgkSsmQALpfd-KJ" alt="Редагувати дані акаунта"></a></p>
 <p><span id="DeleteAC"></span></p>
-<h3 id="Таблиця-для-Видалити-акаунт-користувача"><a class="header" href="#Таблиця-для-Видалити-акаунт-користувача">Таблиця для "Видалити акаунт користувача"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.03</th></tr></thead><tbody>
+<h3 id="таблиця-для-видалити-акаунт-користувача"><a class="header" href="#таблиця-для-видалити-акаунт-користувача">Таблиця для “Видалити акаунт користувача”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.03</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Деактивація облікового запису користувачем</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Авторизований користувач, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Користувач увійшов у свій акаунт і має активний профіль у системі</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Акаунт користувача успішно вилучено з системи</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.03.EX.01 Неправильне введення пароля при спробі підтвердити видалення профілю</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Видалити-акаунт-користувача"><a class="header" href="#Діаграма-до-Видалити-акаунт-користувача">Діаграма до "Видалити акаунт користувача"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/RLBDJi904ButwJkiU1OXUZ1AZ09oz6RYjKW31A5cgV720Qj63qQCCPnKuXlK1b11wYlClf7VRAkfwAcRcVb-vfjkjLrBkiVDGzDOS6jsqnPDIxPDezsejuuiQJL5sJfeLALptAeKd4D7YiMTR35RAYL7jgLqJkBkwdPsTQsGxEuwhfsV9ocjvVF5p9ynHrPiESTa6XswfK1v5AeklT4hXHIGJpEytmLDeh8wLPuwuuQwx82NrsBiEWreX86HkW1kY45FNGiyGW46dwO0N7r3QSQzJuo7wbprQQfkDfZYYLu0x6BqNgJe3i933GKPlGay9sYT0UsbzFmTo19Yd-Y24dHQUQfwBDAd8U21TZUaCOtWPwPwck0H28-NqimiEfYRZwM37oynd0rmOizH92X_aDz9v80a-wghUc3Lc_gQ0zQ0xkiKVpdknGl5CX4kiV2_1o1VksZXf4BMgpLS8bVUf0SmZZaszX1vdt360CJkrtFBvKtJM19xXNHc9Rspdyva1PmdyWiu0fXXXBxXA7Q0B_P5qJJiLaMmE9jekywHQMoXfF_oBm00"><img src="https://img.plantuml.biz/plantuml/svg/RLBDJi904ButwJkiU1OXUZ1AZ09oz6RYjKW31A5cgV720Qj63qQCCPnKuXlK1b11wYlClf7VRAkfwAcRcVb-vfjkjLrBkiVDGzDOS6jsqnPDIxPDezsejuuiQJL5sJfeLALptAeKd4D7YiMTR35RAYL7jgLqJkBkwdPsTQsGxEuwhfsV9ocjvVF5p9ynHrPiESTa6XswfK1v5AeklT4hXHIGJpEytmLDeh8wLPuwuuQwx82NrsBiEWreX86HkW1kY45FNGiyGW46dwO0N7r3QSQzJuo7wbprQQfkDfZYYLu0x6BqNgJe3i933GKPlGay9sYT0UsbzFmTo19Yd-Y24dHQUQfwBDAd8U21TZUaCOtWPwPwck0H28-NqimiEfYRZwM37oynd0rmOizH92X_aDz9v80a-wghUc3Lc_gQ0zQ0xkiKVpdknGl5CX4kiV2_1o1VksZXf4BMgpLS8bVUf0SmZZaszX1vdt360CJkrtFBvKtJM19xXNHc9Rspdyva1PmdyWiu0fXXXBxXA7Q0B_P5qJJiLaMmE9jekywHQMoXfF_oBm00" alt="Видалити акаунт користувача" /></a></p>
+<h3 id="діаграма-до-видалити-акаунт-користувача"><a class="header" href="#діаграма-до-видалити-акаунт-користувача">Діаграма до “Видалити акаунт користувача”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/RLBDJi904ButwJkiU1OXUZ1AZ09oz6RYjKW31A5cgV720Qj63qQCCPnKuXlK1b11wYlClf7VRAkfwAcRcVb-vfjkjLrBkiVDGzDOS6jsqnPDIxPDezsejuuiQJL5sJfeLALptAeKd4D7YiMTR35RAYL7jgLqJkBkwdPsTQsGxEuwhfsV9ocjvVF5p9ynHrPiESTa6XswfK1v5AeklT4hXHIGJpEytmLDeh8wLPuwuuQwx82NrsBiEWreX86HkW1kY45FNGiyGW46dwO0N7r3QSQzJuo7wbprQQfkDfZYYLu0x6BqNgJe3i933GKPlGay9sYT0UsbzFmTo19Yd-Y24dHQUQfwBDAd8U21TZUaCOtWPwPwck0H28-NqimiEfYRZwM37oynd0rmOizH92X_aDz9v80a-wghUc3Lc_gQ0zQ0xkiKVpdknGl5CX4kiV2_1o1VksZXf4BMgpLS8bVUf0SmZZaszX1vdt360CJkrtFBvKtJM19xXNHc9Rspdyva1PmdyWiu0fXXXBxXA7Q0B_P5qJJiLaMmE9jekywHQMoXfF_oBm00"><img src="https://img.plantuml.biz/plantuml/svg/RLBDJi904ButwJkiU1OXUZ1AZ09oz6RYjKW31A5cgV720Qj63qQCCPnKuXlK1b11wYlClf7VRAkfwAcRcVb-vfjkjLrBkiVDGzDOS6jsqnPDIxPDezsejuuiQJL5sJfeLALptAeKd4D7YiMTR35RAYL7jgLqJkBkwdPsTQsGxEuwhfsV9ocjvVF5p9ynHrPiESTa6XswfK1v5AeklT4hXHIGJpEytmLDeh8wLPuwuuQwx82NrsBiEWreX86HkW1kY45FNGiyGW46dwO0N7r3QSQzJuo7wbprQQfkDfZYYLu0x6BqNgJe3i933GKPlGay9sYT0UsbzFmTo19Yd-Y24dHQUQfwBDAd8U21TZUaCOtWPwPwck0H28-NqimiEfYRZwM37oynd0rmOizH92X_aDz9v80a-wghUc3Lc_gQ0zQ0xkiKVpdknGl5CX4kiV2_1o1VksZXf4BMgpLS8bVUf0SmZZaszX1vdt360CJkrtFBvKtJM19xXNHc9Rspdyva1PmdyWiu0fXXXBxXA7Q0B_P5qJJiLaMmE9jekywHQMoXfF_oBm00" alt="Видалити акаунт користувача"></a></p>
 <p><span id="CreateSurvey"></span></p>
-<h3 id="Таблиця-для-Створити-опитування"><a class="header" href="#Таблиця-для-Створити-опитування">Таблиця для "Створити опитування"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.04</th></tr></thead><tbody>
+<h3 id="таблиця-для-створити-опитування"><a class="header" href="#таблиця-для-створити-опитування">Таблиця для “Створити опитування”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.04</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Ініціювати створення нового опитування</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Авторизований дослідник, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Дослідник успішно виконав вхід до системи</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Створено нове опитування, доступне для подальшого редагування чи публікації</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.04.EX.01 Не всі поля заповнено — питання або варіанти відповідей мають порожні значення. UC.04.EX.02 У запитанні вказано ідентичні варіанти відповідей. UC.04.EX.03 У створеному опитуванні відсутні питання.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Створити-опитування"><a class="header" href="#Діаграма-до-Створити-опитування">Діаграма до "Створити опитування"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/XLD1J-9W4BqtwNyOzIo2SZ1AZ89ot9k9rx8qIXHgFcgyS528kvUD66Fqichy1uXK4GJ_mdp_o3TJt4MDUccdC_FUl7cJBbT3puHxvHtNcGYt_B9FPSzKNQUwNQhiUiOhKy7xkRrfWhrACHVi18QcrbAhgNn-l6N5c61_L4slfDBpkV7gZo3qi-z9ylFPx6hoGrjWYhvvn-GwDJxXjgtpq1vmbnzuo6rkyG3n8t47wKFkstD4akhLm2fB2NA1hpa2Ah97G7MuQ-lsZs88sI6uEW3sROCc-OgVjTuOiGziSt9HA2wvXU5TJEaXEaFh3RxRiHof4Bf5KqHuVK9oAe3_2XvGrSxNBfAG16KF80dPcBcjYpqBlqOHFtuYwe9lurtvJg7sjtuEyAnpppP4XtXv8oYa8dxYLctC8vc0uKsmgVgHfqWUljgchjiZLV3F17iiYAyiqCaL79XCQNCBbyaKblWlEk-vZvDXhap4xJ3pM7J7i8NCJ679TQPfFPT8fXDh6ubaYg1sgBUx5scarlHjystRBF4lDKjT1ECW7l6zkMzvveXFfG876e0eouVJkOvVAPAi9sjMms3NTPQHqh_g1G00"><img src="https://img.plantuml.biz/plantuml/svg/XLD1J-9W4BqtwNyOzIo2SZ1AZ89ot9k9rx8qIXHgFcgyS528kvUD66Fqichy1uXK4GJ_mdp_o3TJt4MDUccdC_FUl7cJBbT3puHxvHtNcGYt_B9FPSzKNQUwNQhiUiOhKy7xkRrfWhrACHVi18QcrbAhgNn-l6N5c61_L4slfDBpkV7gZo3qi-z9ylFPx6hoGrjWYhvvn-GwDJxXjgtpq1vmbnzuo6rkyG3n8t47wKFkstD4akhLm2fB2NA1hpa2Ah97G7MuQ-lsZs88sI6uEW3sROCc-OgVjTuOiGziSt9HA2wvXU5TJEaXEaFh3RxRiHof4Bf5KqHuVK9oAe3_2XvGrSxNBfAG16KF80dPcBcjYpqBlqOHFtuYwe9lurtvJg7sjtuEyAnpppP4XtXv8oYa8dxYLctC8vc0uKsmgVgHfqWUljgchjiZLV3F17iiYAyiqCaL79XCQNCBbyaKblWlEk-vZvDXhap4xJ3pM7J7i8NCJ679TQPfFPT8fXDh6ubaYg1sgBUx5scarlHjystRBF4lDKjT1ECW7l6zkMzvveXFfG876e0eouVJkOvVAPAi9sjMms3NTPQHqh_g1G00" alt="Створити опитування" /></a></p>
+<h3 id="діаграма-до-створити-опитування"><a class="header" href="#діаграма-до-створити-опитування">Діаграма до “Створити опитування”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/XLD1J-9W4BqtwNyOzIo2SZ1AZ89ot9k9rx8qIXHgFcgyS528kvUD66Fqichy1uXK4GJ_mdp_o3TJt4MDUccdC_FUl7cJBbT3puHxvHtNcGYt_B9FPSzKNQUwNQhiUiOhKy7xkRrfWhrACHVi18QcrbAhgNn-l6N5c61_L4slfDBpkV7gZo3qi-z9ylFPx6hoGrjWYhvvn-GwDJxXjgtpq1vmbnzuo6rkyG3n8t47wKFkstD4akhLm2fB2NA1hpa2Ah97G7MuQ-lsZs88sI6uEW3sROCc-OgVjTuOiGziSt9HA2wvXU5TJEaXEaFh3RxRiHof4Bf5KqHuVK9oAe3_2XvGrSxNBfAG16KF80dPcBcjYpqBlqOHFtuYwe9lurtvJg7sjtuEyAnpppP4XtXv8oYa8dxYLctC8vc0uKsmgVgHfqWUljgchjiZLV3F17iiYAyiqCaL79XCQNCBbyaKblWlEk-vZvDXhap4xJ3pM7J7i8NCJ679TQPfFPT8fXDh6ubaYg1sgBUx5scarlHjystRBF4lDKjT1ECW7l6zkMzvveXFfG876e0eouVJkOvVAPAi9sjMms3NTPQHqh_g1G00"><img src="https://img.plantuml.biz/plantuml/svg/XLD1J-9W4BqtwNyOzIo2SZ1AZ89ot9k9rx8qIXHgFcgyS528kvUD66Fqichy1uXK4GJ_mdp_o3TJt4MDUccdC_FUl7cJBbT3puHxvHtNcGYt_B9FPSzKNQUwNQhiUiOhKy7xkRrfWhrACHVi18QcrbAhgNn-l6N5c61_L4slfDBpkV7gZo3qi-z9ylFPx6hoGrjWYhvvn-GwDJxXjgtpq1vmbnzuo6rkyG3n8t47wKFkstD4akhLm2fB2NA1hpa2Ah97G7MuQ-lsZs88sI6uEW3sROCc-OgVjTuOiGziSt9HA2wvXU5TJEaXEaFh3RxRiHof4Bf5KqHuVK9oAe3_2XvGrSxNBfAG16KF80dPcBcjYpqBlqOHFtuYwe9lurtvJg7sjtuEyAnpppP4XtXv8oYa8dxYLctC8vc0uKsmgVgHfqWUljgchjiZLV3F17iiYAyiqCaL79XCQNCBbyaKblWlEk-vZvDXhap4xJ3pM7J7i8NCJ679TQPfFPT8fXDh6ubaYg1sgBUx5scarlHjystRBF4lDKjT1ECW7l6zkMzvveXFfG876e0eouVJkOvVAPAi9sjMms3NTPQHqh_g1G00" alt="Створити опитування"></a></p>
 <p><span id="DeleteSurvey"></span></p>
-<h3 id="Таблиця-для-Видалити-опитування"><a class="header" href="#Таблиця-для-Видалити-опитування">Таблиця для "Видалити опитування"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.05</th></tr></thead><tbody>
+<h3 id="таблиця-для-видалити-опитування"><a class="header" href="#таблиця-для-видалити-опитування">Таблиця для “Видалити опитування”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.05</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Видалення завершеного опитування</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Дослідник (ініціатор дії), система</td></tr>
-<tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>У дослідника є принаймні одне опитування зі статусом "закрите"</td></tr>
+<tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>У дослідника є принаймні одне опитування зі статусом “закрите”</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Обране опитування остаточно вилучено з системи</td></tr>
-<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.05.EX.01 Користувач двічі натискає кнопку видалення до завершення обробки першого запиту. UC.05.EX.02 При підтвердженні наміру видалити опитування обрано опцію "Ні".</td></tr>
-</tbody></table>
+<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.05.EX.01 Користувач двічі натискає кнопку видалення до завершення обробки першого запиту. UC.05.EX.02 При підтвердженні наміру видалити опитування обрано опцію “Ні”.</td></tr>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-Видалити-опитування"><a class="header" href="#Діаграма-Видалити-опитування">Діаграма "Видалити опитування"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/TPBBJi9G48RtJVeEHroBO30XI0ZtfJiJjqKQ851AJalSiE0IemiZ2I6ilCGtg8HYBL9UOSuRENCGWgYRavppV_FFFzEcBLlZTjjegCg1NTKDdHaQjrJ5gjUQBOrh1YjfL_KADzlDSivic9mT5gBvQB6uYsGuDw-_rLWc6eldTjLpqzQp-oR5U3QRZ_p2J5xM-PwJgdHW387emK9CO0PByC3lO2ab9pa18odueelI51mnPaYlmCCp09_1EpZuxegkk0EN3CGDGuM8lXXG2Ip5_HbPFSCRldQboJw2q512JoZtfRqlmH2CiFCCcGNnu8KazaAny2fRepmN0tATRbbtwqb3lf8ZuYvyWjEH1hBGXQcOOFQXd0i1XoA9tl_vjcbapLyOxeJXf0wknfFjcxX-nckLAguqMKh18rRDQHnglixiez-3kDsaJYIFIobLEM8NkN3aD5ou34UY32C7s1fhu0Cnb-6niwjrvS-Y4uQJqnxfOwq31WnM-xlRj5KLlLbc59TYMxRPKfKqFib_-0i0"><img src="https://img.plantuml.biz/plantuml/svg/TPBBJi9G48RtJVeEHroBO30XI0ZtfJiJjqKQ851AJalSiE0IemiZ2I6ilCGtg8HYBL9UOSuRENCGWgYRavppV_FFFzEcBLlZTjjegCg1NTKDdHaQjrJ5gjUQBOrh1YjfL_KADzlDSivic9mT5gBvQB6uYsGuDw-_rLWc6eldTjLpqzQp-oR5U3QRZ_p2J5xM-PwJgdHW387emK9CO0PByC3lO2ab9pa18odueelI51mnPaYlmCCp09_1EpZuxegkk0EN3CGDGuM8lXXG2Ip5_HbPFSCRldQboJw2q512JoZtfRqlmH2CiFCCcGNnu8KazaAny2fRepmN0tATRbbtwqb3lf8ZuYvyWjEH1hBGXQcOOFQXd0i1XoA9tl_vjcbapLyOxeJXf0wknfFjcxX-nckLAguqMKh18rRDQHnglixiez-3kDsaJYIFIobLEM8NkN3aD5ou34UY32C7s1fhu0Cnb-6niwjrvS-Y4uQJqnxfOwq31WnM-xlRj5KLlLbc59TYMxRPKfKqFib_-0i0" alt="Видалити опитування" /></a></p>
+<h3 id="діаграма-видалити-опитування"><a class="header" href="#діаграма-видалити-опитування">Діаграма “Видалити опитування”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/TPBBJi9G48RtJVeEHroBO30XI0ZtfJiJjqKQ851AJalSiE0IemiZ2I6ilCGtg8HYBL9UOSuRENCGWgYRavppV_FFFzEcBLlZTjjegCg1NTKDdHaQjrJ5gjUQBOrh1YjfL_KADzlDSivic9mT5gBvQB6uYsGuDw-_rLWc6eldTjLpqzQp-oR5U3QRZ_p2J5xM-PwJgdHW387emK9CO0PByC3lO2ab9pa18odueelI51mnPaYlmCCp09_1EpZuxegkk0EN3CGDGuM8lXXG2Ip5_HbPFSCRldQboJw2q512JoZtfRqlmH2CiFCCcGNnu8KazaAny2fRepmN0tATRbbtwqb3lf8ZuYvyWjEH1hBGXQcOOFQXd0i1XoA9tl_vjcbapLyOxeJXf0wknfFjcxX-nckLAguqMKh18rRDQHnglixiez-3kDsaJYIFIobLEM8NkN3aD5ou34UY32C7s1fhu0Cnb-6niwjrvS-Y4uQJqnxfOwq31WnM-xlRj5KLlLbc59TYMxRPKfKqFib_-0i0"><img src="https://img.plantuml.biz/plantuml/svg/TPBBJi9G48RtJVeEHroBO30XI0ZtfJiJjqKQ851AJalSiE0IemiZ2I6ilCGtg8HYBL9UOSuRENCGWgYRavppV_FFFzEcBLlZTjjegCg1NTKDdHaQjrJ5gjUQBOrh1YjfL_KADzlDSivic9mT5gBvQB6uYsGuDw-_rLWc6eldTjLpqzQp-oR5U3QRZ_p2J5xM-PwJgdHW387emK9CO0PByC3lO2ab9pa18odueelI51mnPaYlmCCp09_1EpZuxegkk0EN3CGDGuM8lXXG2Ip5_HbPFSCRldQboJw2q512JoZtfRqlmH2CiFCCcGNnu8KazaAny2fRepmN0tATRbbtwqb3lf8ZuYvyWjEH1hBGXQcOOFQXd0i1XoA9tl_vjcbapLyOxeJXf0wknfFjcxX-nckLAguqMKh18rRDQHnglixiez-3kDsaJYIFIobLEM8NkN3aD5ou34UY32C7s1fhu0Cnb-6niwjrvS-Y4uQJqnxfOwq31WnM-xlRj5KLlLbc59TYMxRPKfKqFib_-0i0" alt="Видалити опитування"></a></p>
 <p><span id="TakeASurvey"></span></p>
-<h3 id="Таблиця-для-Пройти-опитування"><a class="header" href="#Таблиця-для-Пройти-опитування">Таблиця для "Пройти опитування"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.06</th></tr></thead><tbody>
+<h3 id="таблиця-для-пройти-опитування"><a class="header" href="#таблиця-для-пройти-опитування">Таблиця для “Пройти опитування”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.06</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Пройти опитування</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Експерт, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Експерт має бути зареєстрований у системі.</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Відповіді експерта.</td></tr>
-<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.06.EX.01 У користувача зник інтернет.<br> UC.06.EX.02 Експерт двічі натиснув на кнопку "Почати опитування".<br> UC.06.EX.03 Користувач випадково оновив сторінку.</td></tr>
-</tbody></table>
+<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.06.EX.01 У користувача зник інтернет.<br> UC.06.EX.02 Експерт двічі натиснув на кнопку “Почати опитування”.<br> UC.06.EX.03 Користувач випадково оновив сторінку.</td></tr>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Пройти-опитування"><a class="header" href="#Діаграма-до-Пройти-опитування">Діаграма до "Пройти опитування"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/VLCzJm914EqlkV-mOYs24aF060Ibj3EnFUG2Hk78SiQ60i_2ngWnU3P-n7y0288e-1Tc_f5lzr11YCrcR-QzDszczb9LrvBkSUd8D1RSebsoHScILTEe7XwKAvQqIY9dxHyMf7DSpcUS8qUAnUteLZIRdOHiIkcSZBEnpMWidfdCxZYkdVuhaesdqrkH6PWZyxRyesGQDRgb0P_I9tMvpbuDDELQfH9qJMtsQCHrwbEFpxZ17b_mALy9QWkG-hXxrAKFzfCA_qWz6bAJtcX47_JEbvEC7lj25mAB1WeXSAXFZy-e3TgGByOoBKJhrEJ630IWAmrwGDeRQobWY9xWz3o8pgM5aa73px--gLbJMdU010OydA-gK_Z5LMjCb9qthmJTi4yTH4OObxfftvZ3V8rvrX6X3lk8l7ytq9uMPVy_-otjngUNeFOCLrFBU0L27XIAsEvwReFkaNz5mRv2WOJBG2_j7DhQRM9zERTX6ajYDnEEh8MtzyAHg42xdbuEcXAGLqD3TJ2wQjxJy1MXrlBpZ83Ha_bjFoWqlRtGjCQgm8iOAXMO7JiJUWGZtVGGEdtJiCjveLfKhLPTfs8QAOJqx_S5"><img src="https://img.plantuml.biz/plantuml/svg/VLCzJm914EqlkV-mOYs24aF060Ibj3EnFUG2Hk78SiQ60i_2ngWnU3P-n7y0288e-1Tc_f5lzr11YCrcR-QzDszczb9LrvBkSUd8D1RSebsoHScILTEe7XwKAvQqIY9dxHyMf7DSpcUS8qUAnUteLZIRdOHiIkcSZBEnpMWidfdCxZYkdVuhaesdqrkH6PWZyxRyesGQDRgb0P_I9tMvpbuDDELQfH9qJMtsQCHrwbEFpxZ17b_mALy9QWkG-hXxrAKFzfCA_qWz6bAJtcX47_JEbvEC7lj25mAB1WeXSAXFZy-e3TgGByOoBKJhrEJ630IWAmrwGDeRQobWY9xWz3o8pgM5aa73px--gLbJMdU010OydA-gK_Z5LMjCb9qthmJTi4yTH4OObxfftvZ3V8rvrX6X3lk8l7ytq9uMPVy_-otjngUNeFOCLrFBU0L27XIAsEvwReFkaNz5mRv2WOJBG2_j7DhQRM9zERTX6ajYDnEEh8MtzyAHg42xdbuEcXAGLqD3TJ2wQjxJy1MXrlBpZ83Ha_bjFoWqlRtGjCQgm8iOAXMO7JiJUWGZtVGGEdtJiCjveLfKhLPTfs8QAOJqx_S5" alt="Пройти опитування" /></a></p>
+<h3 id="діаграма-до-пройти-опитування"><a class="header" href="#діаграма-до-пройти-опитування">Діаграма до “Пройти опитування”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/VLCzJm914EqlkV-mOYs24aF060Ibj3EnFUG2Hk78SiQ60i_2ngWnU3P-n7y0288e-1Tc_f5lzr11YCrcR-QzDszczb9LrvBkSUd8D1RSebsoHScILTEe7XwKAvQqIY9dxHyMf7DSpcUS8qUAnUteLZIRdOHiIkcSZBEnpMWidfdCxZYkdVuhaesdqrkH6PWZyxRyesGQDRgb0P_I9tMvpbuDDELQfH9qJMtsQCHrwbEFpxZ17b_mALy9QWkG-hXxrAKFzfCA_qWz6bAJtcX47_JEbvEC7lj25mAB1WeXSAXFZy-e3TgGByOoBKJhrEJ630IWAmrwGDeRQobWY9xWz3o8pgM5aa73px--gLbJMdU010OydA-gK_Z5LMjCb9qthmJTi4yTH4OObxfftvZ3V8rvrX6X3lk8l7ytq9uMPVy_-otjngUNeFOCLrFBU0L27XIAsEvwReFkaNz5mRv2WOJBG2_j7DhQRM9zERTX6ajYDnEEh8MtzyAHg42xdbuEcXAGLqD3TJ2wQjxJy1MXrlBpZ83Ha_bjFoWqlRtGjCQgm8iOAXMO7JiJUWGZtVGGEdtJiCjveLfKhLPTfs8QAOJqx_S5"><img src="https://img.plantuml.biz/plantuml/svg/VLCzJm914EqlkV-mOYs24aF060Ibj3EnFUG2Hk78SiQ60i_2ngWnU3P-n7y0288e-1Tc_f5lzr11YCrcR-QzDszczb9LrvBkSUd8D1RSebsoHScILTEe7XwKAvQqIY9dxHyMf7DSpcUS8qUAnUteLZIRdOHiIkcSZBEnpMWidfdCxZYkdVuhaesdqrkH6PWZyxRyesGQDRgb0P_I9tMvpbuDDELQfH9qJMtsQCHrwbEFpxZ17b_mALy9QWkG-hXxrAKFzfCA_qWz6bAJtcX47_JEbvEC7lj25mAB1WeXSAXFZy-e3TgGByOoBKJhrEJ630IWAmrwGDeRQobWY9xWz3o8pgM5aa73px--gLbJMdU010OydA-gK_Z5LMjCb9qthmJTi4yTH4OObxfftvZ3V8rvrX6X3lk8l7ytq9uMPVy_-otjngUNeFOCLrFBU0L27XIAsEvwReFkaNz5mRv2WOJBG2_j7DhQRM9zERTX6ajYDnEEh8MtzyAHg42xdbuEcXAGLqD3TJ2wQjxJy1MXrlBpZ83Ha_bjFoWqlRtGjCQgm8iOAXMO7JiJUWGZtVGGEdtJiCjveLfKhLPTfs8QAOJqx_S5" alt="Пройти опитування"></a></p>
 <p><span id="ViewSurvey"></span></p>
-<h3 id="Таблиця-для-Перегляд-опитувань"><a class="header" href="#Таблиця-для-Перегляд-опитувань">Таблиця для "Перегляд опитувань"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.07</th></tr></thead><tbody>
+<h3 id="таблиця-для-перегляд-опитувань"><a class="header" href="#таблиця-для-перегляд-опитувань">Таблиця для “Перегляд опитувань”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.07</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Перегляд опитувань</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Експерт, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Експерт авторизований у системі.</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Відображення списку опитувань.</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.07.EX.01 Не вдалося отримати дані з бази.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Перегляд-опитувань"><a class="header" href="#Діаграма-до-Перегляд-опитувань">Діаграма до "Перегляд опитувань"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/PPBDJi9G48NtJVeE8wv5cf18X13-b-vCt1PfW00jkPIuOS5FY1iYnYXk5ECRr0OiAL1VOUQDd5ir8YvwCxddp9blRfhfsBgmkwscgXpODQDbG4iN7LNfDEfcMnTw2yhwPQCghAvPoLjDIy1XKIjefTAk9Ik4TVMjnhDQF97VLSyisyZjXvGIkLmXzizcYOeXzf9KfOSFwDC0Ft19VHhsk4rII-aKRz6b8GRKnnLwDA9x6jA41ZG5T86RLbmFSOaRcYMb_qM6y3V601UiiXku281l0_HmGJDSqmWYEEU1KX-XYmvkSKlJIFABv_Kt5fsUZ9spKI9i90A4i6pXH1_u-1D4an3aZjtk3WGzqXXuZ0CSwtCOMyDn9hyCY7grnXkdocbyugPtNCjscl6MNFYCV4FNt1XYdgQEosbLEOBpV3Hs4YrUH6CQu3CkfNl1mMj-iF29WXziT7YT5OJgLiPwW6zSUxXI5SEiWAIGD1tRQgjAXg_2l-OJ"><img src="https://img.plantuml.biz/plantuml/svg/PPBDJi9G48NtJVeE8wv5cf18X13-b-vCt1PfW00jkPIuOS5FY1iYnYXk5ECRr0OiAL1VOUQDd5ir8YvwCxddp9blRfhfsBgmkwscgXpODQDbG4iN7LNfDEfcMnTw2yhwPQCghAvPoLjDIy1XKIjefTAk9Ik4TVMjnhDQF97VLSyisyZjXvGIkLmXzizcYOeXzf9KfOSFwDC0Ft19VHhsk4rII-aKRz6b8GRKnnLwDA9x6jA41ZG5T86RLbmFSOaRcYMb_qM6y3V601UiiXku281l0_HmGJDSqmWYEEU1KX-XYmvkSKlJIFABv_Kt5fsUZ9spKI9i90A4i6pXH1_u-1D4an3aZjtk3WGzqXXuZ0CSwtCOMyDn9hyCY7grnXkdocbyugPtNCjscl6MNFYCV4FNt1XYdgQEosbLEOBpV3Hs4YrUH6CQu3CkfNl1mMj-iF29WXziT7YT5OJgLiPwW6zSUxXI5SEiWAIGD1tRQgjAXg_2l-OJ" alt="Перегляд опитувань" /></a></p>
+<h3 id="діаграма-до-перегляд-опитувань"><a class="header" href="#діаграма-до-перегляд-опитувань">Діаграма до “Перегляд опитувань”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/PPBDJi9G48NtJVeE8wv5cf18X13-b-vCt1PfW00jkPIuOS5FY1iYnYXk5ECRr0OiAL1VOUQDd5ir8YvwCxddp9blRfhfsBgmkwscgXpODQDbG4iN7LNfDEfcMnTw2yhwPQCghAvPoLjDIy1XKIjefTAk9Ik4TVMjnhDQF97VLSyisyZjXvGIkLmXzizcYOeXzf9KfOSFwDC0Ft19VHhsk4rII-aKRz6b8GRKnnLwDA9x6jA41ZG5T86RLbmFSOaRcYMb_qM6y3V601UiiXku281l0_HmGJDSqmWYEEU1KX-XYmvkSKlJIFABv_Kt5fsUZ9spKI9i90A4i6pXH1_u-1D4an3aZjtk3WGzqXXuZ0CSwtCOMyDn9hyCY7grnXkdocbyugPtNCjscl6MNFYCV4FNt1XYdgQEosbLEOBpV3Hs4YrUH6CQu3CkfNl1mMj-iF29WXziT7YT5OJgLiPwW6zSUxXI5SEiWAIGD1tRQgjAXg_2l-OJ"><img src="https://img.plantuml.biz/plantuml/svg/PPBDJi9G48NtJVeE8wv5cf18X13-b-vCt1PfW00jkPIuOS5FY1iYnYXk5ECRr0OiAL1VOUQDd5ir8YvwCxddp9blRfhfsBgmkwscgXpODQDbG4iN7LNfDEfcMnTw2yhwPQCghAvPoLjDIy1XKIjefTAk9Ik4TVMjnhDQF97VLSyisyZjXvGIkLmXzizcYOeXzf9KfOSFwDC0Ft19VHhsk4rII-aKRz6b8GRKnnLwDA9x6jA41ZG5T86RLbmFSOaRcYMb_qM6y3V601UiiXku281l0_HmGJDSqmWYEEU1KX-XYmvkSKlJIFABv_Kt5fsUZ9spKI9i90A4i6pXH1_u-1D4an3aZjtk3WGzqXXuZ0CSwtCOMyDn9hyCY7grnXkdocbyugPtNCjscl6MNFYCV4FNt1XYdgQEosbLEOBpV3Hs4YrUH6CQu3CkfNl1mMj-iF29WXziT7YT5OJgLiPwW6zSUxXI5SEiWAIGD1tRQgjAXg_2l-OJ" alt="Перегляд опитувань"></a></p>
 <p><span id="ChoseExp"></span></p>
-<h3 id="Таблиця-для-Обрати-категорію-експертизи"><a class="header" href="#Таблиця-для-Обрати-категорію-експертизи">Таблиця для "Обрати категорію експертизи"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.08</th></tr></thead><tbody>
+<h3 id="таблиця-для-обрати-категорію-експертизи"><a class="header" href="#таблиця-для-обрати-категорію-експертизи">Таблиця для “Обрати категорію експертизи”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.08</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Обрати категорію експертизи</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Експерт, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Експерт розпочав проходження опитування.</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Обрана категорія експертизи.</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.08.EX.01 Категорію не було вибрано.<br> UC.08.EX.02 Категорія недоступна.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Обрати-категорію-експертизи"><a class="header" href="#Діаграма-до-Обрати-категорію-експертизи">Діаграма до "Обрати категорію експертизи"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/PLBBQi905Dq7yWzJkgurnOMeYEzbTuLkOmqgcaGcaMvSHAMuARgn5aefBVG3egrlJNxXtZ_gdQXWTPCXzppcdCkaB5lbTbElozA5NT5qZUagjsJ9gbMDXifLdHNLXrgPcqsZb3Nh9cUNUIMd50h7b3JdvkCUZQILI3HxZDwQjfOvDIb4CvbS-8ncyfB6JvnagGKliC8s-3151pijaedK0eh19tWm9yZ37YnW2ouE6VZeqE29e5-OmPJ6Mnmm-lLXWHtimWJStJ0kF3x8WPIm9CO6rjZ78R6UiIr4SnonuF85VLU2mUXmiKE-FtIBWoDOxct6H79s4Kues8_lgdm9dm3PWDiIicyoe7hO5R89bHWJtJbtU0qS3DeJuzLoXVedYabufqGpM9DiGa43_Igeq3lqZYMkYqbPkc9tsL0u6ihVXy8AWxVJV8pOqqC09zYFzrzrSwuQ12hQiYTAqM9ziKXPqemI4qb5Oiis6xAKeb7mplu0"><img src="https://img.plantuml.biz/plantuml/svg/PLBBQi905Dq7yWzJkgurnOMeYEzbTuLkOmqgcaGcaMvSHAMuARgn5aefBVG3egrlJNxXtZ_gdQXWTPCXzppcdCkaB5lbTbElozA5NT5qZUagjsJ9gbMDXifLdHNLXrgPcqsZb3Nh9cUNUIMd50h7b3JdvkCUZQILI3HxZDwQjfOvDIb4CvbS-8ncyfB6JvnagGKliC8s-3151pijaedK0eh19tWm9yZ37YnW2ouE6VZeqE29e5-OmPJ6Mnmm-lLXWHtimWJStJ0kF3x8WPIm9CO6rjZ78R6UiIr4SnonuF85VLU2mUXmiKE-FtIBWoDOxct6H79s4Kues8_lgdm9dm3PWDiIicyoe7hO5R89bHWJtJbtU0qS3DeJuzLoXVedYabufqGpM9DiGa43_Igeq3lqZYMkYqbPkc9tsL0u6ihVXy8AWxVJV8pOqqC09zYFzrzrSwuQ12hQiYTAqM9ziKXPqemI4qb5Oiis6xAKeb7mplu0" alt="Обрати категорію експертизи" /></a></p>
+<h3 id="діаграма-до-обрати-категорію-експертизи"><a class="header" href="#діаграма-до-обрати-категорію-експертизи">Діаграма до “Обрати категорію експертизи”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/PLBBQi905Dq7yWzJkgurnOMeYEzbTuLkOmqgcaGcaMvSHAMuARgn5aefBVG3egrlJNxXtZ_gdQXWTPCXzppcdCkaB5lbTbElozA5NT5qZUagjsJ9gbMDXifLdHNLXrgPcqsZb3Nh9cUNUIMd50h7b3JdvkCUZQILI3HxZDwQjfOvDIb4CvbS-8ncyfB6JvnagGKliC8s-3151pijaedK0eh19tWm9yZ37YnW2ouE6VZeqE29e5-OmPJ6Mnmm-lLXWHtimWJStJ0kF3x8WPIm9CO6rjZ78R6UiIr4SnonuF85VLU2mUXmiKE-FtIBWoDOxct6H79s4Kues8_lgdm9dm3PWDiIicyoe7hO5R89bHWJtJbtU0qS3DeJuzLoXVedYabufqGpM9DiGa43_Igeq3lqZYMkYqbPkc9tsL0u6ihVXy8AWxVJV8pOqqC09zYFzrzrSwuQ12hQiYTAqM9ziKXPqemI4qb5Oiis6xAKeb7mplu0"><img src="https://img.plantuml.biz/plantuml/svg/PLBBQi905Dq7yWzJkgurnOMeYEzbTuLkOmqgcaGcaMvSHAMuARgn5aefBVG3egrlJNxXtZ_gdQXWTPCXzppcdCkaB5lbTbElozA5NT5qZUagjsJ9gbMDXifLdHNLXrgPcqsZb3Nh9cUNUIMd50h7b3JdvkCUZQILI3HxZDwQjfOvDIb4CvbS-8ncyfB6JvnagGKliC8s-3151pijaedK0eh19tWm9yZ37YnW2ouE6VZeqE29e5-OmPJ6Mnmm-lLXWHtimWJStJ0kF3x8WPIm9CO6rjZ78R6UiIr4SnonuF85VLU2mUXmiKE-FtIBWoDOxct6H79s4Kues8_lgdm9dm3PWDiIicyoe7hO5R89bHWJtJbtU0qS3DeJuzLoXVedYabufqGpM9DiGa43_Igeq3lqZYMkYqbPkc9tsL0u6ihVXy8AWxVJV8pOqqC09zYFzrzrSwuQ12hQiYTAqM9ziKXPqemI4qb5Oiis6xAKeb7mplu0" alt="Обрати категорію експертизи"></a></p>
 <p><span id="EditAnswer"></span></p>
-<h3 id="Таблиця-для-Змінити-відповідь"><a class="header" href="#Таблиця-для-Змінити-відповідь">Таблиця для "Змінити відповідь"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.09</th></tr></thead><tbody>
+<h3 id="таблиця-для-змінити-відповідь"><a class="header" href="#таблиця-для-змінити-відповідь">Таблиця для “Змінити відповідь”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.09</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Змінити відповідь</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Експерт, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Експерт вже пройшов опитування, зміна дозволена.</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Оновлені відповіді експерта.</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.09.EX.01 У користувача зник інтернет.<br> UC.09.EX.02 Користувач випадково оновив сторінку.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діагарма-до-Змінити-відповідь"><a class="header" href="#Діагарма-до-Змінити-відповідь">Діагарма до "Змінити відповідь"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/PLBBJi9G4DqtwJzSure4uqB541xAqfs9soAD4cXBBZLkM42DSMF446LbDFu1Lf7AgxymzuyySulnjQ1CvZpcpBJvbcz9_ynfcCQAVsexjd0isJADLhtcDYrfEQ9Y7TTFf7VcLajUmvDYTJ-pbocNVr8AKdhdItIpaDdSAlr43ppVBlurAMyLYtlfVpHFLctvnyaqsdHF4zMbc4Qgeu8sP9oQeHswfL05j50TYcYiBjIT2jIrwgfUbj4dbk1tIGjweuWnWM8XkCjyce8Tq138W491CO05VO0peZcgLt3n5slj1OKqH7k-T7-a5_GxKDy9n1X05OEigsJGLFMIKMyGllupwFCCRBOCDgOPf7EAiidQpm2wI3UY6GtRoKGE5SBtXcUE4K0lIE-SLms47eH2ExYugP2rarFSQhUIemTetscAIuLC3L5CjDMLtXQfTdRNApdJM1E7fLHwExL_b4fd1FKHZxV4dGG7v4XepF74KNxJDyHto2zNeRV0EzBRJIWo3Tkj2ex7CLk-rpIDF5hwG_m4"><img src="https://img.plantuml.biz/plantuml/svg/PLBBJi9G4DqtwJzSure4uqB541xAqfs9soAD4cXBBZLkM42DSMF446LbDFu1Lf7AgxymzuyySulnjQ1CvZpcpBJvbcz9_ynfcCQAVsexjd0isJADLhtcDYrfEQ9Y7TTFf7VcLajUmvDYTJ-pbocNVr8AKdhdItIpaDdSAlr43ppVBlurAMyLYtlfVpHFLctvnyaqsdHF4zMbc4Qgeu8sP9oQeHswfL05j50TYcYiBjIT2jIrwgfUbj4dbk1tIGjweuWnWM8XkCjyce8Tq138W491CO05VO0peZcgLt3n5slj1OKqH7k-T7-a5_GxKDy9n1X05OEigsJGLFMIKMyGllupwFCCRBOCDgOPf7EAiidQpm2wI3UY6GtRoKGE5SBtXcUE4K0lIE-SLms47eH2ExYugP2rarFSQhUIemTetscAIuLC3L5CjDMLtXQfTdRNApdJM1E7fLHwExL_b4fd1FKHZxV4dGG7v4XepF74KNxJDyHto2zNeRV0EzBRJIWo3Tkj2ex7CLk-rpIDF5hwG_m4" alt="Змінити відповідь" /></a></p>
+<h3 id="діагарма-до-змінити-відповідь"><a class="header" href="#діагарма-до-змінити-відповідь">Діагарма до “Змінити відповідь”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/PLBBJi9G4DqtwJzSure4uqB541xAqfs9soAD4cXBBZLkM42DSMF446LbDFu1Lf7AgxymzuyySulnjQ1CvZpcpBJvbcz9_ynfcCQAVsexjd0isJADLhtcDYrfEQ9Y7TTFf7VcLajUmvDYTJ-pbocNVr8AKdhdItIpaDdSAlr43ppVBlurAMyLYtlfVpHFLctvnyaqsdHF4zMbc4Qgeu8sP9oQeHswfL05j50TYcYiBjIT2jIrwgfUbj4dbk1tIGjweuWnWM8XkCjyce8Tq138W491CO05VO0peZcgLt3n5slj1OKqH7k-T7-a5_GxKDy9n1X05OEigsJGLFMIKMyGllupwFCCRBOCDgOPf7EAiidQpm2wI3UY6GtRoKGE5SBtXcUE4K0lIE-SLms47eH2ExYugP2rarFSQhUIemTetscAIuLC3L5CjDMLtXQfTdRNApdJM1E7fLHwExL_b4fd1FKHZxV4dGG7v4XepF74KNxJDyHto2zNeRV0EzBRJIWo3Tkj2ex7CLk-rpIDF5hwG_m4"><img src="https://img.plantuml.biz/plantuml/svg/PLBBJi9G4DqtwJzSure4uqB541xAqfs9soAD4cXBBZLkM42DSMF446LbDFu1Lf7AgxymzuyySulnjQ1CvZpcpBJvbcz9_ynfcCQAVsexjd0isJADLhtcDYrfEQ9Y7TTFf7VcLajUmvDYTJ-pbocNVr8AKdhdItIpaDdSAlr43ppVBlurAMyLYtlfVpHFLctvnyaqsdHF4zMbc4Qgeu8sP9oQeHswfL05j50TYcYiBjIT2jIrwgfUbj4dbk1tIGjweuWnWM8XkCjyce8Tq138W491CO05VO0peZcgLt3n5slj1OKqH7k-T7-a5_GxKDy9n1X05OEigsJGLFMIKMyGllupwFCCRBOCDgOPf7EAiidQpm2wI3UY6GtRoKGE5SBtXcUE4K0lIE-SLms47eH2ExYugP2rarFSQhUIemTetscAIuLC3L5CjDMLtXQfTdRNApdJM1E7fLHwExL_b4fd1FKHZxV4dGG7v4XepF74KNxJDyHto2zNeRV0EzBRJIWo3Tkj2ex7CLk-rpIDF5hwG_m4" alt="Змінити відповідь"></a></p>
 <p><span id="Save"></span></p>
-<h3 id="Таблиця-для-Зберегти"><a class="header" href="#Таблиця-для-Зберегти">Таблиця для "Зберегти"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.10</th></tr></thead><tbody>
+<h3 id="таблиця-для-зберегти"><a class="header" href="#таблиця-для-зберегти">Таблиця для “Зберегти”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.10</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Зберегти відповідь</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Експерт, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Експерт відповів на питання.</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Збережена відповідь експерта.</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.10.EX.01 Не вдалося зберегти відповідь через технічну помилку.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Зберегти"><a class="header" href="#Діаграма-до-Зберегти">Діаграма до "Зберегти"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/PL7DJi904ButwJkCU1Pfme408VmVlPbuBT80WNR9jiGB1y4GBqOJe_MY1to2MYmqHV0LPj_8sT8OnDlEVDzyFzcoxUZS6Pa3LJbokePfWAbpMrNiViyQwbmteQLVzZkSZQnsZGqOX-E6LjUQpNrAXNDsbQ3PYfRDrVRHC-OOrKEHPgvQhMV-qHXl6_n0ILN6-8oHcE0t1k9QJCTq9bDBA8-FmiLFWhRenozFF05kq0FQXMAA7WqRyL2Gt3T2fxITO1JpKlY27r8K0rn895NO-SqbYHO1Vg4tbgS9aImMEml_hw-u0t43HF9m9LoGGSWu5BDOqQ9om7kTBeKkjahuIcTBN6E8FWQaHOy8r-9Ut99bd3TVF6sLLEK4pcjfBPDkNAGp6k0xPPWHx18nwRYbY259HV58LKB0rM-hPQBdgefXjK7ca7biXmrLfKoh-Ej_0000"><img src="https://img.plantuml.biz/plantuml/svg/PL7DJi904ButwJkCU1Pfme408VmVlPbuBT80WNR9jiGB1y4GBqOJe_MY1to2MYmqHV0LPj_8sT8OnDlEVDzyFzcoxUZS6Pa3LJbokePfWAbpMrNiViyQwbmteQLVzZkSZQnsZGqOX-E6LjUQpNrAXNDsbQ3PYfRDrVRHC-OOrKEHPgvQhMV-qHXl6_n0ILN6-8oHcE0t1k9QJCTq9bDBA8-FmiLFWhRenozFF05kq0FQXMAA7WqRyL2Gt3T2fxITO1JpKlY27r8K0rn895NO-SqbYHO1Vg4tbgS9aImMEml_hw-u0t43HF9m9LoGGSWu5BDOqQ9om7kTBeKkjahuIcTBN6E8FWQaHOy8r-9Ut99bd3TVF6sLLEK4pcjfBPDkNAGp6k0xPPWHx18nwRYbY259HV58LKB0rM-hPQBdgefXjK7ca7biXmrLfKoh-Ej_0000" alt="Зберегти" /></a></p>
+<h3 id="діаграма-до-зберегти"><a class="header" href="#діаграма-до-зберегти">Діаграма до “Зберегти”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/PL7DJi904ButwJkCU1Pfme408VmVlPbuBT80WNR9jiGB1y4GBqOJe_MY1to2MYmqHV0LPj_8sT8OnDlEVDzyFzcoxUZS6Pa3LJbokePfWAbpMrNiViyQwbmteQLVzZkSZQnsZGqOX-E6LjUQpNrAXNDsbQ3PYfRDrVRHC-OOrKEHPgvQhMV-qHXl6_n0ILN6-8oHcE0t1k9QJCTq9bDBA8-FmiLFWhRenozFF05kq0FQXMAA7WqRyL2Gt3T2fxITO1JpKlY27r8K0rn895NO-SqbYHO1Vg4tbgS9aImMEml_hw-u0t43HF9m9LoGGSWu5BDOqQ9om7kTBeKkjahuIcTBN6E8FWQaHOy8r-9Ut99bd3TVF6sLLEK4pcjfBPDkNAGp6k0xPPWHx18nwRYbY259HV58LKB0rM-hPQBdgefXjK7ca7biXmrLfKoh-Ej_0000"><img src="https://img.plantuml.biz/plantuml/svg/PL7DJi904ButwJkCU1Pfme408VmVlPbuBT80WNR9jiGB1y4GBqOJe_MY1to2MYmqHV0LPj_8sT8OnDlEVDzyFzcoxUZS6Pa3LJbokePfWAbpMrNiViyQwbmteQLVzZkSZQnsZGqOX-E6LjUQpNrAXNDsbQ3PYfRDrVRHC-OOrKEHPgvQhMV-qHXl6_n0ILN6-8oHcE0t1k9QJCTq9bDBA8-FmiLFWhRenozFF05kq0FQXMAA7WqRyL2Gt3T2fxITO1JpKlY27r8K0rn895NO-SqbYHO1Vg4tbgS9aImMEml_hw-u0t43HF9m9LoGGSWu5BDOqQ9om7kTBeKkjahuIcTBN6E8FWQaHOy8r-9Ut99bd3TVF6sLLEK4pcjfBPDkNAGp6k0xPPWHx18nwRYbY259HV58LKB0rM-hPQBdgefXjK7ca7biXmrLfKoh-Ej_0000" alt="Зберегти"></a></p>
 <p><span id="EndSurvey"></span></p>
-<h3 id="Таблиця-для-Завершити-опитування"><a class="header" href="#Таблиця-для-Завершити-опитування">Таблиця для "Завершити опитування"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.11</th></tr></thead><tbody>
+<h3 id="таблиця-для-завершити-опитування"><a class="header" href="#таблиця-для-завершити-опитування">Таблиця для “Завершити опитування”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.11</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Завершити опитування</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Експерт, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Експерт відповів на всі запитання.</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Опитування завершено, дані збережено.</td></tr>
-<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.11.EX.01 Не всі відповіді збережено.<br> UC.11.EX.02 Втрачено з'єднання з сервером.</td></tr>
-</tbody></table>
+<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.11.EX.01 Не всі відповіді збережено.<br> UC.11.EX.02 Втрачено з’єднання з сервером.</td></tr>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Завершити-опитування"><a class="header" href="#Діаграма-до-Завершити-опитування">Діаграма до "Завершити опитування"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/bLAnJi9G5DsRz1-kEhWeMkDWm1W5ONGpSItIe46eUTIuC0WCEXX93EgYCVv1HGeDsFeBz_sHvxrMepWvDBrzvvvppxclsqtF5jvP_SGqvhmZf-vGtHPDqsZMZXkdjh3hLBOFQrNXdZKg1VV45RHGj7QjKkbdouuGxdcAhkzOwnk5d-YUwpdvMP7IHZw_k_gdpHKLHymecKQBxtWYs_p1WRoGdHPeohM2idmhxta8AEO1gW5nn3wXRijxuZ7xW4BPmJlYIFPoYlB4Fav2A4vGzGcl2FmF3EdIF3-WUQ17NMbgI1f4ARi0KgNvN6BjHGcXA-1tzbjA_bbnyGq_qEZ9_XB9IwMIcXhySZnCVBwcf14UcD4-7v9JDBqbFcCzIPcFeHY1gJbZ-9hAwnGASuc96AhO1HeJxjy897iyIPRqbLSD3tIo1kw3n77r27lUB6_n8nH6FELGkKO851DClO5-aCXbDrVAMwQnJFk5Z6LbYWUPLOkmxE1VoNyBh14kk0FSJ-V4e2pAFcIYxnWy9jobKj4n8Fzk6awZGYg3ojBqt5FJsCQH_jC_0G00"><img src="https://img.plantuml.biz/plantuml/svg/bLAnJi9G5DsRz1-kEhWeMkDWm1W5ONGpSItIe46eUTIuC0WCEXX93EgYCVv1HGeDsFeBz_sHvxrMepWvDBrzvvvppxclsqtF5jvP_SGqvhmZf-vGtHPDqsZMZXkdjh3hLBOFQrNXdZKg1VV45RHGj7QjKkbdouuGxdcAhkzOwnk5d-YUwpdvMP7IHZw_k_gdpHKLHymecKQBxtWYs_p1WRoGdHPeohM2idmhxta8AEO1gW5nn3wXRijxuZ7xW4BPmJlYIFPoYlB4Fav2A4vGzGcl2FmF3EdIF3-WUQ17NMbgI1f4ARi0KgNvN6BjHGcXA-1tzbjA_bbnyGq_qEZ9_XB9IwMIcXhySZnCVBwcf14UcD4-7v9JDBqbFcCzIPcFeHY1gJbZ-9hAwnGASuc96AhO1HeJxjy897iyIPRqbLSD3tIo1kw3n77r27lUB6_n8nH6FELGkKO851DClO5-aCXbDrVAMwQnJFk5Z6LbYWUPLOkmxE1VoNyBh14kk0FSJ-V4e2pAFcIYxnWy9jobKj4n8Fzk6awZGYg3ojBqt5FJsCQH_jC_0G00" alt="Завершити опитування" /></a></p>
+<h3 id="діаграма-до-завершити-опитування"><a class="header" href="#діаграма-до-завершити-опитування">Діаграма до “Завершити опитування”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/bLAnJi9G5DsRz1-kEhWeMkDWm1W5ONGpSItIe46eUTIuC0WCEXX93EgYCVv1HGeDsFeBz_sHvxrMepWvDBrzvvvppxclsqtF5jvP_SGqvhmZf-vGtHPDqsZMZXkdjh3hLBOFQrNXdZKg1VV45RHGj7QjKkbdouuGxdcAhkzOwnk5d-YUwpdvMP7IHZw_k_gdpHKLHymecKQBxtWYs_p1WRoGdHPeohM2idmhxta8AEO1gW5nn3wXRijxuZ7xW4BPmJlYIFPoYlB4Fav2A4vGzGcl2FmF3EdIF3-WUQ17NMbgI1f4ARi0KgNvN6BjHGcXA-1tzbjA_bbnyGq_qEZ9_XB9IwMIcXhySZnCVBwcf14UcD4-7v9JDBqbFcCzIPcFeHY1gJbZ-9hAwnGASuc96AhO1HeJxjy897iyIPRqbLSD3tIo1kw3n77r27lUB6_n8nH6FELGkKO851DClO5-aCXbDrVAMwQnJFk5Z6LbYWUPLOkmxE1VoNyBh14kk0FSJ-V4e2pAFcIYxnWy9jobKj4n8Fzk6awZGYg3ojBqt5FJsCQH_jC_0G00"><img src="https://img.plantuml.biz/plantuml/svg/bLAnJi9G5DsRz1-kEhWeMkDWm1W5ONGpSItIe46eUTIuC0WCEXX93EgYCVv1HGeDsFeBz_sHvxrMepWvDBrzvvvppxclsqtF5jvP_SGqvhmZf-vGtHPDqsZMZXkdjh3hLBOFQrNXdZKg1VV45RHGj7QjKkbdouuGxdcAhkzOwnk5d-YUwpdvMP7IHZw_k_gdpHKLHymecKQBxtWYs_p1WRoGdHPeohM2idmhxta8AEO1gW5nn3wXRijxuZ7xW4BPmJlYIFPoYlB4Fav2A4vGzGcl2FmF3EdIF3-WUQ17NMbgI1f4ARi0KgNvN6BjHGcXA-1tzbjA_bbnyGq_qEZ9_XB9IwMIcXhySZnCVBwcf14UcD4-7v9JDBqbFcCzIPcFeHY1gJbZ-9hAwnGASuc96AhO1HeJxjy897iyIPRqbLSD3tIo1kw3n77r27lUB6_n8nH6FELGkKO851DClO5-aCXbDrVAMwQnJFk5Z6LbYWUPLOkmxE1VoNyBh14kk0FSJ-V4e2pAFcIYxnWy9jobKj4n8Fzk6awZGYg3ojBqt5FJsCQH_jC_0G00" alt="Завершити опитування"></a></p>
 <p><span id="ConfirmAction"></span></p>
-<h3 id="Таблиця-для-Підтвердити-дію"><a class="header" href="#Таблиця-для-Підтвердити-дію">Таблиця для "Підтвердити дію"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.12</th></tr></thead><tbody>
+<h3 id="таблиця-для-підтвердити-дію"><a class="header" href="#таблиця-для-підтвердити-дію">Таблиця для “Підтвердити дію”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.12</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Підтвердити дію</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Експерт, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Виконується дія, що потребує підтвердження.</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Дія виконана або скасована залежно від підтвердження</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.12.EX.01 Підтвердження не отримано.<br> UC.12.EX.02 Дія скасована користувачем.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Підтвердити-дію"><a class="header" href="#Діаграма-до-Підтвердити-дію">Діаграма до "Підтвердити дію"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/ZLBBQi905Dq7yWzJkssj4HUY8hwNtHMwZJMeg8bC8jsuy06MRYeKwweF2ls0L8mDFk8ltFcZtXkjM5sqYy3adiUSUvYKQQdSQZNgidHYLRI6nXegDsN9h5NrfihL1YkgDxKoDrfwAMlK3SvEyqfEAHJsAMdEZTij6aahaMXs7xqqB2rpQ5A8PZAvq17Du2MD7pZ9KXkUO2wwi0P7T4IlZJ9AJL0C1h0IOp70xq6C64pfSCR4FNWC1PxeYGuuy2dwXAx561azc90JJ666q0eDXd6oUlN9BYmtv2-mqS4LFOOS-o_n2zY8kHXpZgSH2y3R0TybF13VRFHEL1mui0IxJGOVICSj_nFq4KFEmSF__cvdtrV74XclbYjOJgAOX6SapM21z8aOCtGZtGARkllnYoKkYabPEcTNsQ0I3kQlWo657KNVNKzLE6nRgqlPSU3zreSPZ33Ha6sxw6A8YK_44Z4sAMbtqQUn7sKfIvfUOXIVrZ0jeobBAHpvB_CR"><img src="https://img.plantuml.biz/plantuml/svg/ZLBBQi905Dq7yWzJkssj4HUY8hwNtHMwZJMeg8bC8jsuy06MRYeKwweF2ls0L8mDFk8ltFcZtXkjM5sqYy3adiUSUvYKQQdSQZNgidHYLRI6nXegDsN9h5NrfihL1YkgDxKoDrfwAMlK3SvEyqfEAHJsAMdEZTij6aahaMXs7xqqB2rpQ5A8PZAvq17Du2MD7pZ9KXkUO2wwi0P7T4IlZJ9AJL0C1h0IOp70xq6C64pfSCR4FNWC1PxeYGuuy2dwXAx561azc90JJ666q0eDXd6oUlN9BYmtv2-mqS4LFOOS-o_n2zY8kHXpZgSH2y3R0TybF13VRFHEL1mui0IxJGOVICSj_nFq4KFEmSF__cvdtrV74XclbYjOJgAOX6SapM21z8aOCtGZtGARkllnYoKkYabPEcTNsQ0I3kQlWo657KNVNKzLE6nRgqlPSU3zreSPZ33Ha6sxw6A8YK_44Z4sAMbtqQUn7sKfIvfUOXIVrZ0jeobBAHpvB_CR" alt="Підтвердити дію" /></a></p>
+<h3 id="діаграма-до-підтвердити-дію"><a class="header" href="#діаграма-до-підтвердити-дію">Діаграма до “Підтвердити дію”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/ZLBBQi905Dq7yWzJkssj4HUY8hwNtHMwZJMeg8bC8jsuy06MRYeKwweF2ls0L8mDFk8ltFcZtXkjM5sqYy3adiUSUvYKQQdSQZNgidHYLRI6nXegDsN9h5NrfihL1YkgDxKoDrfwAMlK3SvEyqfEAHJsAMdEZTij6aahaMXs7xqqB2rpQ5A8PZAvq17Du2MD7pZ9KXkUO2wwi0P7T4IlZJ9AJL0C1h0IOp70xq6C64pfSCR4FNWC1PxeYGuuy2dwXAx561azc90JJ666q0eDXd6oUlN9BYmtv2-mqS4LFOOS-o_n2zY8kHXpZgSH2y3R0TybF13VRFHEL1mui0IxJGOVICSj_nFq4KFEmSF__cvdtrV74XclbYjOJgAOX6SapM21z8aOCtGZtGARkllnYoKkYabPEcTNsQ0I3kQlWo657KNVNKzLE6nRgqlPSU3zreSPZ33Ha6sxw6A8YK_44Z4sAMbtqQUn7sKfIvfUOXIVrZ0jeobBAHpvB_CR"><img src="https://img.plantuml.biz/plantuml/svg/ZLBBQi905Dq7yWzJkssj4HUY8hwNtHMwZJMeg8bC8jsuy06MRYeKwweF2ls0L8mDFk8ltFcZtXkjM5sqYy3adiUSUvYKQQdSQZNgidHYLRI6nXegDsN9h5NrfihL1YkgDxKoDrfwAMlK3SvEyqfEAHJsAMdEZTij6aahaMXs7xqqB2rpQ5A8PZAvq17Du2MD7pZ9KXkUO2wwi0P7T4IlZJ9AJL0C1h0IOp70xq6C64pfSCR4FNWC1PxeYGuuy2dwXAx561azc90JJ666q0eDXd6oUlN9BYmtv2-mqS4LFOOS-o_n2zY8kHXpZgSH2y3R0TybF13VRFHEL1mui0IxJGOVICSj_nFq4KFEmSF__cvdtrV74XclbYjOJgAOX6SapM21z8aOCtGZtGARkllnYoKkYabPEcTNsQ0I3kQlWo657KNVNKzLE6nRgqlPSU3zreSPZ33Ha6sxw6A8YK_44Z4sAMbtqQUn7sKfIvfUOXIVrZ0jeobBAHpvB_CR" alt="Підтвердити дію"></a></p>
 <p><span id="LinkInfo"></span></p>
-<h2 id="Посилання-1"><a class="header" href="#Посилання-1">Посилання</a></h2>
+<h2 id="посилання-1"><a class="header" href="#посилання-1">Посилання</a></h2>
 <p><strong>Нижче наведено посилання на використані джерела:</strong></p>
 <p>Більше про діаграми прецедентів:</p>
 <ul>
@@ -895,17 +1013,19 @@
 <li><a href="https://uk.wikipedia.org/wiki/%D0%94%D1%96%D0%B0%D0%B3%D1%80%D0%B0%D0%BC%D0%B0_%D0%B4%D1%96%D1%8F%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%96">Джерело №1</a></li>
 <li><a href="https://www.guru99.com/uk/uml-activity-diagram.html">Джерело №2</a></li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="Проєктування-бази-даних"><a class="header" href="#Проєктування-бази-даних">Проєктування бази даних</a></h1>
-<h2 id="mодель-бізнес-обєктів"><a class="header" href="#mодель-бізнес-обєктів">Mодель бізнес-об'єктів</a></h2>
-<p><strong>Mодель бізнес-об'єктів</strong> Опис системи, в рамках якої відображаються всі об'єкти (сутності) даної системи<a href="https://uk.wikipedia.org/wiki/BPMN">[детальніше]</a></p>
-<p><img src="//www.plantuml.com/plantuml/png/XPRFZkD44CRlzHJMv82qsXavoIHn48T5Y3E25UV8tIuZYoJEscrsmmtsn8bdu1KGV_Qmy0pE6wsdK-bAnMNFPIRvVbztVMLNntvLkxHopMuBhZn4henCwLovYxAYGkkASW-0UrUuO_HTkSLeaYJM9icrzb1aqSJCyzpCXRnFTwY236jR5OUdpGE7oqxtsVqBRmFUH6XYFQCGy_iQgsY2oSAifjUQZzdLMbef7mhhcWfLPYjC7MQRrAcuEMHZ67TfiTLhfdNzjgpKGBvb5THDDSZsXVrHGF0oNL3l0T6ka4Mdad2JWd1_KkJMMEUkXCODIPbxOVswr_CShkriPU9R_Q7fFcpyGARBn2OzNdL_hZdShgIYf49leS0XrzVl3bYveiQlKeS_bDKnciJnQhqqWmO_ZabiZNqSzD0eFEEIvudCe1Iay3q2Uk4HzqW0VP6uWO56aqURvejOXNmhKymMoLGtMIfmRGHXaJTM8D3tqisXXM-RukUkbdbS6Nkj-JkAKuEu4lBbQ9dZA4wTYlduQPWcH05YA8Y39zITjy5DmY6IEa5aBYOSIMWo3ICEZFKvw6nfbrbwgv-VC3Cq-Qo7tdGRRKRuljaPh8Qm23RaSSS31WX13jUH192PTCoHT2eJIOiC9Dabz3VKoZnVJCs2rN0PxSAckBu1RsYRZUxWp0gKaOC3YD5b82ie1GKMrIJfbMBC_Rzkgf_m-1hhseV9ytKInogazm6CpKpb_FipOkBn6pFvLomwmsC-M-uEMnnryewkgOC710tNNAYWTpTkv0x7ZRBBKQ_iTDmjk-tv-BP_kQ_VFerdRcmyowHADpgVhfOte3xliXaoY37L7NcnnG7ay9qB24Ya2qaUw0UHb5Eec2C8dUiBFOmIRj4wp2w_5HRNyopHwKFgrsxaiqtnbVxVjG_KdK8JaiBWTfePFelQFze_Jx-t_xOVelPZ-tVxJ_lNwNrq-kNq_lHR-r_xV_Vfruv_R3_uftnqDtqvlOk-kB-FxkANB-xuJVBpY8u2-AyZFde517r3-MR3k_PV3PzRQSauMCi_FJiZFxS1lDJpqUHqNZh6_FpgcMaSEYivXkkBGyYzSeWHCoTXeCIXeUtyV3ZKxC8iivDwQ-PXeeR3P099pwu8umclS9yrk-qd" alt="Модель бізенес-об&#39;єктів" /></p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="проєктування-бази-даних"><a class="header" href="#проєктування-бази-даних">Проєктування бази даних</a></h1>
+<h2 id="mодель-бізнес-обєктів"><a class="header" href="#mодель-бізнес-обєктів">Mодель бізнес-об’єктів</a></h2>
+<p><strong>Mодель бізнес-об’єктів</strong> Опис системи, в рамках якої відображаються всі об’єкти (сутності) даної системи<a href="https://uk.wikipedia.org/wiki/BPMN">[детальніше]</a></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="/www.plantuml.com/plantuml/png/XPRFZkD44CRlzHJMv82qsXavoIHn48T5Y3E25UV8tIuZYoJEscrsmmtsn8bdu1KGV_Qmy0pE6wsdK-bAnMNFPIRvVbztVMLNntvLkxHopMuBhZn4henCwLovYxAYGkkASW-0UrUuO_HTkSLeaYJM9icrzb1aqSJCyzpCXRnFTwY236jR5OUdpGE7oqxtsVqBRmFUH6XYFQCGy_iQgsY2oSAifjUQZzdLMbef7mhhcWfLPYjC7MQRrAcuEMHZ67TfiTLhfdNzjgpKGBvb5THDDSZsXVrHGF0oNL3l0T6ka4Mdad2JWd1_KkJMMEUkXCODIPbxOVswr_CShkriPU9R_Q7fFcpyGARBn2OzNdL_hZdShgIYf49leS0XrzVl3bYveiQlKeS_bDKnciJnQhqqWmO_ZabiZNqSzD0eFEEIvudCe1Iay3q2Uk4HzqW0VP6uWO56aqURvejOXNmhKymMoLGtMIfmRGHXaJTM8D3tqisXXM-RukUkbdbS6Nkj-JkAKuEu4lBbQ9dZA4wTYlduQPWcH05YA8Y39zITjy5DmY6IEa5aBYOSIMWo3ICEZFKvw6nfbrbwgv-VC3Cq-Qo7tdGRRKRuljaPh8Qm23RaSSS31WX13jUH192PTCoHT2eJIOiC9Dabz3VKoZnVJCs2rN0PxSAckBu1RsYRZUxWp0gKaOC3YD5b82ie1GKMrIJfbMBC_Rzkgf_m-1hhseV9ytKInogazm6CpKpb_FipOkBn6pFvLomwmsC-M-uEMnnryewkgOC710tNNAYWTpTkv0x7ZRBBKQ_iTDmjk-tv-BP_kQ_VFerdRcmyowHADpgVhfOte3xliXaoY37L7NcnnG7ay9qB24Ya2qaUw0UHb5Eec2C8dUiBFOmIRj4wp2w_5HRNyopHwKFgrsxaiqtnbVxVjG_KdK8JaiBWTfePFelQFze_Jx-t_xOVelPZ-tVxJ_lNwNrq-kNq_lHR-r_xV_Vfruv_R3_uftnqDtqvlOk-kB-FxkANB-xuJVBpY8u2-AyZFde517r3-MR3k_PV3PzRQSauMCi_FJiZFxS1lDJpqUHqNZh6_FpgcMaSEYivXkkBGyYzSeWHCoTXeCIXeUtyV3ZKxC8iivDwQ-PXeeR3P099pwu8umclS9yrk-qd" alt="Модель бізенес-об’єктів"><span class="img-wrapper"><img src="/www.plantuml.com/plantuml/png/XPRFZkD44CRlzHJMv82qsXavoIHn48T5Y3E25UV8tIuZYoJEscrsmmtsn8bdu1KGV_Qmy0pE6wsdK-bAnMNFPIRvVbztVMLNntvLkxHopMuBhZn4henCwLovYxAYGkkASW-0UrUuO_HTkSLeaYJM9icrzb1aqSJCyzpCXRnFTwY236jR5OUdpGE7oqxtsVqBRmFUH6XYFQCGy_iQgsY2oSAifjUQZzdLMbef7mhhcWfLPYjC7MQRrAcuEMHZ67TfiTLhfdNzjgpKGBvb5THDDSZsXVrHGF0oNL3l0T6ka4Mdad2JWd1_KkJMMEUkXCODIPbxOVswr_CShkriPU9R_Q7fFcpyGARBn2OzNdL_hZdShgIYf49leS0XrzVl3bYveiQlKeS_bDKnciJnQhqqWmO_ZabiZNqSzD0eFEEIvudCe1Iay3q2Uk4HzqW0VP6uWO56aqURvejOXNmhKymMoLGtMIfmRGHXaJTM8D3tqisXXM-RukUkbdbS6Nkj-JkAKuEu4lBbQ9dZA4wTYlduQPWcH05YA8Y39zITjy5DmY6IEa5aBYOSIMWo3ICEZFKvw6nfbrbwgv-VC3Cq-Qo7tdGRRKRuljaPh8Qm23RaSSS31WX13jUH192PTCoHT2eJIOiC9Dabz3VKoZnVJCs2rN0PxSAckBu1RsYRZUxWp0gKaOC3YD5b82ie1GKMrIJfbMBC_Rzkgf_m-1hhseV9ytKInogazm6CpKpb_FipOkBn6pFvLomwmsC-M-uEMnnryewkgOC710tNNAYWTpTkv0x7ZRBBKQ_iTDmjk-tv-BP_kQ_VFerdRcmyowHADpgVhfOte3xliXaoY37L7NcnnG7ay9qB24Ya2qaUw0UHb5Eec2C8dUiBFOmIRj4wp2w_5HRNyopHwKFgrsxaiqtnbVxVjG_KdK8JaiBWTfePFelQFze_Jx-t_xOVelPZ-tVxJ_lNwNrq-kNq_lHR-r_xV_Vfruv_R3_uftnqDtqvlOk-kB-FxkANB-xuJVBpY8u2-AyZFde517r3-MR3k_PV3PzRQSauMCi_FJiZFxS1lDJpqUHqNZh6_FpgcMaSEYivXkkBGyYzSeWHCoTXeCIXeUtyV3ZKxC8iivDwQ-PXeeR3P099pwu8umclS9yrk-qd" alt="Модель бізенес-об’єктів"></span></label></p>
 <h2 id="er-модель"><a class="header" href="#er-модель">ER-модель</a></h2>
-<p><strong>ER-модель</strong> описує сутності системи та визначає зв'язки між ними. <a href="https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model">[детальніше]</a>
-<a href="https://editor.plantuml.com/uml/jLN9JiCm4BrRyZ_uLa12AeXU448KAAA2ifJ25OLaG1PPZ1SWBD_0aV_W0k8hmX_XE6cKnIb8Y6FcsM_UpFDCDeHqk5I1Zn5644egOpAEV22F616oG3soIeO74xAsThItlfx6GYS07JphZxTs--EvNdS-ZNeWN4wPf55O0fUwAVfSuZuLmDkv8N2etxXF27E4k8kuPu7iSeJYTY2axhKTOTILYgV0QB0zF1rjxXzkfd6NWoF1EtUaXhRxay5aE1gaW6AU3QXNM-gcqf_dfR9tyh8Nk3xJ1CfCWti6N581MphdLSJZ_pIeIFQJRZSNCrlxiQ8FlvOxzTMkTxdNco-RSX4tHFt5hsC5mcHiLNkZQx6rOhPS6RDoZIjPD5J1XPu6GrNLSSX-Kf7f_BsIObnQSvueVWln2GWnCtNRMsXhZDalDZlSA60-M25zHofHRrXPR3yKTxCMYSZAi0jjxvs4UscnxvBwzRrGwHpuuEf2AguvHg5rQY9cpsyuEoHvJTuwNo_9U_APV61aDkRJq-9Yz5Zi4upCLcb4wsUBGSQekK3ivweaPdHNyvaI69dl0iiQcKRpiScHh15rhie3grBL88ogZp4_bPdUJ3UDOvG_YobhnHUCSdzQK8ms8FJCd_0R"><img src="https://img.plantuml.biz/plantuml/svg/jLN9JiCm4BrRyZ_uLa12AeXU448KAAA2ifJ25OLaG1PPZ1SWBD_0aV_W0k8hmX_XE6cKnIb8Y6FcsM_UpFDCDeHqk5I1Zn5644egOpAEV22F616oG3soIeO74xAsThItlfx6GYS07JphZxTs--EvNdS-ZNeWN4wPf55O0fUwAVfSuZuLmDkv8N2etxXF27E4k8kuPu7iSeJYTY2axhKTOTILYgV0QB0zF1rjxXzkfd6NWoF1EtUaXhRxay5aE1gaW6AU3QXNM-gcqf_dfR9tyh8Nk3xJ1CfCWti6N581MphdLSJZ_pIeIFQJRZSNCrlxiQ8FlvOxzTMkTxdNco-RSX4tHFt5hsC5mcHiLNkZQx6rOhPS6RDoZIjPD5J1XPu6GrNLSSX-Kf7f_BsIObnQSvueVWln2GWnCtNRMsXhZDalDZlSA60-M25zHofHRrXPR3yKTxCMYSZAi0jjxvs4UscnxvBwzRrGwHpuuEf2AguvHg5rQY9cpsyuEoHvJTuwNo_9U_APV61aDkRJq-9Yz5Zi4upCLcb4wsUBGSQekK3ivweaPdHNyvaI69dl0iiQcKRpiScHh15rhie3grBL88ogZp4_bPdUJ3UDOvG_YobhnHUCSdzQK8ms8FJCd_0R" alt="ER-модель" /></a></p>
-<h2 id="Реляційна-схема"><a class="header" href="#Реляційна-схема">Реляційна схема</a></h2>
+<p><strong>ER-модель</strong> описує сутності системи та визначає зв’язки між ними. <a href="https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model">[детальніше]</a>
+<a href="https://editor.plantuml.com/uml/jLN9JiCm4BrRyZ_uLa12AeXU448KAAA2ifJ25OLaG1PPZ1SWBD_0aV_W0k8hmX_XE6cKnIb8Y6FcsM_UpFDCDeHqk5I1Zn5644egOpAEV22F616oG3soIeO74xAsThItlfx6GYS07JphZxTs--EvNdS-ZNeWN4wPf55O0fUwAVfSuZuLmDkv8N2etxXF27E4k8kuPu7iSeJYTY2axhKTOTILYgV0QB0zF1rjxXzkfd6NWoF1EtUaXhRxay5aE1gaW6AU3QXNM-gcqf_dfR9tyh8Nk3xJ1CfCWti6N581MphdLSJZ_pIeIFQJRZSNCrlxiQ8FlvOxzTMkTxdNco-RSX4tHFt5hsC5mcHiLNkZQx6rOhPS6RDoZIjPD5J1XPu6GrNLSSX-Kf7f_BsIObnQSvueVWln2GWnCtNRMsXhZDalDZlSA60-M25zHofHRrXPR3yKTxCMYSZAi0jjxvs4UscnxvBwzRrGwHpuuEf2AguvHg5rQY9cpsyuEoHvJTuwNo_9U_APV61aDkRJq-9Yz5Zi4upCLcb4wsUBGSQekK3ivweaPdHNyvaI69dl0iiQcKRpiScHh15rhie3grBL88ogZp4_bPdUJ3UDOvG_YobhnHUCSdzQK8ms8FJCd_0R"><img src="https://img.plantuml.biz/plantuml/svg/jLN9JiCm4BrRyZ_uLa12AeXU448KAAA2ifJ25OLaG1PPZ1SWBD_0aV_W0k8hmX_XE6cKnIb8Y6FcsM_UpFDCDeHqk5I1Zn5644egOpAEV22F616oG3soIeO74xAsThItlfx6GYS07JphZxTs--EvNdS-ZNeWN4wPf55O0fUwAVfSuZuLmDkv8N2etxXF27E4k8kuPu7iSeJYTY2axhKTOTILYgV0QB0zF1rjxXzkfd6NWoF1EtUaXhRxay5aE1gaW6AU3QXNM-gcqf_dfR9tyh8Nk3xJ1CfCWti6N581MphdLSJZ_pIeIFQJRZSNCrlxiQ8FlvOxzTMkTxdNco-RSX4tHFt5hsC5mcHiLNkZQx6rOhPS6RDoZIjPD5J1XPu6GrNLSSX-Kf7f_BsIObnQSvueVWln2GWnCtNRMsXhZDalDZlSA60-M25zHofHRrXPR3yKTxCMYSZAi0jjxvs4UscnxvBwzRrGwHpuuEf2AguvHg5rQY9cpsyuEoHvJTuwNo_9U_APV61aDkRJq-9Yz5Zi4upCLcb4wsUBGSQekK3ivweaPdHNyvaI69dl0iiQcKRpiScHh15rhie3grBL88ogZp4_bPdUJ3UDOvG_YobhnHUCSdzQK8ms8FJCd_0R" alt="ER-модель"></a></p>
+<h2 id="реляційна-схема"><a class="header" href="#реляційна-схема">Реляційна схема</a></h2>
 <p><strong>Реляційна схема</strong> логічна модель даних. <a href="https://uk.wikipedia.org/wiki/%D0%A0%D0%B5%D0%BB%D1%8F%D1%86%D1%96%D0%B9%D0%BD%D0%B0_%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C_%D0%B4%D0%B0%D0%BD%D0%B8%D1%85">[детальніше]</a>
-<img src="img/relational_diagram.png" alt="Реляційна схема" /></p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="Реалізація-інформаційного-та-програмного-забезпечення"><a class="header" href="#Реалізація-інформаційного-та-програмного-забезпечення">Реалізація інформаційного та програмного забезпечення</a></h1>
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/relational_diagram.png" alt="Реляційна схема"><span class="img-wrapper"><img src="img/relational_diagram.png" alt="Реляційна схема"></span></label></p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="реалізація-інформаційного-та-програмного-забезпечення"><a class="header" href="#реалізація-інформаційного-та-програмного-забезпечення">Реалізація інформаційного та програмного забезпечення</a></h1>
 <p>В рамках проекту розробляється:</p>
 <ul>
 <li>SQL-скрипт для створення на початкового наповнення бази даних</li>
@@ -1206,11 +1326,12 @@ INSERT INTO SelectedOption (Answer_id, Option_id) VALUES (1, 1);
 <ul>
 <li>RESTfull сервіс для управління даними</li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="Тестування-працездатності-системи"><a class="header" href="#Тестування-працездатності-системи">Тестування працездатності системи</a></h1>
-<h2 id="Можливі-запити"><a class="header" href="#Можливі-запити">Можливі запити</a></h2>
-<p><img src="https://github.com/user-attachments/assets/35fa0db4-c004-479c-bfd9-54f5cdf5835b" alt="image" /></p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="тестування-працездатності-системи"><a class="header" href="#тестування-працездатності-системи">Тестування працездатності системи</a></h1>
+<h2 id="можливі-запити"><a class="header" href="#можливі-запити">Можливі запити</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://github.com/user-attachments/assets/35fa0db4-c004-479c-bfd9-54f5cdf5835b" alt="image"><span class="img-wrapper"><img src="https://github.com/user-attachments/assets/35fa0db4-c004-479c-bfd9-54f5cdf5835b" alt="image"></span></label></p>
 <h2 id="post"><a class="header" href="#post">POST</a></h2>
-<h3 id="Створення-користувача"><a class="header" href="#Створення-користувача"><em>Створення користувача</em></a></h3>
+<h3 id="створення-користувача"><a class="header" href="#створення-користувача"><em>Створення користувача</em></a></h3>
 <pre><code class="language-bash">{
   "email": "string",
   "password": "string",
@@ -1219,22 +1340,22 @@ INSERT INTO SelectedOption (Answer_id, Option_id) VALUES (1, 1);
   "nickname": "string"
 }
 </code></pre>
-<p><img src="https://github.com/user-attachments/assets/fbb3d8dd-e723-450e-aeac-5969cffb4896" alt="image" /></p>
-<h3 id="Створення-опитування"><a class="header" href="#Створення-опитування"><em>Створення опитування</em></a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://github.com/user-attachments/assets/fbb3d8dd-e723-450e-aeac-5969cffb4896" alt="image"><span class="img-wrapper"><img src="https://github.com/user-attachments/assets/fbb3d8dd-e723-450e-aeac-5969cffb4896" alt="image"></span></label></p>
+<h3 id="створення-опитування"><a class="header" href="#створення-опитування"><em>Створення опитування</em></a></h3>
 <pre><code class="language-bash">{
   "name": "string",
   "description": "string",
   "User_id": 1
 }
 </code></pre>
-<p><img src="https://github.com/user-attachments/assets/71db58c1-ab1c-4668-91c2-76cdaff4cf0e" alt="image" /></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://github.com/user-attachments/assets/71db58c1-ab1c-4668-91c2-76cdaff4cf0e" alt="image"><span class="img-wrapper"><img src="https://github.com/user-attachments/assets/71db58c1-ab1c-4668-91c2-76cdaff4cf0e" alt="image"></span></label></p>
 <h2 id="get"><a class="header" href="#get">GET</a></h2>
-<h3 id="Перевірка-створеного-користувача"><a class="header" href="#Перевірка-створеного-користувача"><em>Перевірка створеного користувача</em></a></h3>
-<p><img src="https://github.com/user-attachments/assets/719c1554-e333-4a9c-bc25-5b9fd1b77c77" alt="image" /></p>
-<h3 id="Перевірка-створеного-опитування"><a class="header" href="#Перевірка-створеного-опитування"><em>Перевірка створеного опитування</em></a></h3>
-<p><img src="https://github.com/user-attachments/assets/c7d2b0ca-f491-4bb6-bf65-3ff45b238217" alt="image" /></p>
+<h3 id="перевірка-створеного-користувача"><a class="header" href="#перевірка-створеного-користувача"><em>Перевірка створеного користувача</em></a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://github.com/user-attachments/assets/719c1554-e333-4a9c-bc25-5b9fd1b77c77" alt="image"><span class="img-wrapper"><img src="https://github.com/user-attachments/assets/719c1554-e333-4a9c-bc25-5b9fd1b77c77" alt="image"></span></label></p>
+<h3 id="перевірка-створеного-опитування"><a class="header" href="#перевірка-створеного-опитування"><em>Перевірка створеного опитування</em></a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://github.com/user-attachments/assets/c7d2b0ca-f491-4bb6-bf65-3ff45b238217" alt="image"><span class="img-wrapper"><img src="https://github.com/user-attachments/assets/c7d2b0ca-f491-4bb6-bf65-3ff45b238217" alt="image"></span></label></p>
 <h2 id="put"><a class="header" href="#put">PUT</a></h2>
-<h3 id="Зміна-прізвиська-користувача"><a class="header" href="#Зміна-прізвиська-користувача"><em>Зміна прізвиська користувача</em></a></h3>
+<h3 id="зміна-прізвиська-користувача"><a class="header" href="#зміна-прізвиська-користувача"><em>Зміна прізвиська користувача</em></a></h3>
 <pre><code class="language-bash">{
   "email": "string",
   "password": "string",
@@ -1243,29 +1364,30 @@ INSERT INTO SelectedOption (Answer_id, Option_id) VALUES (1, 1);
   "nickname": "Volodymyr"
 }
 </code></pre>
-<p><img src="https://github.com/user-attachments/assets/0b876908-571a-44d6-9a83-b8b7ba176038" alt="image" /></p>
-<h3 id="Перевірка-зміни-прізвиська-користувача-через-get"><a class="header" href="#Перевірка-зміни-прізвиська-користувача-через-get"><em>Перевірка зміни прізвиська користувача через GET</em></a></h3>
-<p><img src="https://github.com/user-attachments/assets/a7ae358a-f3a3-4f85-ae13-dd9a4a63f724" alt="image" /></p>
-<h3 id="Зміна-імені-користувача"><a class="header" href="#Зміна-імені-користувача"><em>Зміна імені користувача</em></a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://github.com/user-attachments/assets/0b876908-571a-44d6-9a83-b8b7ba176038" alt="image"><span class="img-wrapper"><img src="https://github.com/user-attachments/assets/0b876908-571a-44d6-9a83-b8b7ba176038" alt="image"></span></label></p>
+<h3 id="перевірка-зміни-прізвиська-користувача-через-get"><a class="header" href="#перевірка-зміни-прізвиська-користувача-через-get"><em>Перевірка зміни прізвиська користувача через GET</em></a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://github.com/user-attachments/assets/a7ae358a-f3a3-4f85-ae13-dd9a4a63f724" alt="image"><span class="img-wrapper"><img src="https://github.com/user-attachments/assets/a7ae358a-f3a3-4f85-ae13-dd9a4a63f724" alt="image"></span></label></p>
+<h3 id="зміна-імені-користувача"><a class="header" href="#зміна-імені-користувача"><em>Зміна імені користувача</em></a></h3>
 <pre><code class="language-bash">{
   "name": "Volodymyr",
   "description": "string",
   "User_id": 1
 }
 </code></pre>
-<p><img src="https://github.com/user-attachments/assets/87d5e3b0-42a9-465f-aa91-ebf3bb6044fb" alt="image" /></p>
-<h3 id="Перевірка-зміни-імені-користувача-через-get"><a class="header" href="#Перевірка-зміни-імені-користувача-через-get"><em>Перевірка зміни імені користувача через GET</em></a></h3>
-<p><img src="https://github.com/user-attachments/assets/9c049350-7c7c-464d-b65b-dc09095c8cf6" alt="image" /></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://github.com/user-attachments/assets/87d5e3b0-42a9-465f-aa91-ebf3bb6044fb" alt="image"><span class="img-wrapper"><img src="https://github.com/user-attachments/assets/87d5e3b0-42a9-465f-aa91-ebf3bb6044fb" alt="image"></span></label></p>
+<h3 id="перевірка-зміни-імені-користувача-через-get"><a class="header" href="#перевірка-зміни-імені-користувача-через-get"><em>Перевірка зміни імені користувача через GET</em></a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://github.com/user-attachments/assets/9c049350-7c7c-464d-b65b-dc09095c8cf6" alt="image"><span class="img-wrapper"><img src="https://github.com/user-attachments/assets/9c049350-7c7c-464d-b65b-dc09095c8cf6" alt="image"></span></label></p>
 <h2 id="delete"><a class="header" href="#delete">DELETE</a></h2>
-<h3 id="Видалення-користувача"><a class="header" href="#Видалення-користувача"><em>Видалення користувача</em></a></h3>
-<p><img src="https://github.com/user-attachments/assets/4579fab9-27d3-4fa0-8b7d-edeb3250a358" alt="image" /></p>
-<h3 id="Перевірка-видалення-користувача-через-get"><a class="header" href="#Перевірка-видалення-користувача-через-get"><em>Перевірка видалення користувача через GET</em></a></h3>
-<p><img src="https://github.com/user-attachments/assets/b2a56b0d-d688-43a6-9df8-41a60775afc0" alt="image" /></p>
-<h3 id="Видалення-опитування"><a class="header" href="#Видалення-опитування"><em>Видалення опитування</em></a></h3>
-<p><img src="https://github.com/user-attachments/assets/e9ab2c64-1a26-4c20-85e6-b3ffccb54a96" alt="image" /></p>
-<h3 id="Перевірка-видалення-опитування-через-get"><a class="header" href="#Перевірка-видалення-опитування-через-get"><em>Перевірка видалення опитування через GET</em></a></h3>
-<p><img src="https://github.com/user-attachments/assets/691eb6a5-3d83-4a83-8eda-95f3f4c4b736" alt="image" /></p>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="Висновки-1"><a class="header" href="#Висновки-1">Висновки</a></h1>
+<h3 id="видалення-користувача"><a class="header" href="#видалення-користувача"><em>Видалення користувача</em></a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://github.com/user-attachments/assets/4579fab9-27d3-4fa0-8b7d-edeb3250a358" alt="image"><span class="img-wrapper"><img src="https://github.com/user-attachments/assets/4579fab9-27d3-4fa0-8b7d-edeb3250a358" alt="image"></span></label></p>
+<h3 id="перевірка-видалення-користувача-через-get"><a class="header" href="#перевірка-видалення-користувача-через-get"><em>Перевірка видалення користувача через GET</em></a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://github.com/user-attachments/assets/b2a56b0d-d688-43a6-9df8-41a60775afc0" alt="image"><span class="img-wrapper"><img src="https://github.com/user-attachments/assets/b2a56b0d-d688-43a6-9df8-41a60775afc0" alt="image"></span></label></p>
+<h3 id="видалення-опитування"><a class="header" href="#видалення-опитування"><em>Видалення опитування</em></a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://github.com/user-attachments/assets/e9ab2c64-1a26-4c20-85e6-b3ffccb54a96" alt="image"><span class="img-wrapper"><img src="https://github.com/user-attachments/assets/e9ab2c64-1a26-4c20-85e6-b3ffccb54a96" alt="image"></span></label></p>
+<h3 id="перевірка-видалення-опитування-через-get"><a class="header" href="#перевірка-видалення-опитування-через-get"><em>Перевірка видалення опитування через GET</em></a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="https://github.com/user-attachments/assets/691eb6a5-3d83-4a83-8eda-95f3f4c4b736" alt="image"><span class="img-wrapper"><img src="https://github.com/user-attachments/assets/691eb6a5-3d83-4a83-8eda-95f3f4c4b736" alt="image"></span></label></p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="висновки-1"><a class="header" href="#висновки-1">Висновки</a></h1>
 <p>У висновках наводять оцінку отриманих результатів, можливі галузі його використання. Висновки повинні містити в собі коротку узагальнену оцінку результатів розробки, у
 тому числі і з погляду на їх технічно-економічну ефективність. Необхідно порівняти
 отримані результати усіх характеристик об’єкта проєктування із завданням і з основними показниками сучасних аналогічних об’єктів.</p>
@@ -1291,6 +1413,11 @@ INSERT INTO SelectedOption (Answer_id, Option_id) VALUES (1, 1);
 
         </div>
 
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
 
 
 
@@ -1299,13 +1426,13 @@ INSERT INTO SelectedOption (Answer_id, Option_id) VALUES (1, 1);
         </script>
 
 
-        <script src="elasticlunr.min.js"></script>
-        <script src="mark.min.js"></script>
-        <script src="searcher.js"></script>
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
 
-        <script src="clipboard.min.js"></script>
-        <script src="highlight.js"></script>
-        <script src="book.js"></script>
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 
@@ -1314,6 +1441,7 @@ INSERT INTO SelectedOption (Answer_id, Option_id) VALUES (1, 1);
             window.setTimeout(window.print, 100);
         });
         </script>
+
 
     </div>
     </body>

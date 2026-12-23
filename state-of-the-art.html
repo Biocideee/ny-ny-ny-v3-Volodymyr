@@ -12,21 +12,20 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="favicon.svg">
-        <link rel="shortcut icon" href="favicon.png">
-        <link rel="stylesheet" href="css/variables.css">
-        <link rel="stylesheet" href="css/general.css">
-        <link rel="stylesheet" href="css/chrome.css">
-        <link rel="stylesheet" href="css/print.css" media="print">
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
-        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
-        <link rel="stylesheet" href="fonts/fonts.css">
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" id="highlight-css" href="highlight.css">
-        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
-        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
 
@@ -36,12 +35,24 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-9b39b5db.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc.js"></script>
+        <script src="toc-76e75063.js"></script>
     </head>
     <body>
-    <div id="body-container">
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
         <!-- Work around some values being stored in localStorage wrapped in quotes -->
         <script>
             try {
@@ -70,56 +81,59 @@
             html.classList.add("js");
         </script>
 
-        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
 
         <!-- Hide / unhide sidebar before it is displayed -->
         <script>
             let sidebar = null;
-            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
             if (document.body.clientWidth >= 1080) {
                 try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
                 sidebar = sidebar || 'visible';
             } else {
                 sidebar = 'hidden';
+                sidebar_toggle.checked = false;
             }
-            sidebar_toggle.checked = sidebar === 'visible';
-            html.classList.remove('sidebar-visible');
-            html.classList.add("sidebar-" + sidebar);
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
         </script>
 
-        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
             <!-- populated by js -->
             <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
             <noscript>
                 <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
             </noscript>
-            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
             </div>
         </nav>
 
-        <div id="page-wrapper" class="page-wrapper">
+        <div id="mdbook-page-wrapper" class="page-wrapper">
 
             <div class="page">
-                <div id="menu-bar-hover-placeholder"></div>
-                <div id="menu-bar" class="menu-bar sticky">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
                     <div class="left-buttons">
-                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
-                            <i class="fa fa-bars"></i>
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
                         </label>
-                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
-                            <i class="fa fa-paint-brush"></i>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
                         </button>
-                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
-                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
                         </ul>
-                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
-                            <i class="fa fa-search"></i>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
                         </button>
                     </div>
 
@@ -127,145 +141,140 @@
 
                     <div class="right-buttons">
                         <a href="print.html" title="Print this book" aria-label="Print this book">
-                            <i id="print-button" class="fa fa-print"></i>
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
                         </a>
 
                     </div>
                 </div>
 
-                <div id="search-wrapper" class="hidden">
-                    <form id="searchbar-outer" class="searchbar-outer">
-                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
                     </form>
-                    <div id="searchresults-outer" class="searchresults-outer hidden">
-                        <div id="searchresults-header" class="searchresults-header"></div>
-                        <ul id="searchresults">
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
                         </ul>
                     </div>
                 </div>
 
                 <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
                 <script>
-                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
-                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
-                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
                         link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
                     });
                 </script>
 
-                <div id="content" class="content">
+                <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="Аналіз-предметної-області"><a class="header" href="#Аналіз-предметної-області">Аналіз предметної області</a></h1>
-<h2 id="Вступ"><a class="header" href="#Вступ">Вступ</a></h2>
+                        <h1 id="аналіз-предметної-області"><a class="header" href="#аналіз-предметної-області">Аналіз предметної області</a></h1>
+<h2 id="вступ"><a class="header" href="#вступ">Вступ</a></h2>
 <p>У даному розділі буде детально проаналізовано предметну область системи організації та управління опитуваннями експертів. У глосарії буде визначено основну термінологію цієї області. Буде проведено аналіз наявних методів опитування. Проаналізуємо які існують підходи до вирішення подібних завдань. Під кінець звернемося до вже наявних аналогів даної системи та зробимо їхню порівняльну характеристику. У висновку буде зазначено, на які моменти слід зважати під час реалізації системи організації та управління опитуваннями експертів</p>
-<hr />
-<h1 id="Основні-визначення"><a class="header" href="#Основні-визначення"><strong>Основні визначення</strong></a></h1>
-<h2 id="Технічні-визначення"><a class="header" href="#Технічні-визначення">Технічні визначення</a></h2>
-<h2 id="Система-опитувань-survey-system"><a class="header" href="#Система-опитувань-survey-system"><strong>📝Система опитувань (Survey System)</strong></a></h2>
+<hr>
+<h1 id="основні-визначення"><a class="header" href="#основні-визначення"><strong>Основні визначення</strong></a></h1>
+<h2 id="технічні-визначення"><a class="header" href="#технічні-визначення">Технічні визначення</a></h2>
+<h2 id="система-опитувань-survey-system"><a class="header" href="#система-опитувань-survey-system"><strong>📝Система опитувань (Survey System)</strong></a></h2>
 <p>Система опитувань — це програмно-апаратний комплекс, призначений для створення, проведення та аналізу опитувань. Вона включає інструменти для формування запитань, збору відповідей, обробки результатів і візуалізації даних.</p>
 <p><a href="https://en.wikipedia.org/wiki/Opinion_poll">Детальніше про системи опитування</a></p>
-<h2 id="База-знань-knowledge-base"><a class="header" href="#База-знань-knowledge-base"><strong>📚База знань (Knowledge Base)</strong></a></h2>
+<h2 id="база-знань-knowledge-base"><a class="header" href="#база-знань-knowledge-base"><strong>📚База знань (Knowledge Base)</strong></a></h2>
 <p>База знань — це структурована інформаційна система, яка містить сукупність фактів, правил і евристик, що використовуються для прийняття рішень або аналізу отриманих даних. В системі опитувань база знань допомагає інтерпретувати відповіді експертів та формувати рекомендації.</p>
 <p><a href="https://en.wikipedia.org/wiki/Knowledge_base">Детальніше про бази знань</a></p>
-<h2 id="Експертна-система-expert-system"><a class="header" href="#Експертна-система-expert-system"><strong>💡Експертна система (Expert System)</strong></a></h2>
-<p>Експертна система — це комп'ютерна програма, яка використовує базу знань для імітації процесу прийняття рішень людиною-експертом у конкретній предметній області.</p>
+<h2 id="експертна-система-expert-system"><a class="header" href="#експертна-система-expert-system"><strong>💡Експертна система (Expert System)</strong></a></h2>
+<p>Експертна система — це комп’ютерна програма, яка використовує базу знань для імітації процесу прийняття рішень людиною-експертом у конкретній предметній області.</p>
 <p><a href="https://en.wikipedia.org/wiki/Expert_system">Детальніше про експертні системи</a></p>
-<h2 id="-Реляційна-база-даних-relational-database"><a class="header" href="#-Реляційна-база-даних-relational-database"><strong>🔄 Реляційна база даних (Relational Database)</strong></a></h2>
-<p>Реляційна база даних — це тип бази даних, в якому дані зберігаються в таблицях (відносних моделях), які взаємопов'язані через спільні атрибути (ключі). Вони використовуються для зберігання великих обсягів структурованої інформації та забезпечують ефективний доступ до неї за допомогою SQL.</p>
+<h2 id="-реляційна-база-даних-relational-database"><a class="header" href="#-реляційна-база-даних-relational-database"><strong>🔄 Реляційна база даних (Relational Database)</strong></a></h2>
+<p>Реляційна база даних — це тип бази даних, в якому дані зберігаються в таблицях (відносних моделях), які взаємопов’язані через спільні атрибути (ключі). Вони використовуються для зберігання великих обсягів структурованої інформації та забезпечують ефективний доступ до неї за допомогою SQL.</p>
 <p><a href="https://en.wikipedia.org/wiki/Relational_database">Детальніше про реляційні бази даних</a></p>
 <h2 id="sql"><a class="header" href="#sql"><strong>💻SQL</strong></a></h2>
 <p>SQL (англ. Structured query language — мова структурованих запитів) — декларативна мова програмування для взаємодії користувача з базами даних, що застосовується для формування запитів, оновлення і керування реляційними БД, створення схеми бази даних та її модифікації, системи контролю за доступом до бази даних.</p>
-<h2 id="Вона-використовується-для"><a class="header" href="#Вона-використовується-для">Вона використовується для:</a></h2>
+<h2 id="вона-використовується-для"><a class="header" href="#вона-використовується-для">Вона використовується для:</a></h2>
 <p>🗂 Формування запитів до реляційних баз даних (РБД)</p>
 <p>✏️ Оновлення і керування даними</p>
 <p>🏗 Створення та модифікації схеми бази даних</p>
 <p>🔐 Контролю доступу до даних</p>
 <p>💡 Важливо: SQL — це не система керування базами даних (СКБД) і не окремий програмний продукт. Вона виступає як інструмент для роботи з даними — формує інтерактивні запити або вбудовується в прикладні програми як інструкції для керування даними.</p>
-<h2 id="-Стандарт-sql-також-включає-функції-для"><a class="header" href="#-Стандарт-sql-також-включає-функції-для">🛠 Стандарт SQL також включає функції для:</a></h2>
+<h2 id="-стандарт-sql-також-включає-функції-для"><a class="header" href="#-стандарт-sql-також-включає-функції-для">🛠 Стандарт SQL також включає функції для:</a></h2>
 <p>📐 Визначення структури даних</p>
 <p>🔄 Зміни даних</p>
 <p>✅ Перевірки даних</p>
 <p>🛡 Захисту інформації</p>
 <p><a href="https://en.wikipedia.org/wiki/SQL">Детальніше про SQL</a></p>
-<h2 id="-Інтерфейс-програмування-додатків-api"><a class="header" href="#-Інтерфейс-програмування-додатків-api"><strong>💻 Інтерфейс програмування додатків (API)</strong></a></h2>
+<h2 id="-інтерфейс-програмування-додатків-api"><a class="header" href="#-інтерфейс-програмування-додатків-api"><strong>💻 Інтерфейс програмування додатків (API)</strong></a></h2>
 <p>API (Application Programming Interface) — це набір інтерфейсів і методів для взаємодії між програмами. В системах опитувань API можуть використовуватися для інтеграції з іншими системами, наприклад, для збору результатів з різних платформ або передачі результатів в інші системи для подальшого аналізу.</p>
 <p><a href="https://en.wikipedia.org/wiki/API">Детальніше про API</a></p>
-<h5 id="Загальні-визначення"><a class="header" href="#Загальні-визначення"><strong>Загальні визначення</strong></a></h5>
-<h2 id="Опитування-survey"><a class="header" href="#Опитування-survey"><strong>📝Опитування (Survey)</strong></a></h2>
+<h5 id="загальні-визначення"><a class="header" href="#загальні-визначення"><strong>Загальні визначення</strong></a></h5>
+<h2 id="опитування-survey"><a class="header" href="#опитування-survey"><strong>📝Опитування (Survey)</strong></a></h2>
 <p>Опитування — це метод збору інформації шляхом отримання відповідей на запитання від групи респондентів. Вони можуть бути анонімними або відкритими, проводитися в усній або письмовій формі, як в електронному вигляді, так і особисто.</p>
 <p><a href="https://en.wikipedia.org/wiki/Survey">Детальніше про опитування</a></p>
-<h2 id="-Експерт-expert"><a class="header" href="#-Експерт-expert"><strong>👨‍🏫 Експерт (Expert)</strong></a></h2>
+<h2 id="-експерт-expert"><a class="header" href="#-експерт-expert"><strong>👨‍🏫 Експерт (Expert)</strong></a></h2>
 <p>Експерт — це фахівець, який має глибокі знання та практичний досвід 🛠 у певній предметній області. Він здатний проводити аналіз ситуацій, надавати обґрунтовані оцінки та формулювати рекомендації для прийняття рішень.</p>
 <p><a href="https://en.wikipedia.org/wiki/Expert">Детальніше про експертів</a></p>
-<h2 id="-Експертне-опитування-expert-survey"><a class="header" href="#-Експертне-опитування-expert-survey"><strong>📝 Експертне опитування (Expert Survey)</strong></a></h2>
+<h2 id="-експертне-опитування-expert-survey"><a class="header" href="#-експертне-опитування-expert-survey"><strong>📝 Експертне опитування (Expert Survey)</strong></a></h2>
 <p>Експертне опитування — це метод збору даних 📊, що базується на думках фахівців, компетентних у певній сфері.</p>
-<h2 id="Використовується-для-отримання"><a class="header" href="#Використовується-для-отримання">Використовується для отримання:</a></h2>
+<h2 id="використовується-для-отримання"><a class="header" href="#використовується-для-отримання">Використовується для отримання:</a></h2>
 <p>📈 Професійних оцінок ситуацій та явищ</p>
 <p>🔮 Прогнозів щодо можливого розвитку подій</p>
 <p>💡 Рекомендацій для прийняття рішень і формування стратегій</p>
 <p><a href="https://academic.oup.com/edited-volume/34751/chapter-abstract/296609514?redirectedFrom=fulltext">Детальніше про експертів</a></p>
 <h2 id="-drag--drop"><a class="header" href="#-drag--drop"><strong>🎯 Drag &amp; Drop</strong></a></h2>
-<p>Drag &amp; Drop (перетягування) — форма виконання певних дій у графічних інтерфейсах користувача (GUI), що передбачає використання комп'ютерної миші або сенсорного екрана. У дослівному перекладі з англійської мови означає «тягни та кинь». Дія виконується шляхом оперування видимими на екрані комп'ютера об'єктами за допомогою миші. Суть дії полягає у перетягуванні віртуальних об'єктів з одного місця у інше і таким чином виконанні певних дій або у програмі, або у взаємодії кількох програм. Базовими прикладами Drag&amp;Drop дій є переміщення об'єкта (наприклад, перетягування файлу із файлового менеджера у вікно програми чи у те, чи інше місце ієрархії), перетягування виділеного тексту у редакторі із одного місця у інше, якщо це відбувається за допомогою миші.</p>
+<p>Drag &amp; Drop (перетягування) — форма виконання певних дій у графічних інтерфейсах користувача (GUI), що передбачає використання комп’ютерної миші або сенсорного екрана. У дослівному перекладі з англійської мови означає «тягни та кинь». Дія виконується шляхом оперування видимими на екрані комп’ютера об’єктами за допомогою миші. Суть дії полягає у перетягуванні віртуальних об’єктів з одного місця у інше і таким чином виконанні певних дій або у програмі, або у взаємодії кількох програм. Базовими прикладами Drag&amp;Drop дій є переміщення об’єкта (наприклад, перетягування файлу із файлового менеджера у вікно програми чи у те, чи інше місце ієрархії), перетягування виділеного тексту у редакторі із одного місця у інше, якщо це відбувається за допомогою миші.</p>
 <p><a href="https://uk.wikipedia.org/wiki/Drag-and-drop">Детальніше про Drag &amp; Drop</a></p>
-<h3 id="Методи-експертного-опитування"><a class="header" href="#Методи-експертного-опитування">Методи експертного опитування</a></h3>
-<h2 id="-Активні-методи"><a class="header" href="#-Активні-методи">🔥 Активні методи</a></h2>
+<h3 id="методи-експертного-опитування"><a class="header" href="#методи-експертного-опитування">Методи експертного опитування</a></h3>
+<h2 id="-активні-методи"><a class="header" href="#-активні-методи">🔥 Активні методи</a></h2>
 <ol>
-<li>🗣️ <strong>Інтерв'ю (Interview)</strong><br />
-Інтерв'ю — це метод збору інформації через безпосередню комунікацію з експертом, під час якої ставляться попередньо підготовлені або спонтанні запитання. Це дозволяє отримати <strong>детальні, персоналізовані</strong> відповіді та виявити нюанси, що можуть бути не очевидними у письмових запитах.</li>
+<li>🗣️ <strong>Інтерв’ю (Interview)</strong><br>Інтерв’ю — це метод збору інформації через безпосередню комунікацію з експертом, під час якої ставляться попередньо підготовлені або спонтанні запитання. Це дозволяє отримати <strong>детальні, персоналізовані</strong> відповіді та виявити нюанси, що можуть бути не очевидними у письмових запитах.</li>
 </ol>
-<p><a href="https://en.wikipedia.org/wiki/Interview">Детальніше про інтерв'ю</a></p>
+<p><a href="https://en.wikipedia.org/wiki/Interview">Детальніше про інтерв’ю</a></p>
 <ol start="2">
-<li>💬 <strong>Діалог (Dialogue)</strong><br />
-Діалог — це невимушена бесіда між дослідником і експертом, яка дозволяє <strong>гнучко змінювати напрямок розмови</strong> залежно від отриманих відповідей. Цей метод дає можливість виявити нові ідеї та <strong>розширити рамки обговорення</strong>.</li>
+<li>💬 <strong>Діалог (Dialogue)</strong><br>Діалог — це невимушена бесіда між дослідником і експертом, яка дозволяє <strong>гнучко змінювати напрямок розмови</strong> залежно від отриманих відповідей. Цей метод дає можливість виявити нові ідеї та <strong>розширити рамки обговорення</strong>.</li>
 </ol>
 <p><a href="https://en.wikipedia.org/wiki/Dialogue">Детальніше про діалог</a></p>
 <ol start="3">
-<li>🎮 <strong>Експертні ігри (Expert Games)</strong><br />
-Експертні ігри — це метод моделювання ситуацій, у яких експерти пропонують рішення на основі своїх знань і досвіду. Ці ігри дозволяють <strong>імітувати реальні умови</strong> та оцінити можливі варіанти розвитку подій, що дає змогу виявити <strong>нестандартні підходи</strong> до вирішення проблем.</li>
+<li>🎮 <strong>Експертні ігри (Expert Games)</strong><br>Експертні ігри — це метод моделювання ситуацій, у яких експерти пропонують рішення на основі своїх знань і досвіду. Ці ігри дозволяють <strong>імітувати реальні умови</strong> та оцінити можливі варіанти розвитку подій, що дає змогу виявити <strong>нестандартні підходи</strong> до вирішення проблем.</li>
 </ol>
-<hr />
-<h3 id="Цікаві-факти"><a class="header" href="#Цікаві-факти">Цікаві факти:</a></h3>
+<hr>
+<h3 id="цікаві-факти"><a class="header" href="#цікаві-факти">Цікаві факти:</a></h3>
 <ul>
-<li><strong>Інтерв'ю</strong> дозволяють не тільки отримати факти, але й <strong>зрозуміти мотивацію</strong> експерта.</li>
+<li><strong>Інтерв’ю</strong> дозволяють не тільки отримати факти, але й <strong>зрозуміти мотивацію</strong> експерта.</li>
 <li><strong>Діалоги</strong> можуть бути використані для генерації нових ідей у реальному часі.</li>
 <li><strong>Експертні ігри</strong> зазвичай застосовуються для <strong>пошуку інноваційних рішень</strong> в умовах невизначеності.</li>
 </ul>
-<hr />
-<h2 id="-Методи-роботи-з-групою"><a class="header" href="#-Методи-роботи-з-групою">🧑‍🤝‍🧑 Методи роботи з групою</a></h2>
+<hr>
+<h2 id="-методи-роботи-з-групою"><a class="header" href="#-методи-роботи-з-групою">🧑‍🤝‍🧑 Методи роботи з групою</a></h2>
 <ol>
-<li>🏛️ <strong>Круглий стіл (Round Table)</strong><br />
-Круглий стіл — це <strong>дискусія</strong> між експертами з метою всебічного аналізу проблеми. Учасники мають <strong>рівні права</strong> на висловлення думок, що дозволяє створити атмосферу <strong>відкритого обміну ідеями</strong>. Це сприяє кращому розумінню різних точок зору та прийняттю <strong>обґрунтованих рішень</strong>.</li>
+<li>🏛️ <strong>Круглий стіл (Round Table)</strong><br>Круглий стіл — це <strong>дискусія</strong> між експертами з метою всебічного аналізу проблеми. Учасники мають <strong>рівні права</strong> на висловлення думок, що дозволяє створити атмосферу <strong>відкритого обміну ідеями</strong>. Це сприяє кращому розумінню різних точок зору та прийняттю <strong>обґрунтованих рішень</strong>.</li>
 </ol>
 <p><a href="https://en.wikipedia.org/wiki/Round_Table">Детальніше про круглий стіл</a></p>
 <ol start="2">
-<li>💡 <strong>Мозковий штурм (Brainstorming)</strong><br />
-Мозковий штурм — це метод <strong>генерування ідей</strong> в групі експертів, спрямований на <strong>швидке знаходження рішень</strong> через колективну творчість. Всі учасники вільно висловлюють свої ідеї без критикування, що дозволяє максимально <strong>розкрити потенціал кожного</strong> та знайти нові підходи до вирішення проблем.</li>
+<li>💡 <strong>Мозковий штурм (Brainstorming)</strong><br>Мозковий штурм — це метод <strong>генерування ідей</strong> в групі експертів, спрямований на <strong>швидке знаходження рішень</strong> через колективну творчість. Всі учасники вільно висловлюють свої ідеї без критикування, що дозволяє максимально <strong>розкрити потенціал кожного</strong> та знайти нові підходи до вирішення проблем.</li>
 </ol>
 <p><a href="https://en.wikipedia.org/wiki/Brainstorming">Детальніше про мозковий штурм</a></p>
 <ol start="3">
-<li>🎭 <strong>Рольові ігри (Role-Playing Games)</strong><br />
-Рольові ігри — це метод, під час якого експерти <strong>розігрують ситуації</strong> з предметної області, щоб <strong>виробити оптимальні рішення</strong>. Імітація реальних ситуацій дає можливість глибше зануритись у проблему та випробувати різні стратегії вирішення в безпечному середовищі.</li>
+<li>🎭 <strong>Рольові ігри (Role-Playing Games)</strong><br>Рольові ігри — це метод, під час якого експерти <strong>розігрують ситуації</strong> з предметної області, щоб <strong>виробити оптимальні рішення</strong>. Імітація реальних ситуацій дає можливість глибше зануритись у проблему та випробувати різні стратегії вирішення в безпечному середовищі.</li>
 </ol>
 <p><a href="https://en.wikipedia.org/wiki/Role-playing_game">Детальніше про рольові ігри</a></p>
-<h2 id="-Пасивні-методи"><a class="header" href="#-Пасивні-методи">🧑‍💻 Пасивні методи</a></h2>
+<h2 id="-пасивні-методи"><a class="header" href="#-пасивні-методи">🧑‍💻 Пасивні методи</a></h2>
 <ol>
-<li>👀 <strong>Спостереження (Observation)</strong><br />
-Спостереження — це метод збору даних шляхом <strong>фіксації поведінки</strong> та дій експертів у процесі виконання завдань. Цей метод дозволяє отримати <strong>непрямі</strong> дані про експертів, їх підходи до роботи та взаємодію в реальних умовах.<br />
-Спостереження допомагає розкрити <strong>невидимі аспекти</strong> діяльності, які не завжди можуть бути виражені словами.</li>
+<li>👀 <strong>Спостереження (Observation)</strong><br>Спостереження — це метод збору даних шляхом <strong>фіксації поведінки</strong> та дій експертів у процесі виконання завдань. Цей метод дозволяє отримати <strong>непрямі</strong> дані про експертів, їх підходи до роботи та взаємодію в реальних умовах.<br>Спостереження допомагає розкрити <strong>невидимі аспекти</strong> діяльності, які не завжди можуть бути виражені словами.</li>
 </ol>
 <p><a href="https://en.wikipedia.org/wiki/Observation">Детальніше про спостереження</a></p>
 <ol start="2">
-<li>📄 <strong>Аналіз документів (Document Analysis)</strong><br />
-Аналіз документів — це вивчення звітів, статей, протоколів і інших матеріалів для отримання інформації, що стосується досліджуваної теми. Цей метод дає можливість <strong>відстежити тенденції</strong> та <strong>зібрати факти</strong> з наявних джерел без безпосередньої взаємодії з експертами.<br />
-Аналіз документів часто використовується для <strong>поглибленого дослідження</strong> теми на основі наявних записів.</li>
+<li>📄 <strong>Аналіз документів (Document Analysis)</strong><br>Аналіз документів — це вивчення звітів, статей, протоколів і інших матеріалів для отримання інформації, що стосується досліджуваної теми. Цей метод дає можливість <strong>відстежити тенденції</strong> та <strong>зібрати факти</strong> з наявних джерел без безпосередньої взаємодії з експертами.<br>Аналіз документів часто використовується для <strong>поглибленого дослідження</strong> теми на основі наявних записів.</li>
 </ol>
 <p><a href="https://en.wikipedia.org/wiki/Documentary_analysis">Детальніше про аналіз документів</a></p>
-<h2 id="-Анкета-та-анкетування"><a class="header" href="#-Анкета-та-анкетування">📄 <strong>Анкета та анкетування</strong></a></h2>
+<h2 id="-анкета-та-анкетування"><a class="header" href="#-анкета-та-анкетування">📄 <strong>Анкета та анкетування</strong></a></h2>
 <p>Анкета – поширений з ХІХ ст. вид діагностичних та дослідницьких методик, відомих як серії тематично пов’язаних питань, певним чином упорядкованих, відкритого або закритого типу, що містять питання демографічного характеру, наприклад: вік, професія, рівень освіти респондента тощо, та звертання до респондента.</p>
 <p>Анкетування – метод масового збору матеріалу за допомогою спеціально розроблених опитувальників, що називаються анкетами.Це різновид опитування, який передбачає заповнення респондентом власноруч спеціального бланку із запитаннями анкети, яка також містить інформацію соціально-демографічного характеру про респондента.</p>
 <p><a href="https://stud.com.ua/115567/marketing/vidi_ekspertnih_opituvan">Детальніше про анкети та анкетування</a></p>
-<hr />
-<h1 id="Підходи-та-способи-вирішення-завдання"><a class="header" href="#Підходи-та-способи-вирішення-завдання">Підходи та способи вирішення завдання</a></h1>
+<hr>
+<h1 id="підходи-та-способи-вирішення-завдання"><a class="header" href="#підходи-та-способи-вирішення-завдання">Підходи та способи вирішення завдання</a></h1>
 <pre><code>З добрим словом та пістолетом можна досягти набагато більше, ніж просто з добрим словом.
 Сунь-Дзи "Мистецтво війни" Глава 7                                                  
 </code></pre>
@@ -277,23 +286,22 @@
 Та практика показала інше. Образившись по нісенітниці, він викликав на дуель одного з вельмож (не найкращго шпагіста) і програв. 
 Мораль: якщо питаєте в когось думку, беріть людей не з одного середовища.
 </code></pre>
-<p>Власне у цьому і весь метод: дозволяє отримати узагальнену оцінку певного явища, інформація про який надходить із кількох <ins>незалежних</ins> джерел (від різних експертів). + кожен експерт оцінює об'єкти за кількома незалежними характеристиками.</p>
+<p>Власне у цьому і весь метод: дозволяє отримати узагальнену оцінку певного явища, інформація про який надходить із кількох <ins>незалежних</ins> джерел (від різних експертів). + кожен експерт оцінює об’єкти за кількома незалежними характеристиками.</p>
 <p>Метод можна поділити на три основні етапи:</p>
 <ol>
 <li>Збір та порівняння думок – отримані оцінки зіставляються між собою.</li>
-<li>Обробка даних – використання математичних і статистичних методів для аналізу оцінок, усунення суб'єктивних відхилень.</li>
-<li>Формування висновків – на основі опрацьованих даних формулюються об'єктивні та достовірні результати.\n</li>
+<li>Обробка даних – використання математичних і статистичних методів для аналізу оцінок, усунення суб’єктивних відхилень.</li>
+<li>Формування висновків – на основі опрацьованих даних формулюються об’єктивні та достовірні результати.\n</li>
 </ol>
 <p><a href="https://sci.house/yuridicheskaya-psihologiya-kniga-scibook/metod-nezalejnih-harakteristik.html">Детальніше про метод</a></p>
 <ul>
-<li><strong>Метод "Дельфі" ("Дельфі, як дельфін, тільки Дельфі")</strong></li>
+<li><strong>Метод “Дельфі” (“Дельфі, як дельфін, тільки Дельфі”)</strong></li>
 </ul>
 <pre><code>Ніколи не було бажання, читаючи якийсь цікавий роман, крикнути головному герою: "Розумник, що ти робиш? Подумай ще!"
 Ні? Шкода, бо це якраз про метод "Дельфі".
 </code></pre>
 <p>Анонімне опитування, проте є одна особливість: експерти мають можливість <ins>переглядати</ins> свої оцінки
-після ознайомлення з узагальненими думками інших учасників, що дозволяє поступово уточнювати та покращувати оцінку.<br />
-Експертам культурно кажуть: "Подумайте ще)"</p>
+після ознайомлення з узагальненими думками інших учасників, що дозволяє поступово уточнювати та покращувати оцінку.<br>Експертам культурно кажуть: “Подумайте ще)”</p>
 <p>Етапи методу:</p>
 <ol>
 <li>Перший тур: експерти дають свої оцінки без аргументації.</li>
@@ -303,7 +311,7 @@
 </ol>
 <p><a href="https://uk.wikipedia.org/wiki/%D0%94%D0%B5%D0%BB%D1%8C%D1%84%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BC%D0%B5%D1%82%D0%BE%D0%B4">Детальніше про метод</a></p>
 <ul>
-<li><strong>Метод "мозкового штурму"</strong></li>
+<li><strong>Метод “мозкового штурму”</strong></li>
 </ul>
 <pre><code>Яку ж розповісти тут цікаву історію?! Може знов про якогось монарха? Ні, вже було...
 А може про шоу "Що? Де? Коли?"? Його, вже багато хто не пам'ятає...
@@ -311,7 +319,7 @@
 </code></pre>
 <p>Мозковий штурм (brainstorming) — це один із найвідоміших методів колективного прийняття
 рішень, орієнтований на генерацію творчих ідей у невимушеній обстановці. Ключове слово:
-"невимушеній". Основна мета — подолати психологічні бар’єри та стереотипи мислення,
+“невимушеній”. Основна мета — подолати психологічні бар’єри та стереотипи мислення,
 що зазвичай стримують новаторські ідеї.</p>
 <p>Але на відмінну від інших методів, цей ще й має принципи:
 Вільне генерування ідей – учасники пропонують ідеї спонтанно, без попереднього обдумування.
@@ -327,7 +335,7 @@
 <p>Метод письмового опитування - заочний спосіб збору експертних думок шляхом розсилання
 спеціально підготовлених опитувальних листів або анкет. Він подібний до вільного
 інтерв’ю, але відрізняється письмовою формою, що дає змогу залучити ширше коло експертів.</p>
-<p>Основні методи':
+<p>Основні методи’:
 В опитувальниках зазвичай використовується 50-90% відкритих питань, що дозволяє отримати розгорнуті відповіді.
 Експерти самостійно заповнюють анкети без безпосереднього контакту з дослідником.
 Можливе проведення як у традиційному письмовому вигляді, так і через онлайн-формати.</p>
@@ -361,8 +369,8 @@
 </code></pre>
 <p>Метод неспеціаліста – це підхід до вирішення проблеми за участю експертів,
 які не мають безпосереднього досвіду в конкретній галузі, але є фахівцями у суміжних сферах.</p>
-<p>Ви запитаєте, "а для чого?"
-"Оригінальні ідеї та свіжість погляду" - відповімо ми.</p>
+<p>Ви запитаєте, “а для чого?”
+“Оригінальні ідеї та свіжість погляду” - відповімо ми.</p>
 <p><a href="http://elbib.in.ua/vidi-ekspertnogo-opituvannya-metodologiya-ta-metodi-sotsiologichnih-doslidjen.html#google_vignette">Детальніше про метод</a></p>
 <ul>
 <li><strong>Метод прогнозованих сценаріїв:</strong></li>
@@ -379,9 +387,9 @@
 <li>Песимістичний – найгірший можливий варіант.</li>
 <li>Проміжний (реалістичний) – найбільш ймовірний або очікуваний сценарій.</li>
 </ol>
-<h1 id="Порівняльна-характеристика-існуючих-засобів-вирішення-завдання"><a class="header" href="#Порівняльна-характеристика-існуючих-засобів-вирішення-завдання">Порівняльна характеристика існуючих засобів вирішення завдання</a></h1>
+<h1 id="порівняльна-характеристика-існуючих-засобів-вирішення-завдання"><a class="header" href="#порівняльна-характеристика-існуючих-засобів-вирішення-завдання">Порівняльна характеристика існуючих засобів вирішення завдання</a></h1>
 <p>Описані нижче засоби використовуються для вирішення поставленого завдання. Вони порівнюються за характеристиками FURPS: функціональність, зручність роботи, надійність, продуктивність і підтримка.</p>
-<h2 id="Опис-засобів"><a class="header" href="#Опис-засобів">Опис засобів</a></h2>
+<h2 id="опис-засобів"><a class="header" href="#опис-засобів">Опис засобів</a></h2>
 <h3 id="google-forms"><a class="header" href="#google-forms">Google Forms</a></h3>
 <p>Google Forms (англ. Google Forms) — програмне забезпечення для адміністрування опитування, що входить до складу безкоштовного вебпакету Google Docs Editors, пропонованого Google. Додаток дозволяє користувачам створювати та редагувати опитування в Інтернеті, співпрацюючи з іншими користувачами в режимі реального часу. Зібрану інформацію можна автоматично внести в електронну таблицю.</p>
 <p><a href="https://en.wikipedia.org/wiki/Google_Forms">Детальніше про Google Forms</a></p>
@@ -390,36 +398,42 @@
 <p><a href="https://en.wikipedia.org/wiki/Survio">Детальніше про Survio</a></p>
 <h3 id="surveymonkey"><a class="header" href="#surveymonkey">SurveyMonkey</a></h3>
 <p>SurveyMonkey - це сервіс для створення опитувань, а також масової розсилки анкет і виявлення тенденцій. Сервіс дозволяє швидко створювати опитування, налаштовувати їх вигляд, проводити A/B тестування, інтегрувати опитування на сайтах та соціальних мережах, створювати дуже детальні та візуальні звіти, захищати дані.</p>
-<h1 id="Детальніше-про-surveymonkey"><a class="header" href="#Детальніше-про-surveymonkey"><a href="https://en.wikipedia.org/wiki/SurveyMonkey">Детальніше про SurveyMonkey</a></a></h1>
+<h1 id="детальніше-про-surveymonkey"><a class="header" href="#детальніше-про-surveymonkey"><a href="https://en.wikipedia.org/wiki/SurveyMonkey">Детальніше про SurveyMonkey</a></a></h1>
 <p><a href="https://buklib.net/books/24508/">Детальніше про метод</a></p>
 <h3 id="typeform"><a class="header" href="#typeform">Typeform</a></h3>
 <p>Typeform — це онлайн-сервіс для створення красивих та інтерактивних форм, опитувань. Він славиться своїм естетичним та інтуїтивно зрозумілим інтерфейсом. Typeform дозволяє створювати анімаційні форми, опитування та анкети, які легко інтегруються у веб-сайти та додатки. Результати відображаються у зручному форматі для аналізу та використання.</p>
 <p><a href="https://en.wikipedia.org/wiki/Typeform_(service)">Детальніше про Typeform</a></p>
-<h3 id="oca"><a class="header" href="#oca">"OCA"</a></h3>
-<p>"OCA" - програмне забезпечення у відкритому доступі, була створена у 1989 році Інститутом соціології НАН України і успішно використовувалась для обробки та аналізу даних соціологічних та маркетологічних досліджень. На сьогоднішній день в рамках платформи "ОСА" доступні програмні технології, такі як OCA MakeForm, OCA CATI, OCA CAPI Android, OCA MakeFormPsy, OCA for Windows, OCA New Line, OCA New Line Technology та OCA Online, які дозволяють проводити різноманітні дослідження та аналізувати дані за допомогою комп'ютера.</p>
-<p><a href="https://oca.com.ua/index.php?t=101">Детальніше про "OCA"</a></p>
+<h3 id="oca"><a class="header" href="#oca">“OCA”</a></h3>
+<p>“OCA” - програмне забезпечення у відкритому доступі, була створена у 1989 році Інститутом соціології НАН України і успішно використовувалась для обробки та аналізу даних соціологічних та маркетологічних досліджень. На сьогоднішній день в рамках платформи “ОСА” доступні програмні технології, такі як OCA MakeForm, OCA CATI, OCA CAPI Android, OCA MakeFormPsy, OCA for Windows, OCA New Line, OCA New Line Technology та OCA Online, які дозволяють проводити різноманітні дослідження та аналізувати дані за допомогою комп’ютера.</p>
+<p><a href="https://oca.com.ua/index.php?t=101">Детальніше про “OCA”</a></p>
 <h3 id="surveyjs"><a class="header" href="#surveyjs">SurveyJS</a></h3>
 <p>SurveyJS — це набір компонентів JavaScript, які дозволяють вам і вашим користувачам створювати опитування, вікторини, опитування та інші веб-форми, зберігати їх у вашій базі даних і візуалізувати результати опитування на користувацьких інформаційних панелях.</p>
 <p><a href="https://surveyjs.io/documentation">Детальніше про SurveyJS</a></p>
-<h4 id="Порівняльна-таблиця"><a class="header" href="#Порівняльна-таблиця">Порівняльна таблиця</a></h4>
-<div class="table-wrapper"><table><thead><tr><th>Засіб</th><th>Functionality (Функціональність)</th><th>Usability (Зручність)</th><th>Reliability (Надійність)</th><th>Performance (Продуктивність)</th><th>Supportability (Підтримка)</th></tr></thead><tbody>
+<h4 id="порівняльна-таблиця"><a class="header" href="#порівняльна-таблиця">Порівняльна таблиця</a></h4>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Засіб</th><th>Functionality (Функціональність)</th><th>Usability (Зручність)</th><th>Reliability (Надійність)</th><th>Performance (Продуктивність)</th><th>Supportability (Підтримка)</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>Google Forms</strong></td><td>Дозволяє створювати опитування, анкети, тести та форми для збору даних. Підтримує різні типи запитань, інтегрується з Google Sheets.</td><td>Простий інтерфейс, зручне створення форм через drag-and-drop. Доступний на будь-якому пристрої.</td><td>Стабільна робота, автоматичне збереження даних, мінімальний ризик втрати інформації.</td><td>Швидко обробляє велику кількість відповідей, легко інтегрується з іншими сервісами Google.</td><td>Офіційна документація, підтримка від Google, доступні навчальні матеріали та форуми.</td></tr>
 <tr><td><strong>Survio</strong></td><td>Онлайн-платформа для створення опитувань і анкет. Підтримує різні типи запитань, автоматичний аналіз відповідей, генерацію звітів та експорт у різні формати.</td><td>Інтуїтивно зрозумілий інтерфейс, велика кількість шаблонів для швидкого створення анкет.</td><td>Стабільна робота, збереження даних у хмарі, можливість резервного копіювання.</td><td>Висока швидкодія, швидке завантаження анкет, ефективна обробка великої кількості відповідей.</td><td>Офіційна підтримка, база знань, навчальні матеріали, платні тарифні плани з розширеною підтримкою.</td></tr>
 <tr><td><strong>SurveyMonkey</strong></td><td>Потужний інструмент для створення опитувань, тестів і анкет. Підтримує логіку питань, аналітику відповідей, інтеграцію з CRM та іншими сервісами.</td><td>Зручний інтерфейс, наявність шаблонів, можливість налаштовувати дизайн і структуру опитувань.</td><td>Висока стабільність, автоматичне збереження відповідей, шифрування даних.</td><td>Оптимізована швидкодія навіть при великій кількості респондентів, швидка обробка відповідей.</td><td>Офіційна підтримка, навчальні матеріали, форум користувачів, доступні тарифні плани з розширеною підтримкою.</td></tr>
 <tr><td><strong>Typeform</strong></td><td>Інтерактивний сервіс для створення форм, опитувань і вікторин. Підтримує логіку питань, мультимедіа (зображення, відео), інтеграції з іншими платформами (Zapier, Slack, HubSpot).</td><td>Сучасний та мінімалістичний дизайн, плавний досвід проходження опитувань, мобільна адаптація.</td><td>Висока надійність, автоматичне збереження відповідей, шифрування даних для безпеки.</td><td>Оптимізована швидкодія, висока продуктивність навіть при складних анкетах та інтеграціях.</td><td>Офіційна підтримка, база знань, навчальні матеріали, API для розробників.</td></tr>
-<tr><td><strong>"OCA"</strong></td><td>Гнучкість налаштувань під конкретні потреби проєкту.</td><td>Складний інтерфейс, можливість глибокої персоналізації.</td><td>Включає всі базові функції: оновлення, підтримку та захист даних.</td><td>Централізоване управління з автоматизацією, можливі затримки через складність системи.</td><td>Спеціалізована підтримка для окремих проєктів, але вимагає більше ресурсів.</td></tr>
+<tr><td><strong>“OCA”</strong></td><td>Гнучкість налаштувань під конкретні потреби проєкту.</td><td>Складний інтерфейс, можливість глибокої персоналізації.</td><td>Включає всі базові функції: оновлення, підтримку та захист даних.</td><td>Централізоване управління з автоматизацією, можливі затримки через складність системи.</td><td>Спеціалізована підтримка для окремих проєктів, але вимагає більше ресурсів.</td></tr>
 <tr><td><strong>SurveyJS</strong></td><td>Розширені можливості налаштування, інтеграція у веб-додатки.</td><td>Вимагає технічних навичок для освоєння.</td><td>Надійність залежить від рівня конфігурації користувача.</td><td>Швидкість обробки даних варіюється залежно від налаштувань.</td><td>Підтримка доступна через форуми та спільноти розробників.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
 <p>Усі представлені засоби мають свої переваги та недоліки, що впливають на їх вибір залежно від конкретних потреб.</p>
-<h2 id="Висновки"><a class="header" href="#Висновки">Висновки</a></h2>
-<p>Система організації та управління опитуваннями експертів є важливою для аналізу бізнес процесів, аналізу вимог ринку. Серед зазнчених вище систем найкращим варіантом для вирішення поставленої задачі є система "SurveyMonkey", хоча у ній є кілька недоліків. До них входить доволі складний і не завжди зрозумілий інтерфейс та лише платний варінат використання для проведення опитування серед багатьох людей. Є сенс розробити систему, де клієнти могли б отримувати відповіді на опитування безкоштовно</p>
-<h2 id="Посилання"><a class="header" href="#Посилання">Посилання</a></h2>
+<h2 id="висновки"><a class="header" href="#висновки">Висновки</a></h2>
+<p>Система організації та управління опитуваннями експертів є важливою для аналізу бізнес процесів, аналізу вимог ринку. Серед зазнчених вище систем найкращим варіантом для вирішення поставленої задачі є система “SurveyMonkey”, хоча у ній є кілька недоліків. До них входить доволі складний і не завжди зрозумілий інтерфейс та лише платний варінат використання для проведення опитування серед багатьох людей. Є сенс розробити систему, де клієнти могли б отримувати відповіді на опитування безкоштовно</p>
+<h2 id="посилання"><a class="header" href="#посилання">Посилання</a></h2>
 <p><a href="https://en.wikipedia.org/wiki/Google_Forms">Детальніше про Google Forms</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Survio">Детальніше про Survio</a></p>
 <p><a href="https://en.wikipedia.org/wiki/SurveyMonkey">Детальніше про SurveyMonkey</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Typeform_(service)">Детальніше про Typeform</a></p>
-<p><a href="https://oca.com.ua/index.php?t=101">Детальніше про "OCA"</a></p>
+<p><a href="https://oca.com.ua/index.php?t=101">Детальніше про “OCA”</a></p>
 <p><a href="https://surveyjs.io/documentation">Детальніше про SurveyJS</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Opinion_poll">Детальніше про системи опитування</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Knowledge_base">Детальніше про бази знан</a></p>
@@ -430,7 +444,7 @@
 <p><a href="https://en.wikipedia.org/wiki/Survey">Детальніше про опитування</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Expert">Детальніше про експертів</a></p>
 <p><a href="https://uk.wikipedia.org/wiki/Drag-and-drop">Детальніше про Drag &amp; Drop</a></p>
-<p><a href="https://en.wikipedia.org/wiki/Interview">Детальніше про інтерв'ю</a></p>
+<p><a href="https://en.wikipedia.org/wiki/Interview">Детальніше про інтерв’ю</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Dialogue">Детальніше про діалог</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Round_Table">Детальніше про круглий стіл</a></p>
 <p><a href="https://en.wikipedia.org/wiki/Brainstorming">Детальніше про мозковий штурм</a></p>
@@ -444,11 +458,11 @@
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
                             <a rel="prev" href="requirements.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
-                                <i class="fa fa-angle-left"></i>
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
                             <a rel="next prefetch" href="stakeholders-needs.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
-                                <i class="fa fa-angle-right"></i>
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
                         <div style="clear: both"></div>
@@ -458,16 +472,21 @@
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
                     <a rel="prev" href="requirements.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
-                        <i class="fa fa-angle-left"></i>
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
                     <a rel="next prefetch" href="stakeholders-needs.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
-                        <i class="fa fa-angle-right"></i>
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>
 
         </div>
 
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
 
 
 
@@ -476,15 +495,16 @@
         </script>
 
 
-        <script src="elasticlunr.min.js"></script>
-        <script src="mark.min.js"></script>
-        <script src="searcher.js"></script>
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
 
-        <script src="clipboard.min.js"></script>
-        <script src="highlight.js"></script>
-        <script src="book.js"></script>
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
+
 
 
     </div>

@@ -12,21 +12,20 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
-        <link rel="icon" href="favicon.svg">
-        <link rel="shortcut icon" href="favicon.png">
-        <link rel="stylesheet" href="css/variables.css">
-        <link rel="stylesheet" href="css/general.css">
-        <link rel="stylesheet" href="css/chrome.css">
-        <link rel="stylesheet" href="css/print.css" media="print">
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
-        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
-        <link rel="stylesheet" href="fonts/fonts.css">
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" id="highlight-css" href="highlight.css">
-        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
-        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
 
@@ -36,12 +35,24 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-9b39b5db.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc.js"></script>
+        <script src="toc-76e75063.js"></script>
     </head>
     <body>
-    <div id="body-container">
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
         <!-- Work around some values being stored in localStorage wrapped in quotes -->
         <script>
             try {
@@ -70,56 +81,59 @@
             html.classList.add("js");
         </script>
 
-        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
 
         <!-- Hide / unhide sidebar before it is displayed -->
         <script>
             let sidebar = null;
-            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
             if (document.body.clientWidth >= 1080) {
                 try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
                 sidebar = sidebar || 'visible';
             } else {
                 sidebar = 'hidden';
+                sidebar_toggle.checked = false;
             }
-            sidebar_toggle.checked = sidebar === 'visible';
-            html.classList.remove('sidebar-visible');
-            html.classList.add("sidebar-" + sidebar);
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
         </script>
 
-        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
             <!-- populated by js -->
             <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
             <noscript>
                 <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
             </noscript>
-            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
             </div>
         </nav>
 
-        <div id="page-wrapper" class="page-wrapper">
+        <div id="mdbook-page-wrapper" class="page-wrapper">
 
             <div class="page">
-                <div id="menu-bar-hover-placeholder"></div>
-                <div id="menu-bar" class="menu-bar sticky">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
                     <div class="left-buttons">
-                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
-                            <i class="fa fa-bars"></i>
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
                         </label>
-                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
-                            <i class="fa fa-paint-brush"></i>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
                         </button>
-                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
-                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
-                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
                         </ul>
-                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
-                            <i class="fa fa-search"></i>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
                         </button>
                     </div>
 
@@ -127,37 +141,42 @@
 
                     <div class="right-buttons">
                         <a href="print.html" title="Print this book" aria-label="Print this book">
-                            <i id="print-button" class="fa fa-print"></i>
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
                         </a>
 
                     </div>
                 </div>
 
-                <div id="search-wrapper" class="hidden">
-                    <form id="searchbar-outer" class="searchbar-outer">
-                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
                     </form>
-                    <div id="searchresults-outer" class="searchresults-outer hidden">
-                        <div id="searchresults-header" class="searchresults-header"></div>
-                        <ul id="searchresults">
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
                         </ul>
                     </div>
                 </div>
 
                 <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
                 <script>
-                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
-                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
-                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
                         link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
                     });
                 </script>
 
-                <div id="content" class="content">
+                <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="Розроблення-функціональних-вимог-до-системи"><a class="header" href="#Розроблення-функціональних-вимог-до-системи">Розроблення функціональних вимог до системи</a></h1>
+                        <h1 id="розроблення-функціональних-вимог-до-системи"><a class="header" href="#розроблення-функціональних-вимог-до-системи">Розроблення функціональних вимог до системи</a></h1>
 <p>У цьому розділі містяться діаграми прецедентів, зокрема загальна та конкретизовані, і діаграми активностей.</p>
-<h2 id="Короткий-зміст"><a class="header" href="#Короткий-зміст">Короткий зміст</a></h2>
+<h2 id="короткий-зміст"><a class="header" href="#короткий-зміст">Короткий зміст</a></h2>
 <ol>
 <li><a href="#DPrec">Діаграми прецедентів бізнес акторів</a></li>
 <li><a href="#UserUseCase">Діаграма use case для користувача</a></li>
@@ -165,191 +184,263 @@
 <li><a href="#ExpertUseCase">Діаграма use case для експерта</a></li>
 <li><a href="#AdminUseCase">Діаграма use case для адміністратора</a></li>
 <li><a href="#DAct">Діаграма діяльностей</a></li>
-<li><a href="#CreateAcc">Таблиця для "Створити акаунт користувача"</a></li>
-<li><a href="#EditAC">Таблиця для "Редагувати дані акаунта"</a></li>
-<li><a href="#DeleteAC">Таблиця для "Видалити акаунт користувача"</a></li>
-<li><a href="#CreateSurvey">Таблиця для "Створити опитування"</a></li>
-<li><a href="#DeleteSurvey">Таблиця для "Видалити опитування"</a></li>
-<li><a href="#TakeASurvey">Таблиця для "Пройти опитування"</a></li>
-<li><a href="#ViewSurvey">Таблиця для "Перегляд опитувань"</a></li>
-<li><a href="#ChoseExp">Таблиця для "Обрати категорію експертизи"</a></li>
-<li><a href="#EditAnswer">Таблиця для "Змінити відповідь"</a></li>
-<li><a href="#Save">Таблиця для "Зберегти"</a></li>
-<li><a href="#EndSurvey">Таблиця для "Завершити опитування"</a></li>
-<li><a href="#ConfirmAction">Таблиця для "Підтвердити дію"</a></li>
+<li><a href="#CreateAcc">Таблиця для “Створити акаунт користувача”</a></li>
+<li><a href="#EditAC">Таблиця для “Редагувати дані акаунта”</a></li>
+<li><a href="#DeleteAC">Таблиця для “Видалити акаунт користувача”</a></li>
+<li><a href="#CreateSurvey">Таблиця для “Створити опитування”</a></li>
+<li><a href="#DeleteSurvey">Таблиця для “Видалити опитування”</a></li>
+<li><a href="#TakeASurvey">Таблиця для “Пройти опитування”</a></li>
+<li><a href="#ViewSurvey">Таблиця для “Перегляд опитувань”</a></li>
+<li><a href="#ChoseExp">Таблиця для “Обрати категорію експертизи”</a></li>
+<li><a href="#EditAnswer">Таблиця для “Змінити відповідь”</a></li>
+<li><a href="#Save">Таблиця для “Зберегти”</a></li>
+<li><a href="#EndSurvey">Таблиця для “Завершити опитування”</a></li>
+<li><a href="#ConfirmAction">Таблиця для “Підтвердити дію”</a></li>
 <li><a href="#LinkInfo">Посилання</a></li>
 </ol>
 <p><span id="DPrec"></span></p>
-<h2 id="Діаграми-прецедентів-бізнес-акторів"><a class="header" href="#Діаграми-прецедентів-бізнес-акторів">Діаграми прецедентів бізнес акторів</a></h2>
+<h2 id="діаграми-прецедентів-бізнес-акторів"><a class="header" href="#діаграми-прецедентів-бізнес-акторів">Діаграми прецедентів бізнес акторів</a></h2>
 <p>Діаграма прецедентів (або діаграма варіантів використання) (англ. Use case diagram) — в UML, діаграма, на якій зображено відношення між акторами та прецедентами в системі.</p>
 <p>Діаграма прецедентів показує різні варіанти використання та різні типи користувачів системи і часто супроводжується іншими типами діаграм. Варіанти використання представлені колами або еліпсами. Актори (дійові особи) часто зображуються у вигляді паличок.</p>
 <p><span id="UserUseCase"></span></p>
-<h3 id="Діаграма-use-case-для-користувача"><a class="header" href="#Діаграма-use-case-для-користувача">Діаграма use case для користувача</a></h3>
-<p><a href="https://editor.plantuml.com/uml/XPGzJiD048NxIBd3qa4H3e0GuhUZG4XqD8ip14kEBUrk14WK8HHG80g4WaG3Y0iOauZVX2lCteZnEWwxJWoHNCH-xystCsClIyM5QZM3QcL67K0Js5xGWeRWnzLAjS8z5Gc6TpZKRNpJfxgZpp31M9-dJndzPdSaYFbjQFXIWLWztcXoFzWDyPP4RUph6sDgZsmT4tB9y1LZXZqSuZTTNtIzK8ahblxL5wbiZd792h5snJK1NC6AvqMjK56zHp8b8qooCupnWmgUuK1tJ9PZi9CseuOVKi8J9hgBxvaxcGmmEjkunQKyZ4Hz6oIa2DTax-603fFa4D-c2qFyr9UZ0v7KpjYe--ht40_OfuGONtxRnSoDWUuwG1YRECljzEQ0Xmt8ySmmleXjK4RbwejuMo1a5F9WdIi-cJNKfvJqF5gExXXtp6VR7SWetFT5SyLJVfIs_pxjdXbYd-1wUNvFT_LLHcaRxAHr2C1UXMjyCnIVPQlW6F95dhRah5PRchOufLfhHqer4qChLKxbT73OuacjLdnDs0A38mLXNMOE0vKhQV_ivvd2GifqxaOK0oVanJd_PJ0jjKT9OZ_qWbOTnZpEmVzrB5CXym7x0G00"><img src="https://img.plantuml.biz/plantuml/svg/XPGzJiD048NxIBd3qa4H3e0GuhUZG4XqD8ip14kEBUrk14WK8HHG80g4WaG3Y0iOauZVX2lCteZnEWwxJWoHNCH-xystCsClIyM5QZM3QcL67K0Js5xGWeRWnzLAjS8z5Gc6TpZKRNpJfxgZpp31M9-dJndzPdSaYFbjQFXIWLWztcXoFzWDyPP4RUph6sDgZsmT4tB9y1LZXZqSuZTTNtIzK8ahblxL5wbiZd792h5snJK1NC6AvqMjK56zHp8b8qooCupnWmgUuK1tJ9PZi9CseuOVKi8J9hgBxvaxcGmmEjkunQKyZ4Hz6oIa2DTax-603fFa4D-c2qFyr9UZ0v7KpjYe--ht40_OfuGONtxRnSoDWUuwG1YRECljzEQ0Xmt8ySmmleXjK4RbwejuMo1a5F9WdIi-cJNKfvJqF5gExXXtp6VR7SWetFT5SyLJVfIs_pxjdXbYd-1wUNvFT_LLHcaRxAHr2C1UXMjyCnIVPQlW6F95dhRah5PRchOufLfhHqer4qChLKxbT73OuacjLdnDs0A38mLXNMOE0vKhQV_ivvd2GifqxaOK0oVanJd_PJ0jjKT9OZ_qWbOTnZpEmVzrB5CXym7x0G00" alt="UseCase діаграма для користувача" /></a></p>
+<h3 id="діаграма-use-case-для-користувача"><a class="header" href="#діаграма-use-case-для-користувача">Діаграма use case для користувача</a></h3>
+<p><a href="https://editor.plantuml.com/uml/XPGzJiD048NxIBd3qa4H3e0GuhUZG4XqD8ip14kEBUrk14WK8HHG80g4WaG3Y0iOauZVX2lCteZnEWwxJWoHNCH-xystCsClIyM5QZM3QcL67K0Js5xGWeRWnzLAjS8z5Gc6TpZKRNpJfxgZpp31M9-dJndzPdSaYFbjQFXIWLWztcXoFzWDyPP4RUph6sDgZsmT4tB9y1LZXZqSuZTTNtIzK8ahblxL5wbiZd792h5snJK1NC6AvqMjK56zHp8b8qooCupnWmgUuK1tJ9PZi9CseuOVKi8J9hgBxvaxcGmmEjkunQKyZ4Hz6oIa2DTax-603fFa4D-c2qFyr9UZ0v7KpjYe--ht40_OfuGONtxRnSoDWUuwG1YRECljzEQ0Xmt8ySmmleXjK4RbwejuMo1a5F9WdIi-cJNKfvJqF5gExXXtp6VR7SWetFT5SyLJVfIs_pxjdXbYd-1wUNvFT_LLHcaRxAHr2C1UXMjyCnIVPQlW6F95dhRah5PRchOufLfhHqer4qChLKxbT73OuacjLdnDs0A38mLXNMOE0vKhQV_ivvd2GifqxaOK0oVanJd_PJ0jjKT9OZ_qWbOTnZpEmVzrB5CXym7x0G00"><img src="https://img.plantuml.biz/plantuml/svg/XPGzJiD048NxIBd3qa4H3e0GuhUZG4XqD8ip14kEBUrk14WK8HHG80g4WaG3Y0iOauZVX2lCteZnEWwxJWoHNCH-xystCsClIyM5QZM3QcL67K0Js5xGWeRWnzLAjS8z5Gc6TpZKRNpJfxgZpp31M9-dJndzPdSaYFbjQFXIWLWztcXoFzWDyPP4RUph6sDgZsmT4tB9y1LZXZqSuZTTNtIzK8ahblxL5wbiZd792h5snJK1NC6AvqMjK56zHp8b8qooCupnWmgUuK1tJ9PZi9CseuOVKi8J9hgBxvaxcGmmEjkunQKyZ4Hz6oIa2DTax-603fFa4D-c2qFyr9UZ0v7KpjYe--ht40_OfuGONtxRnSoDWUuwG1YRECljzEQ0Xmt8ySmmleXjK4RbwejuMo1a5F9WdIi-cJNKfvJqF5gExXXtp6VR7SWetFT5SyLJVfIs_pxjdXbYd-1wUNvFT_LLHcaRxAHr2C1UXMjyCnIVPQlW6F95dhRah5PRchOufLfhHqer4qChLKxbT73OuacjLdnDs0A38mLXNMOE0vKhQV_ivvd2GifqxaOK0oVanJd_PJ0jjKT9OZ_qWbOTnZpEmVzrB5CXym7x0G00" alt="UseCase діаграма для користувача"></a></p>
 <p><span id="ResearcherUseCase"></span></p>
-<h3 id="Діаграма-use-case-дослідника"><a class="header" href="#Діаграма-use-case-дослідника">Діаграма use case дослідника</a></h3>
-<p><a href="https://editor.plantuml.com/uml/dPRDRXCn4CVlaV8EvWGSmWCWX5eLr1C71EB4PScQiD9cLzhr0f4u9CqLKGbGSkD3l43K9b98c_GLng_G9s76ZbjxroQ5N99uPtx_yNmbUwM82b7rqtRhbdZ3-vozIYlUAw91kzLkHLsH5mo-maQEu4nEO0vhMCAAdZ5ytNbM5M_vuDwJA8jw_6K6l-123c469sXzB8zWoM035x2KHtACXpDqNyjZE8VbNHQLJFjfIEaY3meU2KB-HCm91Z0aIW2eODf3kzTOQLuIQehsgnk0oDp7USHJhcBwZ4cOey_PBfJsC2o7Te31zlBYRpTTmGm_BE2K3kL4VjfrUSFq2psE4u4oFv18mPzgY5zgsf2I7vKGGRR4X9T-eHS9VuT2ts61To4cDWC2nlyeHHXRoYs6Ugfk7GUrvEWgfGiyd8JpPz7yxPXdhvEYlzyLIPwH7Ws3WfFkt5HiJbNI1R4TNDP-5gK3aNHBv7p3MB3UE17RGb1GCver-ehTEWx7VCZ55QgU7NsNfnKljm4tcainFJraV6ennx4fBy9m8L0B1Rjq3fjms1RgUUuRCwl51cfgpp7Pw_yO2WAvhMdIT9jXvaTeka4NrHXKkQb-sDnthDDvw5jM0KlVZ0HCVNrdGaooRbh51j2qL02dpzZzcfFT8W4znyT8y_U2Pt79BeTV6ARrUgbFT7g3Qrq3d5In1nyw7MSxe-HM86n-lODlO6slMTlSUvsXk__CXMfz1R-rirjBBTVigtgCFYztdUqCqrbTmPnhLoUvLhhDBDV3QzfxXdAta_kZOzlluHl-gVW3"><img src="https://img.plantuml.biz/plantuml/svg/dPRDRXCn4CVlaV8EvWGSmWCWX5eLr1C71EB4PScQiD9cLzhr0f4u9CqLKGbGSkD3l43K9b98c_GLng_G9s76ZbjxroQ5N99uPtx_yNmbUwM82b7rqtRhbdZ3-vozIYlUAw91kzLkHLsH5mo-maQEu4nEO0vhMCAAdZ5ytNbM5M_vuDwJA8jw_6K6l-123c469sXzB8zWoM035x2KHtACXpDqNyjZE8VbNHQLJFjfIEaY3meU2KB-HCm91Z0aIW2eODf3kzTOQLuIQehsgnk0oDp7USHJhcBwZ4cOey_PBfJsC2o7Te31zlBYRpTTmGm_BE2K3kL4VjfrUSFq2psE4u4oFv18mPzgY5zgsf2I7vKGGRR4X9T-eHS9VuT2ts61To4cDWC2nlyeHHXRoYs6Ugfk7GUrvEWgfGiyd8JpPz7yxPXdhvEYlzyLIPwH7Ws3WfFkt5HiJbNI1R4TNDP-5gK3aNHBv7p3MB3UE17RGb1GCver-ehTEWx7VCZ55QgU7NsNfnKljm4tcainFJraV6ennx4fBy9m8L0B1Rjq3fjms1RgUUuRCwl51cfgpp7Pw_yO2WAvhMdIT9jXvaTeka4NrHXKkQb-sDnthDDvw5jM0KlVZ0HCVNrdGaooRbh51j2qL02dpzZzcfFT8W4znyT8y_U2Pt79BeTV6ARrUgbFT7g3Qrq3d5In1nyw7MSxe-HM86n-lODlO6slMTlSUvsXk__CXMfz1R-rirjBBTVigtgCFYztdUqCqrbTmPnhLoUvLhhDBDV3QzfxXdAta_kZOzlluHl-gVW3" alt="Діаграма use case дослідника" /></a></p>
+<h3 id="діаграма-use-case-дослідника"><a class="header" href="#діаграма-use-case-дослідника">Діаграма use case дослідника</a></h3>
+<p><a href="https://editor.plantuml.com/uml/dPRDRXCn4CVlaV8EvWGSmWCWX5eLr1C71EB4PScQiD9cLzhr0f4u9CqLKGbGSkD3l43K9b98c_GLng_G9s76ZbjxroQ5N99uPtx_yNmbUwM82b7rqtRhbdZ3-vozIYlUAw91kzLkHLsH5mo-maQEu4nEO0vhMCAAdZ5ytNbM5M_vuDwJA8jw_6K6l-123c469sXzB8zWoM035x2KHtACXpDqNyjZE8VbNHQLJFjfIEaY3meU2KB-HCm91Z0aIW2eODf3kzTOQLuIQehsgnk0oDp7USHJhcBwZ4cOey_PBfJsC2o7Te31zlBYRpTTmGm_BE2K3kL4VjfrUSFq2psE4u4oFv18mPzgY5zgsf2I7vKGGRR4X9T-eHS9VuT2ts61To4cDWC2nlyeHHXRoYs6Ugfk7GUrvEWgfGiyd8JpPz7yxPXdhvEYlzyLIPwH7Ws3WfFkt5HiJbNI1R4TNDP-5gK3aNHBv7p3MB3UE17RGb1GCver-ehTEWx7VCZ55QgU7NsNfnKljm4tcainFJraV6ennx4fBy9m8L0B1Rjq3fjms1RgUUuRCwl51cfgpp7Pw_yO2WAvhMdIT9jXvaTeka4NrHXKkQb-sDnthDDvw5jM0KlVZ0HCVNrdGaooRbh51j2qL02dpzZzcfFT8W4znyT8y_U2Pt79BeTV6ARrUgbFT7g3Qrq3d5In1nyw7MSxe-HM86n-lODlO6slMTlSUvsXk__CXMfz1R-rirjBBTVigtgCFYztdUqCqrbTmPnhLoUvLhhDBDV3QzfxXdAta_kZOzlluHl-gVW3"><img src="https://img.plantuml.biz/plantuml/svg/dPRDRXCn4CVlaV8EvWGSmWCWX5eLr1C71EB4PScQiD9cLzhr0f4u9CqLKGbGSkD3l43K9b98c_GLng_G9s76ZbjxroQ5N99uPtx_yNmbUwM82b7rqtRhbdZ3-vozIYlUAw91kzLkHLsH5mo-maQEu4nEO0vhMCAAdZ5ytNbM5M_vuDwJA8jw_6K6l-123c469sXzB8zWoM035x2KHtACXpDqNyjZE8VbNHQLJFjfIEaY3meU2KB-HCm91Z0aIW2eODf3kzTOQLuIQehsgnk0oDp7USHJhcBwZ4cOey_PBfJsC2o7Te31zlBYRpTTmGm_BE2K3kL4VjfrUSFq2psE4u4oFv18mPzgY5zgsf2I7vKGGRR4X9T-eHS9VuT2ts61To4cDWC2nlyeHHXRoYs6Ugfk7GUrvEWgfGiyd8JpPz7yxPXdhvEYlzyLIPwH7Ws3WfFkt5HiJbNI1R4TNDP-5gK3aNHBv7p3MB3UE17RGb1GCver-ehTEWx7VCZ55QgU7NsNfnKljm4tcainFJraV6ennx4fBy9m8L0B1Rjq3fjms1RgUUuRCwl51cfgpp7Pw_yO2WAvhMdIT9jXvaTeka4NrHXKkQb-sDnthDDvw5jM0KlVZ0HCVNrdGaooRbh51j2qL02dpzZzcfFT8W4znyT8y_U2Pt79BeTV6ARrUgbFT7g3Qrq3d5In1nyw7MSxe-HM86n-lODlO6slMTlSUvsXk__CXMfz1R-rirjBBTVigtgCFYztdUqCqrbTmPnhLoUvLhhDBDV3QzfxXdAta_kZOzlluHl-gVW3" alt="Діаграма use case дослідника"></a></p>
 <p><span id="ExpertUseCase"></span></p>
-<h3 id="Діаграма-use-case-експерта"><a class="header" href="#Діаграма-use-case-експерта">Діаграма use case експерта</a></h3>
-<p><a href="https://editor.plantuml.com/uml/TPFFJi904CRl97s7zOGUy06CCH3Y4s0yUQamGcDRIBlyIpmWNZmOEKbl-0g042eAlCBi6pdRfMaNAgVTxdo__RxPeUXpq-DjnpPo9xm13h1xkmrrp-mREIDdLddJO_Y1Q_6CEroAWHZAxun-fzUz5dZy_CPyX4hRwq3_piLFCS0jVeiXXemMEmp5KBpW7AUumOqOdJ7JPub29vKRfbk7akjtmIDMWBzYJB9GqUQqMH1ngrRYBMAbDJgjOdRIh9bqZqlyahH8cXGSs6WwBHju4YeWz_Ce_6jivhzeklQGwpvOdbEgSglfHhsICOOAJT7sw8KOY_SzB2Ku20SsLBdQM3wKJGxrfYVDJd16jAbYhQC5XSOjkISkeqtgBJ74LToDY1Y3zDjkBUYgHBxq7NSIVyG85qVDsBzCIXIFJ9xXX2xVo3Uakh4A6wX3VSfOeN1rD2WP9LcsCygopGGuprE45VKfPD3ZuDPyTPZSp2wV2WLjpDY5NgkTHTN9P1tM7d6rUKbNPvkqtAhTha5yiwwMGRMP8LuYC7958jC__Gy0"><img src="https://img.plantuml.biz/plantuml/svg/TPFFJi904CRl97s7zOGUy06CCH3Y4s0yUQamGcDRIBlyIpmWNZmOEKbl-0g042eAlCBi6pdRfMaNAgVTxdo__RxPeUXpq-DjnpPo9xm13h1xkmrrp-mREIDdLddJO_Y1Q_6CEroAWHZAxun-fzUz5dZy_CPyX4hRwq3_piLFCS0jVeiXXemMEmp5KBpW7AUumOqOdJ7JPub29vKRfbk7akjtmIDMWBzYJB9GqUQqMH1ngrRYBMAbDJgjOdRIh9bqZqlyahH8cXGSs6WwBHju4YeWz_Ce_6jivhzeklQGwpvOdbEgSglfHhsICOOAJT7sw8KOY_SzB2Ku20SsLBdQM3wKJGxrfYVDJd16jAbYhQC5XSOjkISkeqtgBJ74LToDY1Y3zDjkBUYgHBxq7NSIVyG85qVDsBzCIXIFJ9xXX2xVo3Uakh4A6wX3VSfOeN1rD2WP9LcsCygopGGuprE45VKfPD3ZuDPyTPZSp2wV2WLjpDY5NgkTHTN9P1tM7d6rUKbNPvkqtAhTha5yiwwMGRMP8LuYC7958jC__Gy0" alt="Діаграма use case експерта" /></a></p>
+<h3 id="діаграма-use-case-експерта"><a class="header" href="#діаграма-use-case-експерта">Діаграма use case експерта</a></h3>
+<p><a href="https://editor.plantuml.com/uml/TPFFJi904CRl97s7zOGUy06CCH3Y4s0yUQamGcDRIBlyIpmWNZmOEKbl-0g042eAlCBi6pdRfMaNAgVTxdo__RxPeUXpq-DjnpPo9xm13h1xkmrrp-mREIDdLddJO_Y1Q_6CEroAWHZAxun-fzUz5dZy_CPyX4hRwq3_piLFCS0jVeiXXemMEmp5KBpW7AUumOqOdJ7JPub29vKRfbk7akjtmIDMWBzYJB9GqUQqMH1ngrRYBMAbDJgjOdRIh9bqZqlyahH8cXGSs6WwBHju4YeWz_Ce_6jivhzeklQGwpvOdbEgSglfHhsICOOAJT7sw8KOY_SzB2Ku20SsLBdQM3wKJGxrfYVDJd16jAbYhQC5XSOjkISkeqtgBJ74LToDY1Y3zDjkBUYgHBxq7NSIVyG85qVDsBzCIXIFJ9xXX2xVo3Uakh4A6wX3VSfOeN1rD2WP9LcsCygopGGuprE45VKfPD3ZuDPyTPZSp2wV2WLjpDY5NgkTHTN9P1tM7d6rUKbNPvkqtAhTha5yiwwMGRMP8LuYC7958jC__Gy0"><img src="https://img.plantuml.biz/plantuml/svg/TPFFJi904CRl97s7zOGUy06CCH3Y4s0yUQamGcDRIBlyIpmWNZmOEKbl-0g042eAlCBi6pdRfMaNAgVTxdo__RxPeUXpq-DjnpPo9xm13h1xkmrrp-mREIDdLddJO_Y1Q_6CEroAWHZAxun-fzUz5dZy_CPyX4hRwq3_piLFCS0jVeiXXemMEmp5KBpW7AUumOqOdJ7JPub29vKRfbk7akjtmIDMWBzYJB9GqUQqMH1ngrRYBMAbDJgjOdRIh9bqZqlyahH8cXGSs6WwBHju4YeWz_Ce_6jivhzeklQGwpvOdbEgSglfHhsICOOAJT7sw8KOY_SzB2Ku20SsLBdQM3wKJGxrfYVDJd16jAbYhQC5XSOjkISkeqtgBJ74LToDY1Y3zDjkBUYgHBxq7NSIVyG85qVDsBzCIXIFJ9xXX2xVo3Uakh4A6wX3VSfOeN1rD2WP9LcsCygopGGuprE45VKfPD3ZuDPyTPZSp2wV2WLjpDY5NgkTHTN9P1tM7d6rUKbNPvkqtAhTha5yiwwMGRMP8LuYC7958jC__Gy0" alt="Діаграма use case експерта"></a></p>
 <p><span id="AdminUseCase"></span></p>
-<h3 id="Діаграма-use-case-адміністратора-системи"><a class="header" href="#Діаграма-use-case-адміністратора-системи">Діаграма use case адміністратора системи</a></h3>
-<p><a href="https://editor.plantuml.com/uml/hPJBJi9058RtJVeE8njqWGzWZ87ererktTGo8WajIIz64XTG5kxKg86TlW8XeAXSNk7CA_WadhbKEgMfQ0oRIPd_ct--7YZxWUK5eTCmZOtWd3gKd3P2MlEibccOXcK7JOyKu0v6C6KzcB4Uwx28jM708fYpDc4TcF17C8OfJ0h4yacbwjHTdjuy3hqBsje-e0qQq1CNxc62e05yO2Q22O4vBFYITM68ZsV8lztY29cGyINdYFfOHu2momZtpp7t0qg5qgpzfdjMzvoA7TIRBXAVEH59GnZZxKOnTOGNlX4S5P1n6LlI3YtNgl5YZxY_J-0rimyt95XokypwmbJ5jfkX6-Ie6i0xIkyY9oAuHFTIl3o0NSCWOKxX4k1STsko5MCL_bUPAlzjC-Pbw4nKnFMKupAAuhd3X6754ufDeqZW2STLtXmdMHRgcuOOM58gxQLVJFgB9Az8w6L0tQfFFjiF2fNtuar3WvFTgr99ctEo4nCpjsfpdDpBgzHTkn5MgUgoIEb_mH-dw25gmbj-JQqJltl6vEFvyP6ceJTR9v5ZR-Kznp9YzqbnwjcgENspFhV_u2wZf5ue8K6RyInllyhmJncxYp_iBm00"><img src="https://img.plantuml.biz/plantuml/svg/hPJBJi9058RtJVeE8njqWGzWZ87ererktTGo8WajIIz64XTG5kxKg86TlW8XeAXSNk7CA_WadhbKEgMfQ0oRIPd_ct--7YZxWUK5eTCmZOtWd3gKd3P2MlEibccOXcK7JOyKu0v6C6KzcB4Uwx28jM708fYpDc4TcF17C8OfJ0h4yacbwjHTdjuy3hqBsje-e0qQq1CNxc62e05yO2Q22O4vBFYITM68ZsV8lztY29cGyINdYFfOHu2momZtpp7t0qg5qgpzfdjMzvoA7TIRBXAVEH59GnZZxKOnTOGNlX4S5P1n6LlI3YtNgl5YZxY_J-0rimyt95XokypwmbJ5jfkX6-Ie6i0xIkyY9oAuHFTIl3o0NSCWOKxX4k1STsko5MCL_bUPAlzjC-Pbw4nKnFMKupAAuhd3X6754ufDeqZW2STLtXmdMHRgcuOOM58gxQLVJFgB9Az8w6L0tQfFFjiF2fNtuar3WvFTgr99ctEo4nCpjsfpdDpBgzHTkn5MgUgoIEb_mH-dw25gmbj-JQqJltl6vEFvyP6ceJTR9v5ZR-Kznp9YzqbnwjcgENspFhV_u2wZf5ue8K6RyInllyhmJncxYp_iBm00" alt="Діаграма use case адміністратора системи" /></a></p>
+<h3 id="діаграма-use-case-адміністратора-системи"><a class="header" href="#діаграма-use-case-адміністратора-системи">Діаграма use case адміністратора системи</a></h3>
+<p><a href="https://editor.plantuml.com/uml/hPJBJi9058RtJVeE8njqWGzWZ87ererktTGo8WajIIz64XTG5kxKg86TlW8XeAXSNk7CA_WadhbKEgMfQ0oRIPd_ct--7YZxWUK5eTCmZOtWd3gKd3P2MlEibccOXcK7JOyKu0v6C6KzcB4Uwx28jM708fYpDc4TcF17C8OfJ0h4yacbwjHTdjuy3hqBsje-e0qQq1CNxc62e05yO2Q22O4vBFYITM68ZsV8lztY29cGyINdYFfOHu2momZtpp7t0qg5qgpzfdjMzvoA7TIRBXAVEH59GnZZxKOnTOGNlX4S5P1n6LlI3YtNgl5YZxY_J-0rimyt95XokypwmbJ5jfkX6-Ie6i0xIkyY9oAuHFTIl3o0NSCWOKxX4k1STsko5MCL_bUPAlzjC-Pbw4nKnFMKupAAuhd3X6754ufDeqZW2STLtXmdMHRgcuOOM58gxQLVJFgB9Az8w6L0tQfFFjiF2fNtuar3WvFTgr99ctEo4nCpjsfpdDpBgzHTkn5MgUgoIEb_mH-dw25gmbj-JQqJltl6vEFvyP6ceJTR9v5ZR-Kznp9YzqbnwjcgENspFhV_u2wZf5ue8K6RyInllyhmJncxYp_iBm00"><img src="https://img.plantuml.biz/plantuml/svg/hPJBJi9058RtJVeE8njqWGzWZ87ererktTGo8WajIIz64XTG5kxKg86TlW8XeAXSNk7CA_WadhbKEgMfQ0oRIPd_ct--7YZxWUK5eTCmZOtWd3gKd3P2MlEibccOXcK7JOyKu0v6C6KzcB4Uwx28jM708fYpDc4TcF17C8OfJ0h4yacbwjHTdjuy3hqBsje-e0qQq1CNxc62e05yO2Q22O4vBFYITM68ZsV8lztY29cGyINdYFfOHu2momZtpp7t0qg5qgpzfdjMzvoA7TIRBXAVEH59GnZZxKOnTOGNlX4S5P1n6LlI3YtNgl5YZxY_J-0rimyt95XokypwmbJ5jfkX6-Ie6i0xIkyY9oAuHFTIl3o0NSCWOKxX4k1STsko5MCL_bUPAlzjC-Pbw4nKnFMKupAAuhd3X6754ufDeqZW2STLtXmdMHRgcuOOM58gxQLVJFgB9Az8w6L0tQfFFjiF2fNtuar3WvFTgr99ctEo4nCpjsfpdDpBgzHTkn5MgUgoIEb_mH-dw25gmbj-JQqJltl6vEFvyP6ceJTR9v5ZR-Kznp9YzqbnwjcgENspFhV_u2wZf5ue8K6RyInllyhmJncxYp_iBm00" alt="Діаграма use case адміністратора системи"></a></p>
 <p><span id="DAct"></span></p>
-<h2 id="Діаграма-діяльностей"><a class="header" href="#Діаграма-діяльностей">Діаграма діяльностей</a></h2>
+<h2 id="діаграма-діяльностей"><a class="header" href="#діаграма-діяльностей">Діаграма діяльностей</a></h2>
 <p>Діаграмою діяльностей (або діаграмою активностей) називають тип діаграми в UML, який використовується для моделювання послідовності дій, логіки виконання процесів, бізнес-процесів або алгоритмів.</p>
 <p>Основними характеристиками діаграми діяльностей є:</p>
 <ul>
 <li>Зображення послідовність дій, які виконуються в системі або процесі.</li>
 <li>Моделювання як внутрішніх операцій класу, так і загальних бізнес-процесів.</li>
-<li>Візуалізація початкових та кінцевих точок, дії (активності), розгалуження (умови), паралельне виконання та з'єднання потоків управління.</li>
+<li>Візуалізація початкових та кінцевих точок, дії (активності), розгалуження (умови), паралельне виконання та з’єднання потоків управління.</li>
 </ul>
 <p><span id="CreateAcc"></span></p>
-<h3 id="Таблиця-для-Створити-акаунт-користувача"><a class="header" href="#Таблиця-для-Створити-акаунт-користувача">Таблиця для "Створити акаунт користувача"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.01</th></tr></thead><tbody>
+<h3 id="таблиця-для-створити-акаунт-користувача"><a class="header" href="#таблиця-для-створити-акаунт-користувача">Таблиця для “Створити акаунт користувача”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.01</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Реєстрація нового користувача</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Користувач, Система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Користувач ще не має створеного облікового запису в системі MESS</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Створений та активований профіль користувача в системі</td></tr>
-<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.01.EX.01 Акаунт із вказаною електронною адресою вже зареєстрований. UC.01.EX.02 Обов’язкові поля форми залишилися незаповненими. UC.01.EX.03 Введений пароль не відповідає мінімальним критеріям безпеки. UC.01.EX.04 Введені значення в полі "Пароль" та "Підтвердження пароля" не ідентичні.</td></tr>
-</tbody></table>
+<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.01.EX.01 Акаунт із вказаною електронною адресою вже зареєстрований. UC.01.EX.02 Обов’язкові поля форми залишилися незаповненими. UC.01.EX.03 Введений пароль не відповідає мінімальним критеріям безпеки. UC.01.EX.04 Введені значення в полі “Пароль” та “Підтвердження пароля” не ідентичні.</td></tr>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Створити-акаунт-користувача"><a class="header" href="#Діаграма-до-Створити-акаунт-користувача">Діаграма до "Створити акаунт користувача"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/TLFBJjjG4DrRyZ_SqcrBIPi50eGW8LbsLwbRfx4W8exHZL4tMJX9MpOLaIeKHDM7-8FW4XgS1xymymlzafuP0qsesDY-CsVEd3bplTMCF1iT1dNNUHBj-O5l0iysNQUvNsiSUDOBJCLxjxzhmyD6jHZMGskUbd8xkN9v7h9jRVZ-DflVpkLNY_FPrs7a5nwIb5SBXPsL_s2XhVhs0PFhjEWhpJYc4RUvmrrAQC17BHIBTW6iqHVkqoMb0jBqYU4FMZFXhi5ho2TQ72FtYVjykgvLmCvGDqBci_43hrP_PkW6c1ZnCMBSnrcukGFi4F5Bkg8XJMdAlNbeJmc_uzmHdPIgY2KwLSHz-rlrYk7Uqdestdas6dWdD6W9qK_jDQG4McFkWGgCCmsb04uHRgjeq44NL8cc4Nyq-1nadwheN8MZae-5P0gn2JowDa29nYwuEdVQCMORoR5gnqjL2UDOXttKXqSCTfq6bcfiRNSFQzgeRD8tjByIOXdCg98KvCTyTCUrjl6YikawpysRul9ARhdq5azJaiq872qD_LwqL2VIaUbwiV2beHzq8Va_yHdtK9ZAGNUQBKqCoHWraiXHp5taUMMmZtzt8gj9zCRTP8HYkbWc0qqG-WN2oI99VfwaVz_u0iL0mm9iK-w4w_YDgX7ZnC1c51wupXP2-e_-1G00"><img src="https://img.plantuml.biz/plantuml/svg/TLFBJjjG4DrRyZ_SqcrBIPi50eGW8LbsLwbRfx4W8exHZL4tMJX9MpOLaIeKHDM7-8FW4XgS1xymymlzafuP0qsesDY-CsVEd3bplTMCF1iT1dNNUHBj-O5l0iysNQUvNsiSUDOBJCLxjxzhmyD6jHZMGskUbd8xkN9v7h9jRVZ-DflVpkLNY_FPrs7a5nwIb5SBXPsL_s2XhVhs0PFhjEWhpJYc4RUvmrrAQC17BHIBTW6iqHVkqoMb0jBqYU4FMZFXhi5ho2TQ72FtYVjykgvLmCvGDqBci_43hrP_PkW6c1ZnCMBSnrcukGFi4F5Bkg8XJMdAlNbeJmc_uzmHdPIgY2KwLSHz-rlrYk7Uqdestdas6dWdD6W9qK_jDQG4McFkWGgCCmsb04uHRgjeq44NL8cc4Nyq-1nadwheN8MZae-5P0gn2JowDa29nYwuEdVQCMORoR5gnqjL2UDOXttKXqSCTfq6bcfiRNSFQzgeRD8tjByIOXdCg98KvCTyTCUrjl6YikawpysRul9ARhdq5azJaiq872qD_LwqL2VIaUbwiV2beHzq8Va_yHdtK9ZAGNUQBKqCoHWraiXHp5taUMMmZtzt8gj9zCRTP8HYkbWc0qqG-WN2oI99VfwaVz_u0iL0mm9iK-w4w_YDgX7ZnC1c51wupXP2-e_-1G00" alt="Створити акаунт користувача" /></a></p>
+<h3 id="діаграма-до-створити-акаунт-користувача"><a class="header" href="#діаграма-до-створити-акаунт-користувача">Діаграма до “Створити акаунт користувача”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/TLFBJjjG4DrRyZ_SqcrBIPi50eGW8LbsLwbRfx4W8exHZL4tMJX9MpOLaIeKHDM7-8FW4XgS1xymymlzafuP0qsesDY-CsVEd3bplTMCF1iT1dNNUHBj-O5l0iysNQUvNsiSUDOBJCLxjxzhmyD6jHZMGskUbd8xkN9v7h9jRVZ-DflVpkLNY_FPrs7a5nwIb5SBXPsL_s2XhVhs0PFhjEWhpJYc4RUvmrrAQC17BHIBTW6iqHVkqoMb0jBqYU4FMZFXhi5ho2TQ72FtYVjykgvLmCvGDqBci_43hrP_PkW6c1ZnCMBSnrcukGFi4F5Bkg8XJMdAlNbeJmc_uzmHdPIgY2KwLSHz-rlrYk7Uqdestdas6dWdD6W9qK_jDQG4McFkWGgCCmsb04uHRgjeq44NL8cc4Nyq-1nadwheN8MZae-5P0gn2JowDa29nYwuEdVQCMORoR5gnqjL2UDOXttKXqSCTfq6bcfiRNSFQzgeRD8tjByIOXdCg98KvCTyTCUrjl6YikawpysRul9ARhdq5azJaiq872qD_LwqL2VIaUbwiV2beHzq8Va_yHdtK9ZAGNUQBKqCoHWraiXHp5taUMMmZtzt8gj9zCRTP8HYkbWc0qqG-WN2oI99VfwaVz_u0iL0mm9iK-w4w_YDgX7ZnC1c51wupXP2-e_-1G00"><img src="https://img.plantuml.biz/plantuml/svg/TLFBJjjG4DrRyZ_SqcrBIPi50eGW8LbsLwbRfx4W8exHZL4tMJX9MpOLaIeKHDM7-8FW4XgS1xymymlzafuP0qsesDY-CsVEd3bplTMCF1iT1dNNUHBj-O5l0iysNQUvNsiSUDOBJCLxjxzhmyD6jHZMGskUbd8xkN9v7h9jRVZ-DflVpkLNY_FPrs7a5nwIb5SBXPsL_s2XhVhs0PFhjEWhpJYc4RUvmrrAQC17BHIBTW6iqHVkqoMb0jBqYU4FMZFXhi5ho2TQ72FtYVjykgvLmCvGDqBci_43hrP_PkW6c1ZnCMBSnrcukGFi4F5Bkg8XJMdAlNbeJmc_uzmHdPIgY2KwLSHz-rlrYk7Uqdestdas6dWdD6W9qK_jDQG4McFkWGgCCmsb04uHRgjeq44NL8cc4Nyq-1nadwheN8MZae-5P0gn2JowDa29nYwuEdVQCMORoR5gnqjL2UDOXttKXqSCTfq6bcfiRNSFQzgeRD8tjByIOXdCg98KvCTyTCUrjl6YikawpysRul9ARhdq5azJaiq872qD_LwqL2VIaUbwiV2beHzq8Va_yHdtK9ZAGNUQBKqCoHWraiXHp5taUMMmZtzt8gj9zCRTP8HYkbWc0qqG-WN2oI99VfwaVz_u0iL0mm9iK-w4w_YDgX7ZnC1c51wupXP2-e_-1G00" alt="Створити акаунт користувача"></a></p>
 <p><span id="EditAC"></span></p>
-<h3 id="Таблиця-для-Редагувати-дані-акаунта"><a class="header" href="#Таблиця-для-Редагувати-дані-акаунта">Таблиця для "Редагувати дані акаунта"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.02</th></tr></thead><tbody>
+<h3 id="таблиця-для-редагувати-дані-акаунта"><a class="header" href="#таблиця-для-редагувати-дані-акаунта">Таблиця для “Редагувати дані акаунта”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.02</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Оновлення інформації профілю</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Зареєстрований користувач, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Користувач має чинний акаунт і перебуває в системі після авторизації</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Дані профілю успішно змінено згідно із запитом</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.02.EX.01 Введені нові дані не відповідають встановленим правилам. UC.02.EX.02 Неправильно введено поточний пароль, необхідний для підтвердження змін.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-Редагувати-дані-акаунта"><a class="header" href="#Діаграма-Редагувати-дані-акаунта">Діаграма "Редагувати дані акаунта"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/TPFDJi9G48NtJVeELrsBO5WODOOVPUdEn6sHHer0pQN63Gl47pP44qDmew9lK16m2eLNcFj6dhd5M54NJM_lp3dppKoQghYMT4zAHTEOSm_iaYrAbgoOHkNei7niIQiayjRUqRvqJig5h5Dqf5ZOIcmcShbeIbfAvtGQJQOJoPLiDBhjk7PcrYItaibind-bER9WonadqwZI7NcgHdtLKcUgZjEOkkHHG3wz2_gWCQvy7JhdW6fKuSoDiNgLEb2o-XAw7XBhgYbm60kQi9UwK6qQgkirpdsYFa8UlQfprH88da7qykKka1ce2rrmX49NgZtLtQ9mn7s2b3gUnXVaH7SmHfscpd_0TvrjWU-XqZnwV0avKHiHGMyqudBapw-5KtWECP21sjL8PzG5HqtTC34FPWXT3w1jJGsSG4_CLvT2DnVmKMDqE1EMNMtKeq7OzYpjuzG1KzBXoDYQVow0FCrSnbA5FDm_m2RMynjq3vS13J4I43Eh3p6RDj140EARrVMb_8PfB8gTR2o-7DlQZSKJWbeCpOg0-eArG9qmaJvvC0Yd3WnFkmxn7lsqMHOO-dHKtrlvVqscOPSBWZlWJYgkSsmQALpfd-KJ"><img src="https://img.plantuml.biz/plantuml/svg/TPFDJi9G48NtJVeELrsBO5WODOOVPUdEn6sHHer0pQN63Gl47pP44qDmew9lK16m2eLNcFj6dhd5M54NJM_lp3dppKoQghYMT4zAHTEOSm_iaYrAbgoOHkNei7niIQiayjRUqRvqJig5h5Dqf5ZOIcmcShbeIbfAvtGQJQOJoPLiDBhjk7PcrYItaibind-bER9WonadqwZI7NcgHdtLKcUgZjEOkkHHG3wz2_gWCQvy7JhdW6fKuSoDiNgLEb2o-XAw7XBhgYbm60kQi9UwK6qQgkirpdsYFa8UlQfprH88da7qykKka1ce2rrmX49NgZtLtQ9mn7s2b3gUnXVaH7SmHfscpd_0TvrjWU-XqZnwV0avKHiHGMyqudBapw-5KtWECP21sjL8PzG5HqtTC34FPWXT3w1jJGsSG4_CLvT2DnVmKMDqE1EMNMtKeq7OzYpjuzG1KzBXoDYQVow0FCrSnbA5FDm_m2RMynjq3vS13J4I43Eh3p6RDj140EARrVMb_8PfB8gTR2o-7DlQZSKJWbeCpOg0-eArG9qmaJvvC0Yd3WnFkmxn7lsqMHOO-dHKtrlvVqscOPSBWZlWJYgkSsmQALpfd-KJ" alt="Редагувати дані акаунта" /></a></p>
+<h3 id="діаграма-редагувати-дані-акаунта"><a class="header" href="#діаграма-редагувати-дані-акаунта">Діаграма “Редагувати дані акаунта”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/TPFDJi9G48NtJVeELrsBO5WODOOVPUdEn6sHHer0pQN63Gl47pP44qDmew9lK16m2eLNcFj6dhd5M54NJM_lp3dppKoQghYMT4zAHTEOSm_iaYrAbgoOHkNei7niIQiayjRUqRvqJig5h5Dqf5ZOIcmcShbeIbfAvtGQJQOJoPLiDBhjk7PcrYItaibind-bER9WonadqwZI7NcgHdtLKcUgZjEOkkHHG3wz2_gWCQvy7JhdW6fKuSoDiNgLEb2o-XAw7XBhgYbm60kQi9UwK6qQgkirpdsYFa8UlQfprH88da7qykKka1ce2rrmX49NgZtLtQ9mn7s2b3gUnXVaH7SmHfscpd_0TvrjWU-XqZnwV0avKHiHGMyqudBapw-5KtWECP21sjL8PzG5HqtTC34FPWXT3w1jJGsSG4_CLvT2DnVmKMDqE1EMNMtKeq7OzYpjuzG1KzBXoDYQVow0FCrSnbA5FDm_m2RMynjq3vS13J4I43Eh3p6RDj140EARrVMb_8PfB8gTR2o-7DlQZSKJWbeCpOg0-eArG9qmaJvvC0Yd3WnFkmxn7lsqMHOO-dHKtrlvVqscOPSBWZlWJYgkSsmQALpfd-KJ"><img src="https://img.plantuml.biz/plantuml/svg/TPFDJi9G48NtJVeELrsBO5WODOOVPUdEn6sHHer0pQN63Gl47pP44qDmew9lK16m2eLNcFj6dhd5M54NJM_lp3dppKoQghYMT4zAHTEOSm_iaYrAbgoOHkNei7niIQiayjRUqRvqJig5h5Dqf5ZOIcmcShbeIbfAvtGQJQOJoPLiDBhjk7PcrYItaibind-bER9WonadqwZI7NcgHdtLKcUgZjEOkkHHG3wz2_gWCQvy7JhdW6fKuSoDiNgLEb2o-XAw7XBhgYbm60kQi9UwK6qQgkirpdsYFa8UlQfprH88da7qykKka1ce2rrmX49NgZtLtQ9mn7s2b3gUnXVaH7SmHfscpd_0TvrjWU-XqZnwV0avKHiHGMyqudBapw-5KtWECP21sjL8PzG5HqtTC34FPWXT3w1jJGsSG4_CLvT2DnVmKMDqE1EMNMtKeq7OzYpjuzG1KzBXoDYQVow0FCrSnbA5FDm_m2RMynjq3vS13J4I43Eh3p6RDj140EARrVMb_8PfB8gTR2o-7DlQZSKJWbeCpOg0-eArG9qmaJvvC0Yd3WnFkmxn7lsqMHOO-dHKtrlvVqscOPSBWZlWJYgkSsmQALpfd-KJ" alt="Редагувати дані акаунта"></a></p>
 <p><span id="DeleteAC"></span></p>
-<h3 id="Таблиця-для-Видалити-акаунт-користувача"><a class="header" href="#Таблиця-для-Видалити-акаунт-користувача">Таблиця для "Видалити акаунт користувача"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.03</th></tr></thead><tbody>
+<h3 id="таблиця-для-видалити-акаунт-користувача"><a class="header" href="#таблиця-для-видалити-акаунт-користувача">Таблиця для “Видалити акаунт користувача”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.03</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Деактивація облікового запису користувачем</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Авторизований користувач, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Користувач увійшов у свій акаунт і має активний профіль у системі</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Акаунт користувача успішно вилучено з системи</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.03.EX.01 Неправильне введення пароля при спробі підтвердити видалення профілю</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Видалити-акаунт-користувача"><a class="header" href="#Діаграма-до-Видалити-акаунт-користувача">Діаграма до "Видалити акаунт користувача"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/RLBDJi904ButwJkiU1OXUZ1AZ09oz6RYjKW31A5cgV720Qj63qQCCPnKuXlK1b11wYlClf7VRAkfwAcRcVb-vfjkjLrBkiVDGzDOS6jsqnPDIxPDezsejuuiQJL5sJfeLALptAeKd4D7YiMTR35RAYL7jgLqJkBkwdPsTQsGxEuwhfsV9ocjvVF5p9ynHrPiESTa6XswfK1v5AeklT4hXHIGJpEytmLDeh8wLPuwuuQwx82NrsBiEWreX86HkW1kY45FNGiyGW46dwO0N7r3QSQzJuo7wbprQQfkDfZYYLu0x6BqNgJe3i933GKPlGay9sYT0UsbzFmTo19Yd-Y24dHQUQfwBDAd8U21TZUaCOtWPwPwck0H28-NqimiEfYRZwM37oynd0rmOizH92X_aDz9v80a-wghUc3Lc_gQ0zQ0xkiKVpdknGl5CX4kiV2_1o1VksZXf4BMgpLS8bVUf0SmZZaszX1vdt360CJkrtFBvKtJM19xXNHc9Rspdyva1PmdyWiu0fXXXBxXA7Q0B_P5qJJiLaMmE9jekywHQMoXfF_oBm00"><img src="https://img.plantuml.biz/plantuml/svg/RLBDJi904ButwJkiU1OXUZ1AZ09oz6RYjKW31A5cgV720Qj63qQCCPnKuXlK1b11wYlClf7VRAkfwAcRcVb-vfjkjLrBkiVDGzDOS6jsqnPDIxPDezsejuuiQJL5sJfeLALptAeKd4D7YiMTR35RAYL7jgLqJkBkwdPsTQsGxEuwhfsV9ocjvVF5p9ynHrPiESTa6XswfK1v5AeklT4hXHIGJpEytmLDeh8wLPuwuuQwx82NrsBiEWreX86HkW1kY45FNGiyGW46dwO0N7r3QSQzJuo7wbprQQfkDfZYYLu0x6BqNgJe3i933GKPlGay9sYT0UsbzFmTo19Yd-Y24dHQUQfwBDAd8U21TZUaCOtWPwPwck0H28-NqimiEfYRZwM37oynd0rmOizH92X_aDz9v80a-wghUc3Lc_gQ0zQ0xkiKVpdknGl5CX4kiV2_1o1VksZXf4BMgpLS8bVUf0SmZZaszX1vdt360CJkrtFBvKtJM19xXNHc9Rspdyva1PmdyWiu0fXXXBxXA7Q0B_P5qJJiLaMmE9jekywHQMoXfF_oBm00" alt="Видалити акаунт користувача" /></a></p>
+<h3 id="діаграма-до-видалити-акаунт-користувача"><a class="header" href="#діаграма-до-видалити-акаунт-користувача">Діаграма до “Видалити акаунт користувача”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/RLBDJi904ButwJkiU1OXUZ1AZ09oz6RYjKW31A5cgV720Qj63qQCCPnKuXlK1b11wYlClf7VRAkfwAcRcVb-vfjkjLrBkiVDGzDOS6jsqnPDIxPDezsejuuiQJL5sJfeLALptAeKd4D7YiMTR35RAYL7jgLqJkBkwdPsTQsGxEuwhfsV9ocjvVF5p9ynHrPiESTa6XswfK1v5AeklT4hXHIGJpEytmLDeh8wLPuwuuQwx82NrsBiEWreX86HkW1kY45FNGiyGW46dwO0N7r3QSQzJuo7wbprQQfkDfZYYLu0x6BqNgJe3i933GKPlGay9sYT0UsbzFmTo19Yd-Y24dHQUQfwBDAd8U21TZUaCOtWPwPwck0H28-NqimiEfYRZwM37oynd0rmOizH92X_aDz9v80a-wghUc3Lc_gQ0zQ0xkiKVpdknGl5CX4kiV2_1o1VksZXf4BMgpLS8bVUf0SmZZaszX1vdt360CJkrtFBvKtJM19xXNHc9Rspdyva1PmdyWiu0fXXXBxXA7Q0B_P5qJJiLaMmE9jekywHQMoXfF_oBm00"><img src="https://img.plantuml.biz/plantuml/svg/RLBDJi904ButwJkiU1OXUZ1AZ09oz6RYjKW31A5cgV720Qj63qQCCPnKuXlK1b11wYlClf7VRAkfwAcRcVb-vfjkjLrBkiVDGzDOS6jsqnPDIxPDezsejuuiQJL5sJfeLALptAeKd4D7YiMTR35RAYL7jgLqJkBkwdPsTQsGxEuwhfsV9ocjvVF5p9ynHrPiESTa6XswfK1v5AeklT4hXHIGJpEytmLDeh8wLPuwuuQwx82NrsBiEWreX86HkW1kY45FNGiyGW46dwO0N7r3QSQzJuo7wbprQQfkDfZYYLu0x6BqNgJe3i933GKPlGay9sYT0UsbzFmTo19Yd-Y24dHQUQfwBDAd8U21TZUaCOtWPwPwck0H28-NqimiEfYRZwM37oynd0rmOizH92X_aDz9v80a-wghUc3Lc_gQ0zQ0xkiKVpdknGl5CX4kiV2_1o1VksZXf4BMgpLS8bVUf0SmZZaszX1vdt360CJkrtFBvKtJM19xXNHc9Rspdyva1PmdyWiu0fXXXBxXA7Q0B_P5qJJiLaMmE9jekywHQMoXfF_oBm00" alt="Видалити акаунт користувача"></a></p>
 <p><span id="CreateSurvey"></span></p>
-<h3 id="Таблиця-для-Створити-опитування"><a class="header" href="#Таблиця-для-Створити-опитування">Таблиця для "Створити опитування"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.04</th></tr></thead><tbody>
+<h3 id="таблиця-для-створити-опитування"><a class="header" href="#таблиця-для-створити-опитування">Таблиця для “Створити опитування”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.04</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Ініціювати створення нового опитування</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Авторизований дослідник, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Дослідник успішно виконав вхід до системи</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Створено нове опитування, доступне для подальшого редагування чи публікації</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.04.EX.01 Не всі поля заповнено — питання або варіанти відповідей мають порожні значення. UC.04.EX.02 У запитанні вказано ідентичні варіанти відповідей. UC.04.EX.03 У створеному опитуванні відсутні питання.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Створити-опитування"><a class="header" href="#Діаграма-до-Створити-опитування">Діаграма до "Створити опитування"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/XLD1J-9W4BqtwNyOzIo2SZ1AZ89ot9k9rx8qIXHgFcgyS528kvUD66Fqichy1uXK4GJ_mdp_o3TJt4MDUccdC_FUl7cJBbT3puHxvHtNcGYt_B9FPSzKNQUwNQhiUiOhKy7xkRrfWhrACHVi18QcrbAhgNn-l6N5c61_L4slfDBpkV7gZo3qi-z9ylFPx6hoGrjWYhvvn-GwDJxXjgtpq1vmbnzuo6rkyG3n8t47wKFkstD4akhLm2fB2NA1hpa2Ah97G7MuQ-lsZs88sI6uEW3sROCc-OgVjTuOiGziSt9HA2wvXU5TJEaXEaFh3RxRiHof4Bf5KqHuVK9oAe3_2XvGrSxNBfAG16KF80dPcBcjYpqBlqOHFtuYwe9lurtvJg7sjtuEyAnpppP4XtXv8oYa8dxYLctC8vc0uKsmgVgHfqWUljgchjiZLV3F17iiYAyiqCaL79XCQNCBbyaKblWlEk-vZvDXhap4xJ3pM7J7i8NCJ679TQPfFPT8fXDh6ubaYg1sgBUx5scarlHjystRBF4lDKjT1ECW7l6zkMzvveXFfG876e0eouVJkOvVAPAi9sjMms3NTPQHqh_g1G00"><img src="https://img.plantuml.biz/plantuml/svg/XLD1J-9W4BqtwNyOzIo2SZ1AZ89ot9k9rx8qIXHgFcgyS528kvUD66Fqichy1uXK4GJ_mdp_o3TJt4MDUccdC_FUl7cJBbT3puHxvHtNcGYt_B9FPSzKNQUwNQhiUiOhKy7xkRrfWhrACHVi18QcrbAhgNn-l6N5c61_L4slfDBpkV7gZo3qi-z9ylFPx6hoGrjWYhvvn-GwDJxXjgtpq1vmbnzuo6rkyG3n8t47wKFkstD4akhLm2fB2NA1hpa2Ah97G7MuQ-lsZs88sI6uEW3sROCc-OgVjTuOiGziSt9HA2wvXU5TJEaXEaFh3RxRiHof4Bf5KqHuVK9oAe3_2XvGrSxNBfAG16KF80dPcBcjYpqBlqOHFtuYwe9lurtvJg7sjtuEyAnpppP4XtXv8oYa8dxYLctC8vc0uKsmgVgHfqWUljgchjiZLV3F17iiYAyiqCaL79XCQNCBbyaKblWlEk-vZvDXhap4xJ3pM7J7i8NCJ679TQPfFPT8fXDh6ubaYg1sgBUx5scarlHjystRBF4lDKjT1ECW7l6zkMzvveXFfG876e0eouVJkOvVAPAi9sjMms3NTPQHqh_g1G00" alt="Створити опитування" /></a></p>
+<h3 id="діаграма-до-створити-опитування"><a class="header" href="#діаграма-до-створити-опитування">Діаграма до “Створити опитування”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/XLD1J-9W4BqtwNyOzIo2SZ1AZ89ot9k9rx8qIXHgFcgyS528kvUD66Fqichy1uXK4GJ_mdp_o3TJt4MDUccdC_FUl7cJBbT3puHxvHtNcGYt_B9FPSzKNQUwNQhiUiOhKy7xkRrfWhrACHVi18QcrbAhgNn-l6N5c61_L4slfDBpkV7gZo3qi-z9ylFPx6hoGrjWYhvvn-GwDJxXjgtpq1vmbnzuo6rkyG3n8t47wKFkstD4akhLm2fB2NA1hpa2Ah97G7MuQ-lsZs88sI6uEW3sROCc-OgVjTuOiGziSt9HA2wvXU5TJEaXEaFh3RxRiHof4Bf5KqHuVK9oAe3_2XvGrSxNBfAG16KF80dPcBcjYpqBlqOHFtuYwe9lurtvJg7sjtuEyAnpppP4XtXv8oYa8dxYLctC8vc0uKsmgVgHfqWUljgchjiZLV3F17iiYAyiqCaL79XCQNCBbyaKblWlEk-vZvDXhap4xJ3pM7J7i8NCJ679TQPfFPT8fXDh6ubaYg1sgBUx5scarlHjystRBF4lDKjT1ECW7l6zkMzvveXFfG876e0eouVJkOvVAPAi9sjMms3NTPQHqh_g1G00"><img src="https://img.plantuml.biz/plantuml/svg/XLD1J-9W4BqtwNyOzIo2SZ1AZ89ot9k9rx8qIXHgFcgyS528kvUD66Fqichy1uXK4GJ_mdp_o3TJt4MDUccdC_FUl7cJBbT3puHxvHtNcGYt_B9FPSzKNQUwNQhiUiOhKy7xkRrfWhrACHVi18QcrbAhgNn-l6N5c61_L4slfDBpkV7gZo3qi-z9ylFPx6hoGrjWYhvvn-GwDJxXjgtpq1vmbnzuo6rkyG3n8t47wKFkstD4akhLm2fB2NA1hpa2Ah97G7MuQ-lsZs88sI6uEW3sROCc-OgVjTuOiGziSt9HA2wvXU5TJEaXEaFh3RxRiHof4Bf5KqHuVK9oAe3_2XvGrSxNBfAG16KF80dPcBcjYpqBlqOHFtuYwe9lurtvJg7sjtuEyAnpppP4XtXv8oYa8dxYLctC8vc0uKsmgVgHfqWUljgchjiZLV3F17iiYAyiqCaL79XCQNCBbyaKblWlEk-vZvDXhap4xJ3pM7J7i8NCJ679TQPfFPT8fXDh6ubaYg1sgBUx5scarlHjystRBF4lDKjT1ECW7l6zkMzvveXFfG876e0eouVJkOvVAPAi9sjMms3NTPQHqh_g1G00" alt="Створити опитування"></a></p>
 <p><span id="DeleteSurvey"></span></p>
-<h3 id="Таблиця-для-Видалити-опитування"><a class="header" href="#Таблиця-для-Видалити-опитування">Таблиця для "Видалити опитування"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.05</th></tr></thead><tbody>
+<h3 id="таблиця-для-видалити-опитування"><a class="header" href="#таблиця-для-видалити-опитування">Таблиця для “Видалити опитування”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.05</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Видалення завершеного опитування</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Дослідник (ініціатор дії), система</td></tr>
-<tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>У дослідника є принаймні одне опитування зі статусом "закрите"</td></tr>
+<tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>У дослідника є принаймні одне опитування зі статусом “закрите”</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Обране опитування остаточно вилучено з системи</td></tr>
-<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.05.EX.01 Користувач двічі натискає кнопку видалення до завершення обробки першого запиту. UC.05.EX.02 При підтвердженні наміру видалити опитування обрано опцію "Ні".</td></tr>
-</tbody></table>
+<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.05.EX.01 Користувач двічі натискає кнопку видалення до завершення обробки першого запиту. UC.05.EX.02 При підтвердженні наміру видалити опитування обрано опцію “Ні”.</td></tr>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-Видалити-опитування"><a class="header" href="#Діаграма-Видалити-опитування">Діаграма "Видалити опитування"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/TPBBJi9G48RtJVeEHroBO30XI0ZtfJiJjqKQ851AJalSiE0IemiZ2I6ilCGtg8HYBL9UOSuRENCGWgYRavppV_FFFzEcBLlZTjjegCg1NTKDdHaQjrJ5gjUQBOrh1YjfL_KADzlDSivic9mT5gBvQB6uYsGuDw-_rLWc6eldTjLpqzQp-oR5U3QRZ_p2J5xM-PwJgdHW387emK9CO0PByC3lO2ab9pa18odueelI51mnPaYlmCCp09_1EpZuxegkk0EN3CGDGuM8lXXG2Ip5_HbPFSCRldQboJw2q512JoZtfRqlmH2CiFCCcGNnu8KazaAny2fRepmN0tATRbbtwqb3lf8ZuYvyWjEH1hBGXQcOOFQXd0i1XoA9tl_vjcbapLyOxeJXf0wknfFjcxX-nckLAguqMKh18rRDQHnglixiez-3kDsaJYIFIobLEM8NkN3aD5ou34UY32C7s1fhu0Cnb-6niwjrvS-Y4uQJqnxfOwq31WnM-xlRj5KLlLbc59TYMxRPKfKqFib_-0i0"><img src="https://img.plantuml.biz/plantuml/svg/TPBBJi9G48RtJVeEHroBO30XI0ZtfJiJjqKQ851AJalSiE0IemiZ2I6ilCGtg8HYBL9UOSuRENCGWgYRavppV_FFFzEcBLlZTjjegCg1NTKDdHaQjrJ5gjUQBOrh1YjfL_KADzlDSivic9mT5gBvQB6uYsGuDw-_rLWc6eldTjLpqzQp-oR5U3QRZ_p2J5xM-PwJgdHW387emK9CO0PByC3lO2ab9pa18odueelI51mnPaYlmCCp09_1EpZuxegkk0EN3CGDGuM8lXXG2Ip5_HbPFSCRldQboJw2q512JoZtfRqlmH2CiFCCcGNnu8KazaAny2fRepmN0tATRbbtwqb3lf8ZuYvyWjEH1hBGXQcOOFQXd0i1XoA9tl_vjcbapLyOxeJXf0wknfFjcxX-nckLAguqMKh18rRDQHnglixiez-3kDsaJYIFIobLEM8NkN3aD5ou34UY32C7s1fhu0Cnb-6niwjrvS-Y4uQJqnxfOwq31WnM-xlRj5KLlLbc59TYMxRPKfKqFib_-0i0" alt="Видалити опитування" /></a></p>
+<h3 id="діаграма-видалити-опитування"><a class="header" href="#діаграма-видалити-опитування">Діаграма “Видалити опитування”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/TPBBJi9G48RtJVeEHroBO30XI0ZtfJiJjqKQ851AJalSiE0IemiZ2I6ilCGtg8HYBL9UOSuRENCGWgYRavppV_FFFzEcBLlZTjjegCg1NTKDdHaQjrJ5gjUQBOrh1YjfL_KADzlDSivic9mT5gBvQB6uYsGuDw-_rLWc6eldTjLpqzQp-oR5U3QRZ_p2J5xM-PwJgdHW387emK9CO0PByC3lO2ab9pa18odueelI51mnPaYlmCCp09_1EpZuxegkk0EN3CGDGuM8lXXG2Ip5_HbPFSCRldQboJw2q512JoZtfRqlmH2CiFCCcGNnu8KazaAny2fRepmN0tATRbbtwqb3lf8ZuYvyWjEH1hBGXQcOOFQXd0i1XoA9tl_vjcbapLyOxeJXf0wknfFjcxX-nckLAguqMKh18rRDQHnglixiez-3kDsaJYIFIobLEM8NkN3aD5ou34UY32C7s1fhu0Cnb-6niwjrvS-Y4uQJqnxfOwq31WnM-xlRj5KLlLbc59TYMxRPKfKqFib_-0i0"><img src="https://img.plantuml.biz/plantuml/svg/TPBBJi9G48RtJVeEHroBO30XI0ZtfJiJjqKQ851AJalSiE0IemiZ2I6ilCGtg8HYBL9UOSuRENCGWgYRavppV_FFFzEcBLlZTjjegCg1NTKDdHaQjrJ5gjUQBOrh1YjfL_KADzlDSivic9mT5gBvQB6uYsGuDw-_rLWc6eldTjLpqzQp-oR5U3QRZ_p2J5xM-PwJgdHW387emK9CO0PByC3lO2ab9pa18odueelI51mnPaYlmCCp09_1EpZuxegkk0EN3CGDGuM8lXXG2Ip5_HbPFSCRldQboJw2q512JoZtfRqlmH2CiFCCcGNnu8KazaAny2fRepmN0tATRbbtwqb3lf8ZuYvyWjEH1hBGXQcOOFQXd0i1XoA9tl_vjcbapLyOxeJXf0wknfFjcxX-nckLAguqMKh18rRDQHnglixiez-3kDsaJYIFIobLEM8NkN3aD5ou34UY32C7s1fhu0Cnb-6niwjrvS-Y4uQJqnxfOwq31WnM-xlRj5KLlLbc59TYMxRPKfKqFib_-0i0" alt="Видалити опитування"></a></p>
 <p><span id="TakeASurvey"></span></p>
-<h3 id="Таблиця-для-Пройти-опитування"><a class="header" href="#Таблиця-для-Пройти-опитування">Таблиця для "Пройти опитування"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.06</th></tr></thead><tbody>
+<h3 id="таблиця-для-пройти-опитування"><a class="header" href="#таблиця-для-пройти-опитування">Таблиця для “Пройти опитування”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.06</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Пройти опитування</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Експерт, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Експерт має бути зареєстрований у системі.</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Відповіді експерта.</td></tr>
-<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.06.EX.01 У користувача зник інтернет.<br> UC.06.EX.02 Експерт двічі натиснув на кнопку "Почати опитування".<br> UC.06.EX.03 Користувач випадково оновив сторінку.</td></tr>
-</tbody></table>
+<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.06.EX.01 У користувача зник інтернет.<br> UC.06.EX.02 Експерт двічі натиснув на кнопку “Почати опитування”.<br> UC.06.EX.03 Користувач випадково оновив сторінку.</td></tr>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Пройти-опитування"><a class="header" href="#Діаграма-до-Пройти-опитування">Діаграма до "Пройти опитування"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/VLCzJm914EqlkV-mOYs24aF060Ibj3EnFUG2Hk78SiQ60i_2ngWnU3P-n7y0288e-1Tc_f5lzr11YCrcR-QzDszczb9LrvBkSUd8D1RSebsoHScILTEe7XwKAvQqIY9dxHyMf7DSpcUS8qUAnUteLZIRdOHiIkcSZBEnpMWidfdCxZYkdVuhaesdqrkH6PWZyxRyesGQDRgb0P_I9tMvpbuDDELQfH9qJMtsQCHrwbEFpxZ17b_mALy9QWkG-hXxrAKFzfCA_qWz6bAJtcX47_JEbvEC7lj25mAB1WeXSAXFZy-e3TgGByOoBKJhrEJ630IWAmrwGDeRQobWY9xWz3o8pgM5aa73px--gLbJMdU010OydA-gK_Z5LMjCb9qthmJTi4yTH4OObxfftvZ3V8rvrX6X3lk8l7ytq9uMPVy_-otjngUNeFOCLrFBU0L27XIAsEvwReFkaNz5mRv2WOJBG2_j7DhQRM9zERTX6ajYDnEEh8MtzyAHg42xdbuEcXAGLqD3TJ2wQjxJy1MXrlBpZ83Ha_bjFoWqlRtGjCQgm8iOAXMO7JiJUWGZtVGGEdtJiCjveLfKhLPTfs8QAOJqx_S5"><img src="https://img.plantuml.biz/plantuml/svg/VLCzJm914EqlkV-mOYs24aF060Ibj3EnFUG2Hk78SiQ60i_2ngWnU3P-n7y0288e-1Tc_f5lzr11YCrcR-QzDszczb9LrvBkSUd8D1RSebsoHScILTEe7XwKAvQqIY9dxHyMf7DSpcUS8qUAnUteLZIRdOHiIkcSZBEnpMWidfdCxZYkdVuhaesdqrkH6PWZyxRyesGQDRgb0P_I9tMvpbuDDELQfH9qJMtsQCHrwbEFpxZ17b_mALy9QWkG-hXxrAKFzfCA_qWz6bAJtcX47_JEbvEC7lj25mAB1WeXSAXFZy-e3TgGByOoBKJhrEJ630IWAmrwGDeRQobWY9xWz3o8pgM5aa73px--gLbJMdU010OydA-gK_Z5LMjCb9qthmJTi4yTH4OObxfftvZ3V8rvrX6X3lk8l7ytq9uMPVy_-otjngUNeFOCLrFBU0L27XIAsEvwReFkaNz5mRv2WOJBG2_j7DhQRM9zERTX6ajYDnEEh8MtzyAHg42xdbuEcXAGLqD3TJ2wQjxJy1MXrlBpZ83Ha_bjFoWqlRtGjCQgm8iOAXMO7JiJUWGZtVGGEdtJiCjveLfKhLPTfs8QAOJqx_S5" alt="Пройти опитування" /></a></p>
+<h3 id="діаграма-до-пройти-опитування"><a class="header" href="#діаграма-до-пройти-опитування">Діаграма до “Пройти опитування”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/VLCzJm914EqlkV-mOYs24aF060Ibj3EnFUG2Hk78SiQ60i_2ngWnU3P-n7y0288e-1Tc_f5lzr11YCrcR-QzDszczb9LrvBkSUd8D1RSebsoHScILTEe7XwKAvQqIY9dxHyMf7DSpcUS8qUAnUteLZIRdOHiIkcSZBEnpMWidfdCxZYkdVuhaesdqrkH6PWZyxRyesGQDRgb0P_I9tMvpbuDDELQfH9qJMtsQCHrwbEFpxZ17b_mALy9QWkG-hXxrAKFzfCA_qWz6bAJtcX47_JEbvEC7lj25mAB1WeXSAXFZy-e3TgGByOoBKJhrEJ630IWAmrwGDeRQobWY9xWz3o8pgM5aa73px--gLbJMdU010OydA-gK_Z5LMjCb9qthmJTi4yTH4OObxfftvZ3V8rvrX6X3lk8l7ytq9uMPVy_-otjngUNeFOCLrFBU0L27XIAsEvwReFkaNz5mRv2WOJBG2_j7DhQRM9zERTX6ajYDnEEh8MtzyAHg42xdbuEcXAGLqD3TJ2wQjxJy1MXrlBpZ83Ha_bjFoWqlRtGjCQgm8iOAXMO7JiJUWGZtVGGEdtJiCjveLfKhLPTfs8QAOJqx_S5"><img src="https://img.plantuml.biz/plantuml/svg/VLCzJm914EqlkV-mOYs24aF060Ibj3EnFUG2Hk78SiQ60i_2ngWnU3P-n7y0288e-1Tc_f5lzr11YCrcR-QzDszczb9LrvBkSUd8D1RSebsoHScILTEe7XwKAvQqIY9dxHyMf7DSpcUS8qUAnUteLZIRdOHiIkcSZBEnpMWidfdCxZYkdVuhaesdqrkH6PWZyxRyesGQDRgb0P_I9tMvpbuDDELQfH9qJMtsQCHrwbEFpxZ17b_mALy9QWkG-hXxrAKFzfCA_qWz6bAJtcX47_JEbvEC7lj25mAB1WeXSAXFZy-e3TgGByOoBKJhrEJ630IWAmrwGDeRQobWY9xWz3o8pgM5aa73px--gLbJMdU010OydA-gK_Z5LMjCb9qthmJTi4yTH4OObxfftvZ3V8rvrX6X3lk8l7ytq9uMPVy_-otjngUNeFOCLrFBU0L27XIAsEvwReFkaNz5mRv2WOJBG2_j7DhQRM9zERTX6ajYDnEEh8MtzyAHg42xdbuEcXAGLqD3TJ2wQjxJy1MXrlBpZ83Ha_bjFoWqlRtGjCQgm8iOAXMO7JiJUWGZtVGGEdtJiCjveLfKhLPTfs8QAOJqx_S5" alt="Пройти опитування"></a></p>
 <p><span id="ViewSurvey"></span></p>
-<h3 id="Таблиця-для-Перегляд-опитувань"><a class="header" href="#Таблиця-для-Перегляд-опитувань">Таблиця для "Перегляд опитувань"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.07</th></tr></thead><tbody>
+<h3 id="таблиця-для-перегляд-опитувань"><a class="header" href="#таблиця-для-перегляд-опитувань">Таблиця для “Перегляд опитувань”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.07</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Перегляд опитувань</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Експерт, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Експерт авторизований у системі.</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Відображення списку опитувань.</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.07.EX.01 Не вдалося отримати дані з бази.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Перегляд-опитувань"><a class="header" href="#Діаграма-до-Перегляд-опитувань">Діаграма до "Перегляд опитувань"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/PPBDJi9G48NtJVeE8wv5cf18X13-b-vCt1PfW00jkPIuOS5FY1iYnYXk5ECRr0OiAL1VOUQDd5ir8YvwCxddp9blRfhfsBgmkwscgXpODQDbG4iN7LNfDEfcMnTw2yhwPQCghAvPoLjDIy1XKIjefTAk9Ik4TVMjnhDQF97VLSyisyZjXvGIkLmXzizcYOeXzf9KfOSFwDC0Ft19VHhsk4rII-aKRz6b8GRKnnLwDA9x6jA41ZG5T86RLbmFSOaRcYMb_qM6y3V601UiiXku281l0_HmGJDSqmWYEEU1KX-XYmvkSKlJIFABv_Kt5fsUZ9spKI9i90A4i6pXH1_u-1D4an3aZjtk3WGzqXXuZ0CSwtCOMyDn9hyCY7grnXkdocbyugPtNCjscl6MNFYCV4FNt1XYdgQEosbLEOBpV3Hs4YrUH6CQu3CkfNl1mMj-iF29WXziT7YT5OJgLiPwW6zSUxXI5SEiWAIGD1tRQgjAXg_2l-OJ"><img src="https://img.plantuml.biz/plantuml/svg/PPBDJi9G48NtJVeE8wv5cf18X13-b-vCt1PfW00jkPIuOS5FY1iYnYXk5ECRr0OiAL1VOUQDd5ir8YvwCxddp9blRfhfsBgmkwscgXpODQDbG4iN7LNfDEfcMnTw2yhwPQCghAvPoLjDIy1XKIjefTAk9Ik4TVMjnhDQF97VLSyisyZjXvGIkLmXzizcYOeXzf9KfOSFwDC0Ft19VHhsk4rII-aKRz6b8GRKnnLwDA9x6jA41ZG5T86RLbmFSOaRcYMb_qM6y3V601UiiXku281l0_HmGJDSqmWYEEU1KX-XYmvkSKlJIFABv_Kt5fsUZ9spKI9i90A4i6pXH1_u-1D4an3aZjtk3WGzqXXuZ0CSwtCOMyDn9hyCY7grnXkdocbyugPtNCjscl6MNFYCV4FNt1XYdgQEosbLEOBpV3Hs4YrUH6CQu3CkfNl1mMj-iF29WXziT7YT5OJgLiPwW6zSUxXI5SEiWAIGD1tRQgjAXg_2l-OJ" alt="Перегляд опитувань" /></a></p>
+<h3 id="діаграма-до-перегляд-опитувань"><a class="header" href="#діаграма-до-перегляд-опитувань">Діаграма до “Перегляд опитувань”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/PPBDJi9G48NtJVeE8wv5cf18X13-b-vCt1PfW00jkPIuOS5FY1iYnYXk5ECRr0OiAL1VOUQDd5ir8YvwCxddp9blRfhfsBgmkwscgXpODQDbG4iN7LNfDEfcMnTw2yhwPQCghAvPoLjDIy1XKIjefTAk9Ik4TVMjnhDQF97VLSyisyZjXvGIkLmXzizcYOeXzf9KfOSFwDC0Ft19VHhsk4rII-aKRz6b8GRKnnLwDA9x6jA41ZG5T86RLbmFSOaRcYMb_qM6y3V601UiiXku281l0_HmGJDSqmWYEEU1KX-XYmvkSKlJIFABv_Kt5fsUZ9spKI9i90A4i6pXH1_u-1D4an3aZjtk3WGzqXXuZ0CSwtCOMyDn9hyCY7grnXkdocbyugPtNCjscl6MNFYCV4FNt1XYdgQEosbLEOBpV3Hs4YrUH6CQu3CkfNl1mMj-iF29WXziT7YT5OJgLiPwW6zSUxXI5SEiWAIGD1tRQgjAXg_2l-OJ"><img src="https://img.plantuml.biz/plantuml/svg/PPBDJi9G48NtJVeE8wv5cf18X13-b-vCt1PfW00jkPIuOS5FY1iYnYXk5ECRr0OiAL1VOUQDd5ir8YvwCxddp9blRfhfsBgmkwscgXpODQDbG4iN7LNfDEfcMnTw2yhwPQCghAvPoLjDIy1XKIjefTAk9Ik4TVMjnhDQF97VLSyisyZjXvGIkLmXzizcYOeXzf9KfOSFwDC0Ft19VHhsk4rII-aKRz6b8GRKnnLwDA9x6jA41ZG5T86RLbmFSOaRcYMb_qM6y3V601UiiXku281l0_HmGJDSqmWYEEU1KX-XYmvkSKlJIFABv_Kt5fsUZ9spKI9i90A4i6pXH1_u-1D4an3aZjtk3WGzqXXuZ0CSwtCOMyDn9hyCY7grnXkdocbyugPtNCjscl6MNFYCV4FNt1XYdgQEosbLEOBpV3Hs4YrUH6CQu3CkfNl1mMj-iF29WXziT7YT5OJgLiPwW6zSUxXI5SEiWAIGD1tRQgjAXg_2l-OJ" alt="Перегляд опитувань"></a></p>
 <p><span id="ChoseExp"></span></p>
-<h3 id="Таблиця-для-Обрати-категорію-експертизи"><a class="header" href="#Таблиця-для-Обрати-категорію-експертизи">Таблиця для "Обрати категорію експертизи"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.08</th></tr></thead><tbody>
+<h3 id="таблиця-для-обрати-категорію-експертизи"><a class="header" href="#таблиця-для-обрати-категорію-експертизи">Таблиця для “Обрати категорію експертизи”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.08</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Обрати категорію експертизи</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Експерт, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Експерт розпочав проходження опитування.</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Обрана категорія експертизи.</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.08.EX.01 Категорію не було вибрано.<br> UC.08.EX.02 Категорія недоступна.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Обрати-категорію-експертизи"><a class="header" href="#Діаграма-до-Обрати-категорію-експертизи">Діаграма до "Обрати категорію експертизи"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/PLBBQi905Dq7yWzJkgurnOMeYEzbTuLkOmqgcaGcaMvSHAMuARgn5aefBVG3egrlJNxXtZ_gdQXWTPCXzppcdCkaB5lbTbElozA5NT5qZUagjsJ9gbMDXifLdHNLXrgPcqsZb3Nh9cUNUIMd50h7b3JdvkCUZQILI3HxZDwQjfOvDIb4CvbS-8ncyfB6JvnagGKliC8s-3151pijaedK0eh19tWm9yZ37YnW2ouE6VZeqE29e5-OmPJ6Mnmm-lLXWHtimWJStJ0kF3x8WPIm9CO6rjZ78R6UiIr4SnonuF85VLU2mUXmiKE-FtIBWoDOxct6H79s4Kues8_lgdm9dm3PWDiIicyoe7hO5R89bHWJtJbtU0qS3DeJuzLoXVedYabufqGpM9DiGa43_Igeq3lqZYMkYqbPkc9tsL0u6ihVXy8AWxVJV8pOqqC09zYFzrzrSwuQ12hQiYTAqM9ziKXPqemI4qb5Oiis6xAKeb7mplu0"><img src="https://img.plantuml.biz/plantuml/svg/PLBBQi905Dq7yWzJkgurnOMeYEzbTuLkOmqgcaGcaMvSHAMuARgn5aefBVG3egrlJNxXtZ_gdQXWTPCXzppcdCkaB5lbTbElozA5NT5qZUagjsJ9gbMDXifLdHNLXrgPcqsZb3Nh9cUNUIMd50h7b3JdvkCUZQILI3HxZDwQjfOvDIb4CvbS-8ncyfB6JvnagGKliC8s-3151pijaedK0eh19tWm9yZ37YnW2ouE6VZeqE29e5-OmPJ6Mnmm-lLXWHtimWJStJ0kF3x8WPIm9CO6rjZ78R6UiIr4SnonuF85VLU2mUXmiKE-FtIBWoDOxct6H79s4Kues8_lgdm9dm3PWDiIicyoe7hO5R89bHWJtJbtU0qS3DeJuzLoXVedYabufqGpM9DiGa43_Igeq3lqZYMkYqbPkc9tsL0u6ihVXy8AWxVJV8pOqqC09zYFzrzrSwuQ12hQiYTAqM9ziKXPqemI4qb5Oiis6xAKeb7mplu0" alt="Обрати категорію експертизи" /></a></p>
+<h3 id="діаграма-до-обрати-категорію-експертизи"><a class="header" href="#діаграма-до-обрати-категорію-експертизи">Діаграма до “Обрати категорію експертизи”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/PLBBQi905Dq7yWzJkgurnOMeYEzbTuLkOmqgcaGcaMvSHAMuARgn5aefBVG3egrlJNxXtZ_gdQXWTPCXzppcdCkaB5lbTbElozA5NT5qZUagjsJ9gbMDXifLdHNLXrgPcqsZb3Nh9cUNUIMd50h7b3JdvkCUZQILI3HxZDwQjfOvDIb4CvbS-8ncyfB6JvnagGKliC8s-3151pijaedK0eh19tWm9yZ37YnW2ouE6VZeqE29e5-OmPJ6Mnmm-lLXWHtimWJStJ0kF3x8WPIm9CO6rjZ78R6UiIr4SnonuF85VLU2mUXmiKE-FtIBWoDOxct6H79s4Kues8_lgdm9dm3PWDiIicyoe7hO5R89bHWJtJbtU0qS3DeJuzLoXVedYabufqGpM9DiGa43_Igeq3lqZYMkYqbPkc9tsL0u6ihVXy8AWxVJV8pOqqC09zYFzrzrSwuQ12hQiYTAqM9ziKXPqemI4qb5Oiis6xAKeb7mplu0"><img src="https://img.plantuml.biz/plantuml/svg/PLBBQi905Dq7yWzJkgurnOMeYEzbTuLkOmqgcaGcaMvSHAMuARgn5aefBVG3egrlJNxXtZ_gdQXWTPCXzppcdCkaB5lbTbElozA5NT5qZUagjsJ9gbMDXifLdHNLXrgPcqsZb3Nh9cUNUIMd50h7b3JdvkCUZQILI3HxZDwQjfOvDIb4CvbS-8ncyfB6JvnagGKliC8s-3151pijaedK0eh19tWm9yZ37YnW2ouE6VZeqE29e5-OmPJ6Mnmm-lLXWHtimWJStJ0kF3x8WPIm9CO6rjZ78R6UiIr4SnonuF85VLU2mUXmiKE-FtIBWoDOxct6H79s4Kues8_lgdm9dm3PWDiIicyoe7hO5R89bHWJtJbtU0qS3DeJuzLoXVedYabufqGpM9DiGa43_Igeq3lqZYMkYqbPkc9tsL0u6ihVXy8AWxVJV8pOqqC09zYFzrzrSwuQ12hQiYTAqM9ziKXPqemI4qb5Oiis6xAKeb7mplu0" alt="Обрати категорію експертизи"></a></p>
 <p><span id="EditAnswer"></span></p>
-<h3 id="Таблиця-для-Змінити-відповідь"><a class="header" href="#Таблиця-для-Змінити-відповідь">Таблиця для "Змінити відповідь"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.09</th></tr></thead><tbody>
+<h3 id="таблиця-для-змінити-відповідь"><a class="header" href="#таблиця-для-змінити-відповідь">Таблиця для “Змінити відповідь”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.09</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Змінити відповідь</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Експерт, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Експерт вже пройшов опитування, зміна дозволена.</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Оновлені відповіді експерта.</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.09.EX.01 У користувача зник інтернет.<br> UC.09.EX.02 Користувач випадково оновив сторінку.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діагарма-до-Змінити-відповідь"><a class="header" href="#Діагарма-до-Змінити-відповідь">Діагарма до "Змінити відповідь"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/PLBBJi9G4DqtwJzSure4uqB541xAqfs9soAD4cXBBZLkM42DSMF446LbDFu1Lf7AgxymzuyySulnjQ1CvZpcpBJvbcz9_ynfcCQAVsexjd0isJADLhtcDYrfEQ9Y7TTFf7VcLajUmvDYTJ-pbocNVr8AKdhdItIpaDdSAlr43ppVBlurAMyLYtlfVpHFLctvnyaqsdHF4zMbc4Qgeu8sP9oQeHswfL05j50TYcYiBjIT2jIrwgfUbj4dbk1tIGjweuWnWM8XkCjyce8Tq138W491CO05VO0peZcgLt3n5slj1OKqH7k-T7-a5_GxKDy9n1X05OEigsJGLFMIKMyGllupwFCCRBOCDgOPf7EAiidQpm2wI3UY6GtRoKGE5SBtXcUE4K0lIE-SLms47eH2ExYugP2rarFSQhUIemTetscAIuLC3L5CjDMLtXQfTdRNApdJM1E7fLHwExL_b4fd1FKHZxV4dGG7v4XepF74KNxJDyHto2zNeRV0EzBRJIWo3Tkj2ex7CLk-rpIDF5hwG_m4"><img src="https://img.plantuml.biz/plantuml/svg/PLBBJi9G4DqtwJzSure4uqB541xAqfs9soAD4cXBBZLkM42DSMF446LbDFu1Lf7AgxymzuyySulnjQ1CvZpcpBJvbcz9_ynfcCQAVsexjd0isJADLhtcDYrfEQ9Y7TTFf7VcLajUmvDYTJ-pbocNVr8AKdhdItIpaDdSAlr43ppVBlurAMyLYtlfVpHFLctvnyaqsdHF4zMbc4Qgeu8sP9oQeHswfL05j50TYcYiBjIT2jIrwgfUbj4dbk1tIGjweuWnWM8XkCjyce8Tq138W491CO05VO0peZcgLt3n5slj1OKqH7k-T7-a5_GxKDy9n1X05OEigsJGLFMIKMyGllupwFCCRBOCDgOPf7EAiidQpm2wI3UY6GtRoKGE5SBtXcUE4K0lIE-SLms47eH2ExYugP2rarFSQhUIemTetscAIuLC3L5CjDMLtXQfTdRNApdJM1E7fLHwExL_b4fd1FKHZxV4dGG7v4XepF74KNxJDyHto2zNeRV0EzBRJIWo3Tkj2ex7CLk-rpIDF5hwG_m4" alt="Змінити відповідь" /></a></p>
+<h3 id="діагарма-до-змінити-відповідь"><a class="header" href="#діагарма-до-змінити-відповідь">Діагарма до “Змінити відповідь”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/PLBBJi9G4DqtwJzSure4uqB541xAqfs9soAD4cXBBZLkM42DSMF446LbDFu1Lf7AgxymzuyySulnjQ1CvZpcpBJvbcz9_ynfcCQAVsexjd0isJADLhtcDYrfEQ9Y7TTFf7VcLajUmvDYTJ-pbocNVr8AKdhdItIpaDdSAlr43ppVBlurAMyLYtlfVpHFLctvnyaqsdHF4zMbc4Qgeu8sP9oQeHswfL05j50TYcYiBjIT2jIrwgfUbj4dbk1tIGjweuWnWM8XkCjyce8Tq138W491CO05VO0peZcgLt3n5slj1OKqH7k-T7-a5_GxKDy9n1X05OEigsJGLFMIKMyGllupwFCCRBOCDgOPf7EAiidQpm2wI3UY6GtRoKGE5SBtXcUE4K0lIE-SLms47eH2ExYugP2rarFSQhUIemTetscAIuLC3L5CjDMLtXQfTdRNApdJM1E7fLHwExL_b4fd1FKHZxV4dGG7v4XepF74KNxJDyHto2zNeRV0EzBRJIWo3Tkj2ex7CLk-rpIDF5hwG_m4"><img src="https://img.plantuml.biz/plantuml/svg/PLBBJi9G4DqtwJzSure4uqB541xAqfs9soAD4cXBBZLkM42DSMF446LbDFu1Lf7AgxymzuyySulnjQ1CvZpcpBJvbcz9_ynfcCQAVsexjd0isJADLhtcDYrfEQ9Y7TTFf7VcLajUmvDYTJ-pbocNVr8AKdhdItIpaDdSAlr43ppVBlurAMyLYtlfVpHFLctvnyaqsdHF4zMbc4Qgeu8sP9oQeHswfL05j50TYcYiBjIT2jIrwgfUbj4dbk1tIGjweuWnWM8XkCjyce8Tq138W491CO05VO0peZcgLt3n5slj1OKqH7k-T7-a5_GxKDy9n1X05OEigsJGLFMIKMyGllupwFCCRBOCDgOPf7EAiidQpm2wI3UY6GtRoKGE5SBtXcUE4K0lIE-SLms47eH2ExYugP2rarFSQhUIemTetscAIuLC3L5CjDMLtXQfTdRNApdJM1E7fLHwExL_b4fd1FKHZxV4dGG7v4XepF74KNxJDyHto2zNeRV0EzBRJIWo3Tkj2ex7CLk-rpIDF5hwG_m4" alt="Змінити відповідь"></a></p>
 <p><span id="Save"></span></p>
-<h3 id="Таблиця-для-Зберегти"><a class="header" href="#Таблиця-для-Зберегти">Таблиця для "Зберегти"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.10</th></tr></thead><tbody>
+<h3 id="таблиця-для-зберегти"><a class="header" href="#таблиця-для-зберегти">Таблиця для “Зберегти”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.10</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Зберегти відповідь</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Експерт, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Експерт відповів на питання.</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Збережена відповідь експерта.</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.10.EX.01 Не вдалося зберегти відповідь через технічну помилку.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Зберегти"><a class="header" href="#Діаграма-до-Зберегти">Діаграма до "Зберегти"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/PL7DJi904ButwJkCU1Pfme408VmVlPbuBT80WNR9jiGB1y4GBqOJe_MY1to2MYmqHV0LPj_8sT8OnDlEVDzyFzcoxUZS6Pa3LJbokePfWAbpMrNiViyQwbmteQLVzZkSZQnsZGqOX-E6LjUQpNrAXNDsbQ3PYfRDrVRHC-OOrKEHPgvQhMV-qHXl6_n0ILN6-8oHcE0t1k9QJCTq9bDBA8-FmiLFWhRenozFF05kq0FQXMAA7WqRyL2Gt3T2fxITO1JpKlY27r8K0rn895NO-SqbYHO1Vg4tbgS9aImMEml_hw-u0t43HF9m9LoGGSWu5BDOqQ9om7kTBeKkjahuIcTBN6E8FWQaHOy8r-9Ut99bd3TVF6sLLEK4pcjfBPDkNAGp6k0xPPWHx18nwRYbY259HV58LKB0rM-hPQBdgefXjK7ca7biXmrLfKoh-Ej_0000"><img src="https://img.plantuml.biz/plantuml/svg/PL7DJi904ButwJkCU1Pfme408VmVlPbuBT80WNR9jiGB1y4GBqOJe_MY1to2MYmqHV0LPj_8sT8OnDlEVDzyFzcoxUZS6Pa3LJbokePfWAbpMrNiViyQwbmteQLVzZkSZQnsZGqOX-E6LjUQpNrAXNDsbQ3PYfRDrVRHC-OOrKEHPgvQhMV-qHXl6_n0ILN6-8oHcE0t1k9QJCTq9bDBA8-FmiLFWhRenozFF05kq0FQXMAA7WqRyL2Gt3T2fxITO1JpKlY27r8K0rn895NO-SqbYHO1Vg4tbgS9aImMEml_hw-u0t43HF9m9LoGGSWu5BDOqQ9om7kTBeKkjahuIcTBN6E8FWQaHOy8r-9Ut99bd3TVF6sLLEK4pcjfBPDkNAGp6k0xPPWHx18nwRYbY259HV58LKB0rM-hPQBdgefXjK7ca7biXmrLfKoh-Ej_0000" alt="Зберегти" /></a></p>
+<h3 id="діаграма-до-зберегти"><a class="header" href="#діаграма-до-зберегти">Діаграма до “Зберегти”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/PL7DJi904ButwJkCU1Pfme408VmVlPbuBT80WNR9jiGB1y4GBqOJe_MY1to2MYmqHV0LPj_8sT8OnDlEVDzyFzcoxUZS6Pa3LJbokePfWAbpMrNiViyQwbmteQLVzZkSZQnsZGqOX-E6LjUQpNrAXNDsbQ3PYfRDrVRHC-OOrKEHPgvQhMV-qHXl6_n0ILN6-8oHcE0t1k9QJCTq9bDBA8-FmiLFWhRenozFF05kq0FQXMAA7WqRyL2Gt3T2fxITO1JpKlY27r8K0rn895NO-SqbYHO1Vg4tbgS9aImMEml_hw-u0t43HF9m9LoGGSWu5BDOqQ9om7kTBeKkjahuIcTBN6E8FWQaHOy8r-9Ut99bd3TVF6sLLEK4pcjfBPDkNAGp6k0xPPWHx18nwRYbY259HV58LKB0rM-hPQBdgefXjK7ca7biXmrLfKoh-Ej_0000"><img src="https://img.plantuml.biz/plantuml/svg/PL7DJi904ButwJkCU1Pfme408VmVlPbuBT80WNR9jiGB1y4GBqOJe_MY1to2MYmqHV0LPj_8sT8OnDlEVDzyFzcoxUZS6Pa3LJbokePfWAbpMrNiViyQwbmteQLVzZkSZQnsZGqOX-E6LjUQpNrAXNDsbQ3PYfRDrVRHC-OOrKEHPgvQhMV-qHXl6_n0ILN6-8oHcE0t1k9QJCTq9bDBA8-FmiLFWhRenozFF05kq0FQXMAA7WqRyL2Gt3T2fxITO1JpKlY27r8K0rn895NO-SqbYHO1Vg4tbgS9aImMEml_hw-u0t43HF9m9LoGGSWu5BDOqQ9om7kTBeKkjahuIcTBN6E8FWQaHOy8r-9Ut99bd3TVF6sLLEK4pcjfBPDkNAGp6k0xPPWHx18nwRYbY259HV58LKB0rM-hPQBdgefXjK7ca7biXmrLfKoh-Ej_0000" alt="Зберегти"></a></p>
 <p><span id="EndSurvey"></span></p>
-<h3 id="Таблиця-для-Завершити-опитування"><a class="header" href="#Таблиця-для-Завершити-опитування">Таблиця для "Завершити опитування"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.11</th></tr></thead><tbody>
+<h3 id="таблиця-для-завершити-опитування"><a class="header" href="#таблиця-для-завершити-опитування">Таблиця для “Завершити опитування”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.11</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Завершити опитування</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Експерт, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Експерт відповів на всі запитання.</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Опитування завершено, дані збережено.</td></tr>
-<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.11.EX.01 Не всі відповіді збережено.<br> UC.11.EX.02 Втрачено з'єднання з сервером.</td></tr>
-</tbody></table>
+<tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.11.EX.01 Не всі відповіді збережено.<br> UC.11.EX.02 Втрачено з’єднання з сервером.</td></tr>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Завершити-опитування"><a class="header" href="#Діаграма-до-Завершити-опитування">Діаграма до "Завершити опитування"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/bLAnJi9G5DsRz1-kEhWeMkDWm1W5ONGpSItIe46eUTIuC0WCEXX93EgYCVv1HGeDsFeBz_sHvxrMepWvDBrzvvvppxclsqtF5jvP_SGqvhmZf-vGtHPDqsZMZXkdjh3hLBOFQrNXdZKg1VV45RHGj7QjKkbdouuGxdcAhkzOwnk5d-YUwpdvMP7IHZw_k_gdpHKLHymecKQBxtWYs_p1WRoGdHPeohM2idmhxta8AEO1gW5nn3wXRijxuZ7xW4BPmJlYIFPoYlB4Fav2A4vGzGcl2FmF3EdIF3-WUQ17NMbgI1f4ARi0KgNvN6BjHGcXA-1tzbjA_bbnyGq_qEZ9_XB9IwMIcXhySZnCVBwcf14UcD4-7v9JDBqbFcCzIPcFeHY1gJbZ-9hAwnGASuc96AhO1HeJxjy897iyIPRqbLSD3tIo1kw3n77r27lUB6_n8nH6FELGkKO851DClO5-aCXbDrVAMwQnJFk5Z6LbYWUPLOkmxE1VoNyBh14kk0FSJ-V4e2pAFcIYxnWy9jobKj4n8Fzk6awZGYg3ojBqt5FJsCQH_jC_0G00"><img src="https://img.plantuml.biz/plantuml/svg/bLAnJi9G5DsRz1-kEhWeMkDWm1W5ONGpSItIe46eUTIuC0WCEXX93EgYCVv1HGeDsFeBz_sHvxrMepWvDBrzvvvppxclsqtF5jvP_SGqvhmZf-vGtHPDqsZMZXkdjh3hLBOFQrNXdZKg1VV45RHGj7QjKkbdouuGxdcAhkzOwnk5d-YUwpdvMP7IHZw_k_gdpHKLHymecKQBxtWYs_p1WRoGdHPeohM2idmhxta8AEO1gW5nn3wXRijxuZ7xW4BPmJlYIFPoYlB4Fav2A4vGzGcl2FmF3EdIF3-WUQ17NMbgI1f4ARi0KgNvN6BjHGcXA-1tzbjA_bbnyGq_qEZ9_XB9IwMIcXhySZnCVBwcf14UcD4-7v9JDBqbFcCzIPcFeHY1gJbZ-9hAwnGASuc96AhO1HeJxjy897iyIPRqbLSD3tIo1kw3n77r27lUB6_n8nH6FELGkKO851DClO5-aCXbDrVAMwQnJFk5Z6LbYWUPLOkmxE1VoNyBh14kk0FSJ-V4e2pAFcIYxnWy9jobKj4n8Fzk6awZGYg3ojBqt5FJsCQH_jC_0G00" alt="Завершити опитування" /></a></p>
+<h3 id="діаграма-до-завершити-опитування"><a class="header" href="#діаграма-до-завершити-опитування">Діаграма до “Завершити опитування”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/bLAnJi9G5DsRz1-kEhWeMkDWm1W5ONGpSItIe46eUTIuC0WCEXX93EgYCVv1HGeDsFeBz_sHvxrMepWvDBrzvvvppxclsqtF5jvP_SGqvhmZf-vGtHPDqsZMZXkdjh3hLBOFQrNXdZKg1VV45RHGj7QjKkbdouuGxdcAhkzOwnk5d-YUwpdvMP7IHZw_k_gdpHKLHymecKQBxtWYs_p1WRoGdHPeohM2idmhxta8AEO1gW5nn3wXRijxuZ7xW4BPmJlYIFPoYlB4Fav2A4vGzGcl2FmF3EdIF3-WUQ17NMbgI1f4ARi0KgNvN6BjHGcXA-1tzbjA_bbnyGq_qEZ9_XB9IwMIcXhySZnCVBwcf14UcD4-7v9JDBqbFcCzIPcFeHY1gJbZ-9hAwnGASuc96AhO1HeJxjy897iyIPRqbLSD3tIo1kw3n77r27lUB6_n8nH6FELGkKO851DClO5-aCXbDrVAMwQnJFk5Z6LbYWUPLOkmxE1VoNyBh14kk0FSJ-V4e2pAFcIYxnWy9jobKj4n8Fzk6awZGYg3ojBqt5FJsCQH_jC_0G00"><img src="https://img.plantuml.biz/plantuml/svg/bLAnJi9G5DsRz1-kEhWeMkDWm1W5ONGpSItIe46eUTIuC0WCEXX93EgYCVv1HGeDsFeBz_sHvxrMepWvDBrzvvvppxclsqtF5jvP_SGqvhmZf-vGtHPDqsZMZXkdjh3hLBOFQrNXdZKg1VV45RHGj7QjKkbdouuGxdcAhkzOwnk5d-YUwpdvMP7IHZw_k_gdpHKLHymecKQBxtWYs_p1WRoGdHPeohM2idmhxta8AEO1gW5nn3wXRijxuZ7xW4BPmJlYIFPoYlB4Fav2A4vGzGcl2FmF3EdIF3-WUQ17NMbgI1f4ARi0KgNvN6BjHGcXA-1tzbjA_bbnyGq_qEZ9_XB9IwMIcXhySZnCVBwcf14UcD4-7v9JDBqbFcCzIPcFeHY1gJbZ-9hAwnGASuc96AhO1HeJxjy897iyIPRqbLSD3tIo1kw3n77r27lUB6_n8nH6FELGkKO851DClO5-aCXbDrVAMwQnJFk5Z6LbYWUPLOkmxE1VoNyBh14kk0FSJ-V4e2pAFcIYxnWy9jobKj4n8Fzk6awZGYg3ojBqt5FJsCQH_jC_0G00" alt="Завершити опитування"></a></p>
 <p><span id="ConfirmAction"></span></p>
-<h3 id="Таблиця-для-Підтвердити-дію"><a class="header" href="#Таблиця-для-Підтвердити-дію">Таблиця для "Підтвердити дію"</a></h3>
-<div class="table-wrapper"><table><thead><tr><th><strong>ID</strong></th><th>UC.12</th></tr></thead><tbody>
+<h3 id="таблиця-для-підтвердити-дію"><a class="header" href="#таблиця-для-підтвердити-дію">Таблиця для “Підтвердити дію”</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th><strong>ID</strong></th><th>UC.12</th></tr>
+</thead>
+<tbody>
 <tr><td><strong>НАЗВА</strong></td><td>Підтвердити дію</td></tr>
 <tr><td><strong>УЧАСНИКИ</strong></td><td>Експерт, система</td></tr>
 <tr><td><strong>ПЕРЕДУМОВИ</strong></td><td>Виконується дія, що потребує підтвердження.</td></tr>
 <tr><td><strong>РЕЗУЛЬТАТ</strong></td><td>Дія виконана або скасована залежно від підтвердження</td></tr>
 <tr><td><strong>ВИКЛЮЧНІ СИТУАЦІЇ</strong></td><td>UC.12.EX.01 Підтвердження не отримано.<br> UC.12.EX.02 Дія скасована користувачем.</td></tr>
-</tbody></table>
+</tbody>
+</table>
 </div>
-<h3 id="Діаграма-до-Підтвердити-дію"><a class="header" href="#Діаграма-до-Підтвердити-дію">Діаграма до "Підтвердити дію"</a></h3>
-<p><a href="https://editor.plantuml.com/uml/ZLBBQi905Dq7yWzJkssj4HUY8hwNtHMwZJMeg8bC8jsuy06MRYeKwweF2ls0L8mDFk8ltFcZtXkjM5sqYy3adiUSUvYKQQdSQZNgidHYLRI6nXegDsN9h5NrfihL1YkgDxKoDrfwAMlK3SvEyqfEAHJsAMdEZTij6aahaMXs7xqqB2rpQ5A8PZAvq17Du2MD7pZ9KXkUO2wwi0P7T4IlZJ9AJL0C1h0IOp70xq6C64pfSCR4FNWC1PxeYGuuy2dwXAx561azc90JJ666q0eDXd6oUlN9BYmtv2-mqS4LFOOS-o_n2zY8kHXpZgSH2y3R0TybF13VRFHEL1mui0IxJGOVICSj_nFq4KFEmSF__cvdtrV74XclbYjOJgAOX6SapM21z8aOCtGZtGARkllnYoKkYabPEcTNsQ0I3kQlWo657KNVNKzLE6nRgqlPSU3zreSPZ33Ha6sxw6A8YK_44Z4sAMbtqQUn7sKfIvfUOXIVrZ0jeobBAHpvB_CR"><img src="https://img.plantuml.biz/plantuml/svg/ZLBBQi905Dq7yWzJkssj4HUY8hwNtHMwZJMeg8bC8jsuy06MRYeKwweF2ls0L8mDFk8ltFcZtXkjM5sqYy3adiUSUvYKQQdSQZNgidHYLRI6nXegDsN9h5NrfihL1YkgDxKoDrfwAMlK3SvEyqfEAHJsAMdEZTij6aahaMXs7xqqB2rpQ5A8PZAvq17Du2MD7pZ9KXkUO2wwi0P7T4IlZJ9AJL0C1h0IOp70xq6C64pfSCR4FNWC1PxeYGuuy2dwXAx561azc90JJ666q0eDXd6oUlN9BYmtv2-mqS4LFOOS-o_n2zY8kHXpZgSH2y3R0TybF13VRFHEL1mui0IxJGOVICSj_nFq4KFEmSF__cvdtrV74XclbYjOJgAOX6SapM21z8aOCtGZtGARkllnYoKkYabPEcTNsQ0I3kQlWo657KNVNKzLE6nRgqlPSU3zreSPZ33Ha6sxw6A8YK_44Z4sAMbtqQUn7sKfIvfUOXIVrZ0jeobBAHpvB_CR" alt="Підтвердити дію" /></a></p>
+<h3 id="діаграма-до-підтвердити-дію"><a class="header" href="#діаграма-до-підтвердити-дію">Діаграма до “Підтвердити дію”</a></h3>
+<p><a href="https://editor.plantuml.com/uml/ZLBBQi905Dq7yWzJkssj4HUY8hwNtHMwZJMeg8bC8jsuy06MRYeKwweF2ls0L8mDFk8ltFcZtXkjM5sqYy3adiUSUvYKQQdSQZNgidHYLRI6nXegDsN9h5NrfihL1YkgDxKoDrfwAMlK3SvEyqfEAHJsAMdEZTij6aahaMXs7xqqB2rpQ5A8PZAvq17Du2MD7pZ9KXkUO2wwi0P7T4IlZJ9AJL0C1h0IOp70xq6C64pfSCR4FNWC1PxeYGuuy2dwXAx561azc90JJ666q0eDXd6oUlN9BYmtv2-mqS4LFOOS-o_n2zY8kHXpZgSH2y3R0TybF13VRFHEL1mui0IxJGOVICSj_nFq4KFEmSF__cvdtrV74XclbYjOJgAOX6SapM21z8aOCtGZtGARkllnYoKkYabPEcTNsQ0I3kQlWo657KNVNKzLE6nRgqlPSU3zreSPZ33Ha6sxw6A8YK_44Z4sAMbtqQUn7sKfIvfUOXIVrZ0jeobBAHpvB_CR"><img src="https://img.plantuml.biz/plantuml/svg/ZLBBQi905Dq7yWzJkssj4HUY8hwNtHMwZJMeg8bC8jsuy06MRYeKwweF2ls0L8mDFk8ltFcZtXkjM5sqYy3adiUSUvYKQQdSQZNgidHYLRI6nXegDsN9h5NrfihL1YkgDxKoDrfwAMlK3SvEyqfEAHJsAMdEZTij6aahaMXs7xqqB2rpQ5A8PZAvq17Du2MD7pZ9KXkUO2wwi0P7T4IlZJ9AJL0C1h0IOp70xq6C64pfSCR4FNWC1PxeYGuuy2dwXAx561azc90JJ666q0eDXd6oUlN9BYmtv2-mqS4LFOOS-o_n2zY8kHXpZgSH2y3R0TybF13VRFHEL1mui0IxJGOVICSj_nFq4KFEmSF__cvdtrV74XclbYjOJgAOX6SapM21z8aOCtGZtGARkllnYoKkYabPEcTNsQ0I3kQlWo657KNVNKzLE6nRgqlPSU3zreSPZ33Ha6sxw6A8YK_44Z4sAMbtqQUn7sKfIvfUOXIVrZ0jeobBAHpvB_CR" alt="Підтвердити дію"></a></p>
 <p><span id="LinkInfo"></span></p>
-<h2 id="Посилання"><a class="header" href="#Посилання">Посилання</a></h2>
+<h2 id="посилання"><a class="header" href="#посилання">Посилання</a></h2>
 <p><strong>Нижче наведено посилання на використані джерела:</strong></p>
 <p>Більше про діаграми прецедентів:</p>
 <ul>
@@ -368,11 +459,11 @@
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
                             <a rel="prev" href="stakeholders-needs.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
-                                <i class="fa fa-angle-left"></i>
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
                             <a rel="next prefetch" href="design.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
-                                <i class="fa fa-angle-right"></i>
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
                         <div style="clear: both"></div>
@@ -382,16 +473,21 @@
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
                     <a rel="prev" href="stakeholders-needs.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
-                        <i class="fa fa-angle-left"></i>
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
                     <a rel="next prefetch" href="design.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
-                        <i class="fa fa-angle-right"></i>
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>
 
         </div>
 
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
 
 
 
@@ -400,15 +496,16 @@
         </script>
 
 
-        <script src="elasticlunr.min.js"></script>
-        <script src="mark.min.js"></script>
-        <script src="searcher.js"></script>
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
 
-        <script src="clipboard.min.js"></script>
-        <script src="highlight.js"></script>
-        <script src="book.js"></script>
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
+
 
 
     </div>
