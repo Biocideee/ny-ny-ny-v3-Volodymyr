@@ -1,6 +1,5 @@
 [book]
 language = "uk"
-multilingual = false
 src = "docs"
 
 # Замініть авторство проєкта на своє
